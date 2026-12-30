@@ -2,7 +2,7 @@
    - 앱 화면(셸): 설치 시 미리 저장
    - data/index.json: 네트워크 우선(새 노트 반영), 실패 시 저장본
    - 노트·그림: 저장본 우선, 뒤에서 갱신 */
-const VERSION = 'v6-2026-12-31';
+const VERSION = 'v7-2026-12-31';
 const SHELL = 'shell-' + VERSION;
 const CONTENT = 'content-v1';
 const SHELL_FILES = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest',
@@ -42,11 +42,13 @@ self.addEventListener('fetch', e => {
   }
 
   if (path.endsWith('/data/index.json')) {
-    e.respondWith(fetch(req).then(res => {
+    const key = url.origin + url.pathname;   // '?t=…'를 뺀 주소 하나에만 저장
+    e.respondWith(fetch(req).then(async res => {
+      if (!res.ok) return (await caches.match(key)) || res;   // 실패 응답은 저장하지 않고 저장본을 씀
       const copy = res.clone();
-      caches.open(CONTENT).then(c => c.put(req, copy));
+      e.waitUntil(caches.open(CONTENT).then(async c => { await c.delete(key, { ignoreSearch: true }); await c.put(key, copy); }));
       return res;
-    }).catch(() => caches.match(req)));
+    }).catch(() => caches.match(key)));
     return;
   }
 

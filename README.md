@@ -19,6 +19,10 @@
 5. `git add -A` → `git commit -m "팟캐스트 추가"` → `git push`
 파일이 늘면 같은 명령을 다시 실행: 새 파일만 표에 추가되고, 확인 후 한 번 더 실행하면 들어감.
 
+## PC 도구 준비 (최초 1회)
+`tools/build_data.py`는 BeautifulSoup가 필요합니다: `pip install beautifulsoup4`
+(`compress_audio.py`도 마지막에 `build_data.py`를 실행합니다.)
+
 ## 폴더 구조
 ```
 index.html  app.js  app.css  sw.js  manifest.webmanifest  icons/

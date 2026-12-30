@@ -99,7 +99,7 @@ function vToday() {
       <div class="stat"><b>${streak()}</b><small>연속 학습일</small></div>
     </div>
     <div class="bar"><i style="width:${(done / DATA.total * 100).toFixed(1)}%"></i></div>
-    <div class="muted">98개 중 ${done}개 암기 완료 (${(done / DATA.total * 100).toFixed(0)}%) · 미학습 ${fresh.length}개</div>
+    <div class="muted">${DATA.total}개 중 ${done}개 암기 완료 (${(done / DATA.total * 100).toFixed(0)}%) · 미학습 ${fresh.length}개</div>
   </div>
   <div class="card">
     <h2>오늘 복습할 노트 ${due.length ? `· ${due.length}개` : ''}</h2>
@@ -370,10 +370,16 @@ const epBy = id => podNotes().find(e => e.id === id);
 const epsOf = n => podNotes().filter(e => e.note === +n);
 const epSub = e => { const x = e.note && noteBy(e.note); return x ? `${x.n}. ${x.topic}` : '노트 연결 없음'; };
 const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(ss).padStart(2, '0'); };
+// 재생 위치 저장 — 불러오는 중이거나 끝난 상태에서는 저장하지 않는다
+function savePos() {
+  if (podState.id == null || !pod.readyState || !pod.currentTime || pod.ended) return;
+  podPos[podState.id] = pod.currentTime; store.set('sn.podpos2', podPos); podState.lastSave = Date.now();
+}
 function podPlay(id, autoplay = true) {
   const e = epBy(id); if (!e) return;
   stop();
   if (podState.id !== e.id) {
+    savePos();
     podState.id = e.id; pod.src = e.file; pod.playbackRate = setg.podRate || 1;
     pod.addEventListener('loadedmetadata', () => {
       pod.playbackRate = setg.podRate || 1;
@@ -400,11 +406,10 @@ if ('mediaSession' in navigator) {
 }
 pod.addEventListener('timeupdate', () => {
   if (podState.id == null) return;
-  const now = Date.now();
-  if (now - podState.lastSave > 4000) { podPos[podState.id] = pod.currentTime; store.set('sn.podpos2', podPos); podState.lastSave = now; }
+  if (Date.now() - podState.lastSave > 4000) savePos();
   const sk = $('#seek'); if (sk && !sk.dragging) { sk.max = pod.duration || 0; sk.value = pod.currentTime; $('#tcur').textContent = fmt(pod.currentTime); $('#tdur').textContent = fmt(pod.duration); }
 });
-pod.addEventListener('play', updMini); pod.addEventListener('pause', updMini);
+pod.addEventListener('play', updMini); pod.addEventListener('pause', () => { savePos(); updMini(); });
 pod.addEventListener('ended', () => {
   podPos[podState.id] = 0; store.set('sn.podpos2', podPos);
   podDone[podState.id] = today(); store.set('sn.poddone2', podDone); markStudy();
@@ -421,7 +426,7 @@ function updMini() {
 }
 $('#miniT').onclick = () => { listenState.mode = 'pod'; go('listen'); };
 $('#miniP').onclick = () => pod.paused ? pod.play() : pod.pause();
-$('#miniX').onclick = () => { pod.pause(); podState.id = null; pod.removeAttribute('src'); pod.load(); updMini(); };
+$('#miniX').onclick = () => { savePos(); pod.pause(); podState.id = null; pod.removeAttribute('src'); pod.load(); updMini(); };
 const absUrl = e => new URL(e.file, location.href).href;
 async function savedSet() { try { const k = await (await caches.open('audio-v1')).keys(); return new Set(k.map(r => r.url)); } catch { return new Set(); } }
 async function podSave(e, btn) {
