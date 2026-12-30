@@ -213,7 +213,7 @@ async function vSys(id) {
 }
 
 /* ---------- 암기 카드 ---------- */
-const cardState = { mode: 'kw', scope: 'due', queue: [], i: 0, shown: false };
+const cardState = { mode: 'kw', scope: 'due', queue: [], picks: [], i: 0, shown: false };
 function buildQueue(scope) {
   const N = DATA.notes;
   if (scope.startsWith('one:')) return [+scope.slice(4)];
@@ -229,7 +229,7 @@ function buildQueue(scope) {
 }
 function vCards(reset = true) {
   setTitle('암기 카드'); setTab('cards');
-  if (reset || !cardState.queue.length) { cardState.queue = buildQueue(cardState.scope); cardState.i = 0; cardState.shown = false; }
+  if (reset || !cardState.queue.length) { cardState.queue = buildQueue(cardState.scope); cardState.picks = cardState.queue.map(() => Math.random()); cardState.i = 0; cardState.shown = false; }
   const groups = [...new Set(DATA.notes.map(x => x.group))];
   const scopes = [['due', `오늘 복습 (${DATA.notes.filter(x => isDue(x.n)).length})`], ['new', `미학습 (${DATA.notes.filter(x => st(x.n) === 0).length})`],
     ['weak', '헷갈리는 노트'], ['all', '전체 랜덤'], ...groups.map(g => ['g:' + g, '분야: ' + g])];
@@ -251,7 +251,7 @@ function renderCard() {
     return;
   }
   const x = noteBy(Q[cardState.i]), m = cardState.mode;
-  const q = x.questions[m === 'q' ? Math.floor(Math.random() * x.questions.length) : 0];
+  const q = x.questions[m === 'q' ? Math.floor(cardState.picks[cardState.i] * x.questions.length) : 0];
   const prompt = m === 'kw' ? '채점 핵심 키워드를 떠올려 보세요' : m === 'short' ? '1교시 10점 압축 답안을 떠올려 보세요' : '답안의 뼈대(개요→본론→결론)를 떠올려 보세요';
   f.innerHTML = `
     <div class="muted">${cardState.i + 1} / ${Q.length} · ${esc(x.group)} · ${ST_LABEL[st(x.n)]}</div>
