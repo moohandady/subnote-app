@@ -102,8 +102,15 @@ def main():
     old = json.load(open(META, encoding='utf-8')) if os.path.exists(META) else {}
     for r in rows:
         nm, v = r['파일명'], str(r.get('노트번호', '')).strip()
-        if nm in new or v == '0' or nm not in byname: skip += 1; continue
         eid = ep_id(nm); out = os.path.join(AUD, eid + '.m4a')
+        if v == '0': skip += 1; continue
+        if nm in new or nm not in byname:
+            # 이번에 원본을 주지 않았거나 확인 전인 파일: 이미 등록된 회차는 지우지 않고 유지
+            if eid in old and os.path.exists(out):
+                meta[eid] = dict(old[eid])
+                if nm not in new: meta[eid]['note'] = int(v) if v.isdigit() else None
+            else: skip += 1
+            continue
         if not (os.path.exists(out) and old.get(eid, {}).get('source') == nm):
             print(f'압축 중  {nm} …', end=' ', flush=True)
             if subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', byname[nm], '-vn', '-ac', '1', '-ar', '32000', '-c:a', 'aac',
