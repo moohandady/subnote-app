@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'io.github.moohandady.subnote'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'io.github.moohandady.subnote'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        // 서명 키는 .android-tools/android-home/debug.keystore (처음 빌드 때 생성). 잃어버리면 덮어 설치가 안 됨
+        release { signingConfig signingConfigs.debug }
+    }
+}
+
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }

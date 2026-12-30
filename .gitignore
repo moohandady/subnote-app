@@ -1,3 +1,12 @@
 sync_plan.json
 __pycache__/
 *.pyc
+
+# APK 빌드 도구·서명 키·산출물 (올리지 않음)
+.android-tools/
+*.apk
+*.keystore
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
