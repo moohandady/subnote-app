@@ -1,0 +1,113 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[72/98] 음압격리병실</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/072.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 72 / 98 · A등급 · 소음·내진·특수시설·기초이론</span>
+<h1>음압격리병실</h1>
+<div class="meta">출제 12회(101~140회) · 최근 4년(2023~) 2회 · 관련: 병원 공조·감염제어(71), 에어필터·HEPA(60), TAB(57), 자연환기·기계환기 방식(73, 내일)</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 음압격리병실의 설치기준(전실, 차압, 환기횟수, 필터, 오수처리)에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 감염병 확산 방지를 위한 음압격리병실의 압력구배 계획과 공조·배기설비 구성을 설명하고, 음압 유지를 위한 풍량차(Offset) 제어 방법과 운영상 문제점 및 대책에 대하여 기술하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>음압격리병실은 실내 압력을 주변보다 낮게 유지하여 <b>공기가 항상 외부(복도) → 전실 → 병실 방향으로만 흐르게</b> 하고, 병실 공기는 HEPA로 여과한 뒤 단독 배출하여 <b>공기 매개 감염병(결핵·홍역·MERS·COVID-19 등)의 원내 전파를 차단</b>하는 격리시설이다. 2015년 MERS 이후 「의료법 시행규칙」에 따라 300병상 이상 종합병원에 설치가 의무화되었고(300병상당 1개 + 초과 100병상마다 1개, 최신 고시 확인), 세부 기준은 「음압격리병실 설치 및 운영에 관한 고시」(보건복지부)로 정한다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 원리 — 차압과 풍량차(그림 1·2)</b></p>
+<ul><li><b>압력구배</b>: 복도(0) &gt; 전실 &gt; 병실 &gt; 화장실. 고시는 <b>병실↔전실, 음압구역↔비음압구역 각각 −2.5 Pa 이상</b> 유지(운영기준).</li>
+<li><b>풍량차(Offset)</b>: 배기량 − 급기량 = 문틈·틈새로 유입되는 누기량. 오리피스 식 <b>Q = Cd·A·√(2Δp/ρ)</b> → Δp 2.5 Pa, 누기면적 200 cm²이면 약 90 m³/h. 차압은 풍량차의 제곱에 비례(Δp ∝ Q²)하므로 <b>기밀(A 축소)이 차압 확보의 핵심</b>.</li>
+<li><b>희석·제거</b>: 환기횟수 N회/h → C/C₀ = e<sup>−Nt</sup>. 국내 고시 6회/h 이상, ASHRAE 170·CDC 권장 12회/h 이상(신축).</li></ul>
+
+<div class="fig"><img src="072/fig1.png"><div class="cap">그림 1 — 음압격리병실 평면 압력구배 예(복도 0 → 전실 −2.5 → 병실 −5.0 → 화장실 −7.5 Pa). 화살표는 문틈 누기 방향. 누기량은 Cd 0.61, ρ 1.2 kg/m³, 문 하부 틈새 0.9 m × 0.02 m(0.018 m²), Δp 2.5 Pa로 계산(약 81 m³/h).</div></div>
+
+<p><b>2. 설치·운영 기준 비교</b></p>
+<table><tr><th style="width:18%">항목</th><th style="width:41%">국내「음압격리병실 설치 및 운영에 관한 고시」</th><th>ASHRAE 170 / CDC(참고)</th></tr>
+<tr><td>면적(병상당)</td><td>일반 1인실 10 m² 이상(다인실 6.3 m²), 성인·소아 중환자 15 m², 신생아 중환자 5 m²</td><td>—</td></tr>
+<tr><td>전실</td><td>필수, 병실문·전실문 <b>동시 개방 불가(인터록)</b>, 공동전실 시 별도 조건</td><td>전실 권장, 문 자동폐쇄</td></tr>
+<tr><td>차압</td><td>병실↔전실, 음압구역↔비음압구역 각 <b>−2.5 Pa 이상</b></td><td>−2.5 Pa(0.01 in.wc) 이상</td></tr>
+<tr><td>환기횟수</td><td>병실·전실 <b>6회/h 이상</b></td><td>12회/h 이상(외기 2회/h 이상), 재순환 금지</td></tr>
+<tr><td>급기</td><td>실별 급기구 HEPA 또는 기밀 역류방지댐퍼</td><td>청정측(천장·입구측) 급기</td></tr>
+<tr><td>배기</td><td>HEPA 99.97% 이상, 실별 HEPA 또는 기밀 역류방지댐퍼, 외기도입구·사람 많은 곳과 이격 배출</td><td>침상 머리측 하부 배기, 단독 배기 계통</td></tr>
+<tr><td>감시</td><td>차압계·차압표시계 상시 설치, 이상 시 경보</td><td>상시 모니터·경보</td></tr>
+<tr><td>오수·배수</td><td>음압구역 오수는 <b>소독·멸균 후 방류</b></td><td>—</td></tr></table>
+<p class="small">※ 고시 수치는 보건복지부 고시 별표(법제처 게시본) 기준. 국가지정 입원치료병상은 질병관리청 지침에 따라 더 강화된 기준이 적용될 수 있음(최신 지침 확인).</p>
+
+<p><b>3. 설계·시공 고려사항(그림 3)</b></p>
+<table><tr><th style="width:18%">항목</th><th>고려사항</th></tr>
+<tr><td>계통 분리</td><td>음압구역 <b>전용 AHU·전용 배기팬</b>, 타 계통과 덕트 공유 금지, 전외기(재순환 금지)</td></tr>
+<tr><td>풍량 제어</td><td>급·배기 <b>CAV(정풍량) 밸브</b>로 Offset 고정 또는 차압 추종 VAV, 배기팬 정지 시 급기 인터록 차단(양압 역전 방지)</td></tr>
+<tr><td>기류 배치</td><td>급기: 천장·입구측(의료진 위치) / 배기: 침상 머리측 하부 → 의료진→환자→배기의 청정→오염 기류</td></tr>
+<tr><td>필터·팬</td><td>배기 HEPA는 <b>BIBO(Bag-in/Bag-out)</b> 하우징으로 교체 시 노출 방지, 설치 후 누설시험(DOP/PAO 스캔), 배기팬 N+1·비상전원</td></tr>
+<tr><td>기밀</td><td>천장·벽 관통부 실링, 밀폐형 조명·점검구, 문 하부 실(Seal) — 누기면적이 클수록 같은 차압에 큰 Offset 필요(그림 2)</td></tr>
+<tr><td>배출 위치</td><td>옥상 상향 배출, 외기도입구·창·보행공간과 충분히 이격(이격거리 최신 지침 확인)</td></tr>
+<tr><td>위생·배수</td><td>오수 멸균조(가열/약품), 통기관 말단 HEPA 또는 별도 처리, 트랩 봉수 유지</td></tr></table>
+
+<div class="fig"><img src="072/fig2.png"><div class="cap">그림 2 — 차압–풍량차 관계. Q = Cd·A·√(2Δp/ρ), Cd 0.61, ρ 1.2 kg/m³, 유효 누기면적 100/200/400 cm². −2.5 Pa 확보에 필요한 Offset 45/90/179 m³/h — 누기면적이 2배면 필요 Offset도 2배.</div></div>
+<div class="fig"><img src="072/fig3.png"><div class="cap">그림 3 — 음압격리병실 공조·배기·오수 계통도(개념). 전용 AHU(전외기) → CAV → 실별 HEPA/기밀댐퍼 급기, 병실·전실 배기 → CAV → BIBO HEPA → 배기팬 2대(N+1) → 옥상 단독 배출. 실간 차압센서 → DDC 경보, 오수는 멸균 후 방류.</div></div>
+
+<p><b>4. 문제점 및 대책</b></p>
+<table><tr><th style="width:22%">문제점</th><th>원인</th><th>대책</th></tr>
+<tr><td>음압 소실·역전</td><td>문 동시 개방, 배기팬 정지·필터 막힘, 급기 과다</td><td>인터록 도어, 배기팬–급기 인터록, 차압 경보·자동 복귀, HEPA 차압 기반 교체</td></tr>
+<tr><td>차압 헌팅·불안정</td><td>VAV 응답 지연, 문 개폐 시 급변, 바람 영향</td><td>CAV Offset 고정 + 저속 보정, 경보 지연시간 설정, 배기 토출부 풍향 영향 검토</td></tr>
+<tr><td>과다 에너지</td><td>전외기·24시간 운전</td><td>미사용 시 Setback(음압 유지), 분리형 열회수(런어라운드), 병동 단위 평시/감염 전환형</td></tr>
+<tr><td>기밀 불량</td><td>마감 후 관통부 미실링, 조명·점검구 틈</td><td>준공 전 <b>기밀·차압 시험</b>, 커미셔닝, 연기시험(Smoke test)으로 기류 방향 확인</td></tr>
+<tr><td>오수 처리 미흡</td><td>멸균조 미가동, 통기 배출 경로 미검토</td><td>멸균 운전 기록, 통기관 처리, 정기 성능 확인</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>음압격리병실은 <b>전실–차압–환기–HEPA 배기–오수 멸균</b>의 5요소가 하나라도 무너지면 격리 기능을 잃는다. 설계 단계에서 전용 계통·CAV Offset 제어·BIBO HEPA·N+1 배기팬을 확보하고, 시공 단계에서 기밀 시공과 누설시험, 준공 시 커미셔닝·TAB·연기시험으로 성능을 검증해야 한다. 평상시에는 일반병실, 유행 시에는 음압 전환이 가능한 <b>유연한 병동 설계</b>와 차압 상시 감시가 향후 방향이다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 음압병실 점검의 기본은 <b>차압계 표시값을 휴대용 미차압계로 교차 측정</b>하는 것이다. 자주 보이는 지적사항: ① 차압센서 영점 드리프트로 표시는 −3 Pa이나 실측은 −1 Pa 미만, ② 배기 HEPA 차압이 초기 대비 2배 이상인데 교체 기록 없음(배기량 감소 → 음압 약화), ③ 전실 인터록을 운영 편의로 해제, ④ 배기팬 예비기 절환 시험 미실시, ⑤ 오수 멸균조 운전 기록 누락. 점검표에 "차압 실측–표시값–경보 설정값, 급·배기 풍량 실측(Offset), HEPA 차압"을 함께 남기면 개선 근거가 분명해진다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>압력구배 평면도</b>(그림 1): 복도 0 → 전실 −2.5 → 병실 −5 Pa, 문틈 누기 화살표, 인터록 도어.</li>
+<li><b>차압–Offset 곡선</b>(그림 2): Q = Cd·A·√(2Δp/ρ), 누기면적별 비교.</li>
+<li><b>공조·배기 계통도</b>(그림 3): 전용 AHU → CAV → 병실 → BIBO HEPA → 배기팬(N+1) → 옥상 배출, 차압센서·경보.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>압력구배(복도&gt;전실&gt;병실)</span><span>−2.5 Pa 이상 차압</span><span>전실·인터록 도어</span><span>환기 6회/h(고시)·12회/h(ASHRAE)</span><span>전외기·재순환 금지</span><span>배기 HEPA 99.97%</span><span>BIBO 하우징·누설시험</span><span>풍량차(Offset) 제어·CAV</span><span>차압 상시 감시·경보</span><span>단독 배기·이격 배출</span><span>오수 소독·멸균 후 방류</span><span>음압격리병실 고시·의료법 시행규칙</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: 실압을 주변보다 낮게 유지해 공기 매개 감염원의 외부 유출을 막는 격리병실(300병상 이상 종합병원 의무).</li>
+<li>전실: 출입구에 설치, 병실문·전실문 동시 개방 불가(인터록).</li>
+<li>차압: 병실↔전실, 음압구역↔비음압구역 각 −2.5 Pa 이상, 차압계·경보 상시 설치.</li>
+<li>환기: 병실·전실 6회/h 이상(고시), 전외기·재순환 금지(ASHRAE 170은 12회/h).</li>
+<li>필터·배기: 급기 HEPA 또는 기밀댐퍼, 배기 HEPA 99.97% 이상, 외기도입구와 이격해 단독 배출.</li>
+<li>오수·운영: 음압구역 오수는 소독·멸균 후 방류, 정기 차압·풍량·HEPA 점검.</li></ol>
+
+<p class="small">※ 그림 1: 실 치수·압력값은 설계 예시(고시 최소 −2.5 Pa 확보 개념), 누기량 Cd 0.61·ρ 1.2 kg/m³·틈새 0.018 m². 그림 2: 오리피스 누기식, 유효 누기면적은 가정값(실제는 기밀시험으로 산정). 그림 3: 개념 계통도. 고시 수치는 「음압격리병실 설치 및 운영에 관한 고시」 별표(법제처 게시본) 확인, 의료법 시행규칙 설치 병상수 기준과 질병관리청 지침은 최신 고시 확인.<br>내일 주제: [73/98] 자연환기·기계환기 방식</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

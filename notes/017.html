@@ -1,0 +1,125 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[17/98] PMV·PPD·온열지표</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/017.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 17 / 98 · A등급 · 건축환경·열성능</span>
+<h1>PMV · PPD · 온열지표</h1>
+<div class="meta">출제 12회(101~140회) · 최근 4년(2023~) 6회 · 관련: 습공기선도, 복사냉난방·MRT, 기류·드래프트, 에너지절약 설정온도, 조닝</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 예상온열감(PMV)과 예상불만족률(PPD)의 정의 및 상호관계에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 인체의 온열쾌적에 영향을 미치는 요소를 설명하고, PMV·PPD를 포함한 온열환경 평가지표(ET, CET, OT, SET 등)의 특징을 비교하시오. 또한 쾌적성을 유지하면서 에너지를 절감할 수 있는 공조 설계·운전 방안을 기술하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>온열쾌적(Thermal Comfort)이란 "열환경에 만족을 느끼는 마음의 상태"(ASHRAE 55)로, 인체의 <b>산열량과 방열량이 평형</b>을 이루고 체온조절 부담이 최소일 때 얻어진다. 공기온도만으로는 쾌적을 판단할 수 없으므로 <b>환경 4요소 + 인체 2요소</b>를 함께 반영한 지표가 필요하며, 대표가 Fanger의 <b>PMV·PPD</b>(ISO 7730, ASHRAE 55)이다. 쾌적범위 안에서 설정온도를 최대한 완화하는 것이 에너지절약 설계의 출발점이다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 인체 열평형과 온열 6요소</b></p>
+<p>열평형식: <b>S = M − W − (C + R) − E − C<sub>res</sub> − E<sub>res</sub></b> (S=0이면 열적 중립). M: 대사량, W: 외부일, C+R: 대류·복사, E: 피부 증발, res: 호흡.</p>
+<table><tr><th style="width:16%">구분</th><th style="width:22%">요소</th><th>내용·단위</th></tr>
+<tr><td rowspan="4">환경 4요소</td><td>건구온도 t<sub>a</sub></td><td>대류 방열 결정, 가장 큰 영향 (℃)</td></tr>
+<tr><td>상대습도 RH</td><td>증발 방열 결정, 고온에서 영향 큼 (%)</td></tr>
+<tr><td>기류속도 v</td><td>대류계수 h<sub>c</sub>∝√v, 드래프트 유발 (m/s)</td></tr>
+<tr><td>평균복사온도 MRT</td><td>주위 표면온도의 가중평균, 글로브온도계로 측정: t<sub>r</sub> ≈ [(t<sub>g</sub>+273)<sup>4</sup> + 2.5×10<sup>8</sup>·v<sup>0.6</sup>(t<sub>g</sub>−t<sub>a</sub>)]<sup>1/4</sup> − 273</td></tr>
+<tr><td rowspan="2">인체 2요소</td><td>대사량 Met</td><td>1 met = 58.2 W/m² (의자 안정), 사무작업 1.1~1.2 met</td></tr>
+<tr><td>착의량 Clo</td><td>1 clo = 0.155 m²·K/W, 여름 0.5 / 겨울 1.0 clo</td></tr></table>
+
+<p><b>2. PMV·PPD (Fanger, ISO 7730)</b></p>
+<ul><li><b>PMV</b>(Predicted Mean Vote): 6요소로 열부하(산열−방열)를 계산해 다수 재실자의 평균 온열감을 <b>ASHRAE 7점 척도(−3 추움 ~ +3 더움)</b>로 예측. PMV = (0.303e<sup>−0.036M</sup> + 0.028)·L</li>
+<li><b>PPD</b>(Predicted Percentage of Dissatisfied): PMV로부터 불만족 비율 예측. <b>PPD = 100 − 95·exp(−0.03353·PMV⁴ − 0.2179·PMV²)</b> → PMV=0에서도 <b>최소 5%</b>는 불만족(개인차).</li>
+<li><b>권장 쾌적역</b>: −0.5 &lt; PMV &lt; +0.5, PPD &lt; 10% (ISO 7730 카테고리 B, ASHRAE 55). 카테고리 A ±0.2(PPD&lt;6%), C ±0.7(PPD&lt;15%).</li>
+<li>적용범위(ISO 7730): t<sub>a</sub> 10~30℃, MRT 10~40℃, v 0~1 m/s, 0.8~4 met, 0~2 clo, 정상상태 실내. → 자연환기 건물·과도상태엔 <b>적응형 쾌적모델</b> 병행.</li></ul>
+<div class="fig"><img src="017/fig1.png" style="width:86%"><div class="cap">그림 1 — PMV ±0.5에서 PPD 10%, ±1에서 26%, ±2에서 77%. 곡선은 PMV=0 대칭이며 최솟값 5%.</div></div>
+
+<p><b>3. 국부 불쾌감(ISO 7730·ASHRAE 55)</b> — PMV가 중립이어도 다음이 있으면 불만족 발생</p>
+<table><tr><th style="width:22%">항목</th><th>내용 및 대책</th></tr>
+<tr><td>드래프트(DR)</td><td>기류속도·난류강도·온도 함수, 콜드드래프트 → 창하부 방열, 취출구 도달거리 검토</td></tr>
+<tr><td>상하 온도차</td><td>머리(1.1m)–발목(0.1m) 온도차 3℃ 이내 권장(카테고리 B) → 바닥난방·저속 치환환기</td></tr>
+<tr><td>바닥 표면온도</td><td>19~29℃ 범위 권장(카테고리 A·B) → 바닥복사 공급수온 제한</td></tr>
+<tr><td>복사 비대칭</td><td>차가운 창·더운 천장 → 고단열 창호, 천장복사 표면온도 제한</td></tr></table>
+
+<p><b>4. 온열환경 평가지표 비교</b></p>
+<table><tr><th style="width:17%">지표</th><th style="width:30%">고려 요소</th><th>정의·특징</th></tr>
+<tr><td>유효온도 ET</td><td>기온·습도·기류(3요소)</td><td>Yaglou, RH 100%·무풍 상태의 등가 온도. 복사 미반영, 저온에서 습도 과대평가</td></tr>
+<tr><td>수정유효온도 CET</td><td>ET + 복사(글로브온도)</td><td>건구온도 대신 글로브온도 사용</td></tr>
+<tr><td>신유효온도 ET*</td><td>4요소 + Met·Clo</td><td>RH 50% 기준 등가온도, 2노드 모델(Gagge)</td></tr>
+<tr><td>표준유효온도 SET*</td><td>6요소 전부</td><td>RH 50%·정지기류·표준 착의/대사 기준 등가온도. ASHRAE 55 <b>고기류(&gt;0.2 m/s) 냉각효과</b> 평가에 사용</td></tr>
+<tr><td>작용온도 OT</td><td>기온·MRT·기류</td><td>t<sub>o</sub> = (h<sub>c</sub>t<sub>a</sub> + h<sub>r</sub>t<sub>r</sub>)/(h<sub>c</sub>+h<sub>r</sub>) ≈ (t<sub>a</sub>+MRT)/2 (v&lt;0.2 m/s). 복사냉난방 평가</td></tr>
+<tr><td>PMV·PPD</td><td>6요소 전부</td><td>정상상태 열평형 기반, 국제표준(ISO 7730), 쾌적범위 정량화</td></tr>
+<tr><td>불쾌지수 DI</td><td>기온·습도</td><td>DI = 0.72(t<sub>d</sub>+t<sub>w</sub>)+40.6, 여름철 대중 지표</td></tr>
+<tr><td>WBGT</td><td>습구·글로브·건구</td><td>옥외 0.7t<sub>nwb</sub>+0.2t<sub>g</sub>+0.1t<sub>a</sub>, 산업현장 <b>폭염·열사병</b> 관리</td></tr></table>
+<div class="fig"><img src="017/fig2.png" style="width:90%"><div class="cap">그림 2 — RH 50%에서 쾌적 작용온도: 겨울(1.0clo) 약 20.3~24.5℃, 여름(0.5clo) 약 23.9~26.9℃. 습도가 높을수록 상한온도가 낮아져 영역이 왼쪽으로 기운다.</div></div>
+
+<p><b>5. 쾌적성 유지형 에너지절약 설계·운전</b></p>
+<table><tr><th style="width:18%">구분</th><th>방안</th></tr>
+<tr><td>설정온도</td><td>PMV ±0.5 범위 내 <b>계절별 가변 설정</b>(여름 상한·겨울 하한 활용), 공공기관 냉방 28℃·난방 18℃ 기준(최신 고시 확인), 쿨비즈로 clo↓</td></tr>
+<tr><td>기류 활용</td><td>실링팬·개인 송풍으로 v↑ → 쾌적 상한 상승(그림 3), 냉방 설정온도 1~2℃ 완화</td></tr>
+<tr><td>복사·MRT</td><td>복사냉난방·외단열·고성능 창으로 MRT를 실온에 근접 → 낮은 공기온도로 난방(OT 기준 제어)</td></tr>
+<tr><td>습도 제어</td><td>여름 제습(잠열 분리, 데시칸트·DOAS)으로 상한온도 확보, 겨울 가습 40% 내외</td></tr>
+<tr><td>제어</td><td>DDC에 PMV 연산(온습도·기류·MRT 센서) → <b>PMV 제어</b>, 재실·CO<sub>2</sub> 연동, 조닝(외주부 복사영향)</td></tr></table>
+<div class="fig"><img src="017/fig3.png" style="width:86%"><div class="cap">그림 3 — 같은 습도·착의에서 기류속도 0.1→0.9 m/s로 높이면 PMV +0.5 도달온도가 26.9→28.8℃로 상승. ISO 7730 PMV는 고기류 냉각효과를 과소평가하는 경향이 있어 ASHRAE 55는 SET 기반으로 별도 평가한다.</div></div>
+
+<p><b>6. 문제점 및 대책</b></p>
+<table><tr><th style="width:24%">문제점</th><th>대책</th></tr>
+<tr><td>Met·Clo 가정 오차(개인차)</td><td>재실자 설문(TSV) 병행, 개인 제어(개별 취출·퍼스널 공조)</td></tr>
+<tr><td>정상상태 가정, 자연환기 건물 부적합</td><td>적응형 쾌적모델(ASHRAE 55, EN 16798-1) 병행</td></tr>
+<tr><td>실내 온도센서만으로 제어</td><td>MRT·습도 보정, 센서 위치(벽면 일사·발열원 회피) 개선</td></tr>
+<tr><td>국부 불쾌감 미반영</td><td>드래프트·상하온도차·복사비대칭 별도 검토</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>PMV·PPD는 6요소를 통합한 국제 표준지표이나 <b>정상상태·평균 재실자</b> 가정의 한계가 있으므로, 국부 불쾌감·적응형 모델과 함께 써야 한다. 설계자는 공기온도 일변도의 제어에서 벗어나 <b>MRT·습도·기류를 조합해 같은 쾌적을 더 적은 에너지로</b> 달성하는 방향(복사냉난방, 제습분리, 기류 활용, PMV 제어)으로 계획해야 하며, 이것이 ZEB·탄소중립 시대의 쾌적 설계다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 오피스 민원이 "춥다/덥다"로 반복되는 경우, 성능점검 시 온습도계만이 아니라 <b>글로브온도계(MRT)·열선풍속계(기류)</b>로 6요소를 실측해 PMV·PPD를 산출하면 원인이 명확해진다. 예: 커튼월 외주부는 실온 24℃라도 MRT가 낮아 PMV −0.8 → ① 외주부 FCU/방열 보강 ② 취출구 방향 조정(드래프트) ③ 내·외주부 조닝 분리 설정을 제안. 실측 PMV 표를 첨부하면 "정량 진단 → 개선"형 보고서가 된다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>PMV–PPD 곡선</b>(그림 1): 7점 척도, ±0.5에서 10%, 최솟값 5%, 카테고리 A·B·C 음영.</li>
+<li><b>습공기선도 위 쾌적역</b>(그림 2): 여름·겨울 쾌적영역 2개, 습도 상한선.</li>
+<li><b>기류속도–쾌적 상한</b>(그림 3) 또는 <b>인체 열평형 모식도</b>(대사→대류·복사·증발·호흡 화살표).</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>온열 6요소(4환경+2인체)</span><span>인체 열평형 S=0</span><span>PMV 7점 척도(−3~+3)</span><span>PPD 최소 5%</span><span>쾌적역 ±0.5·PPD 10%</span><span>ISO 7730·ASHRAE 55</span><span>1 met=58.2 W/m²</span><span>1 clo=0.155 m²K/W</span><span>MRT·글로브온도</span><span>작용온도 OT</span><span>ET·CET·SET*</span><span>국부불쾌감(드래프트·상하온도차)</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: PMV는 Fanger의 인체 열평형식으로 다수 재실자 평균 온열감을 −3(추움)~+3(더움) 7점 척도로 예측한 지표(ISO 7730).</li>
+<li>입력: 환경 4요소(기온·습도·기류·MRT) + 인체 2요소(대사량 met·착의량 clo).</li>
+<li>PPD: PMV에 대한 예상 불만족률, PPD = 100 − 95·exp(−0.03353PMV⁴ − 0.2179PMV²).</li>
+<li>관계: PMV=0에서도 PPD 5%, ±0.5 → 10%, ±1 → 약 26%, 0 기준 대칭 종형곡선.</li>
+<li>쾌적기준: −0.5&lt;PMV&lt;+0.5, PPD&lt;10%(ISO 7730 B·ASHRAE 55), 국부불쾌감 별도 검토.</li>
+<li>의견: 정상상태 가정의 한계를 적응형 모델로 보완하고, 쾌적역 내 설정온도 완화·PMV 제어로 에너지 절감.</li></ol>
+
+<p class="small">※ 그림은 ISO 7730 PMV 알고리즘을 직접 구현해 계산(ISO 부록 예제 22℃·RH60%·0.1m/s·1.2met·0.5clo → PMV −0.75 일치 검증). 그림 2: t<sub>a</sub>=MRT, v=0.1 m/s, 1.1 met, RH 10~90%, 포화수증기압 Magnus식. 그림 3: RH 50%, 1.1 met, 0.5 clo, t<sub>a</sub>=MRT. 국부불쾌감 수치는 ISO 7730 카테고리 B 기준이며, 국내 법령 설정온도는 시험 전 최신 고시로 확인하세요.<br>내일 주제: [18/98] 안전관리·중대재해</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

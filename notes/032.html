@@ -1,0 +1,123 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[32/98] VAV·CAV 방식</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/032.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 32 / 98 · A등급</span>
+<h1>VAV · CAV 방식</h1>
+<div class="meta">출제 16회(101~140회) · 최근 4년(2023~) 4회 · 관련: 송풍기 상사법칙·풍량제어, 덕트 정압 측정, 자동제어 DDC, 필요환기량, TAB</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 변풍량(VAV) 공조방식에서 덕트 정압제어(Static Pressure Control)와 정압 리셋(Reset) 제어에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 단일덕트 정풍량(CAV) 방식과 변풍량(VAV) 방식을 비교하고, VAV 유닛의 종류별 특징, VAV 시스템의 제어방법 및 저부하 시 발생하는 문제점과 대책에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>단일덕트 방식은 실 부하 변동에 <b>급기온도를 바꾸는 CAV(정풍량)</b>와 <b>급기풍량을 바꾸는 VAV(변풍량)</b>로 나뉜다. 공조 에너지 중 송풍동력 비중이 크고 축동력은 풍량의 약 3승에 비례하므로(상사법칙), 부분부하 시간이 긴 사무소 건물에서는 VAV + 송풍기 회전수 제어가 반송동력 절감의 핵심이다. 다만 <b>저부하 시 최소외기량·기류분포·습도제어</b> 문제가 따르므로 제어 시퀀스까지 함께 설계해야 한다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 부하 대응 원리</b> — 현열부하 q<sub>s</sub>[kW] = 1.21·Q[m³/s]·(t<sub>r</sub> − t<sub>s</sub>) (공기 ρc<sub>p</sub> ≈ 1.21 kJ/m³·K)</p>
+<ul><li>CAV: Q 일정, (t<sub>r</sub> − t<sub>s</sub>)를 변화 → 재열·혼합으로 급기온도 조절, 송풍동력 일정.</li>
+<li>VAV: t<sub>s</sub> 일정(또는 리셋), Q를 변화 → 존별 VAV 유닛이 풍량 조절, 송풍기는 덕트 정압을 유지하도록 회전수 제어.</li></ul>
+
+<p><b>2. CAV·VAV 비교</b></p>
+<table><tr><th style="width:16%">구분</th><th>정풍량(CAV)</th><th>변풍량(VAV)</th></tr>
+<tr><td>제어량</td><td>급기온도(풍량 일정)</td><td>급기풍량(급기온도 일정·리셋)</td></tr>
+<tr><td>송풍동력</td><td>연중 일정 → 큼</td><td>부분부하 시 크게 감소(그림 2)</td></tr>
+<tr><td>개별제어</td><td>곤란(존별 재열 필요)</td><td>존별 온도제어 용이</td></tr>
+<tr><td>설비용량</td><td>존 최대부하 합계로 선정</td><td><b>부하 동시사용률(Diversity)</b> 반영 → 공조기·덕트 축소 가능</td></tr>
+<tr><td>환기·기류</td><td>환기량·기류 안정, 청정도 유지 유리</td><td>저풍량 시 외기량 부족·콜드 드래프트 우려</td></tr>
+<tr><td>초기비·관리</td><td>낮음, 단순</td><td>VAV 유닛·DDC로 높음, 정기 TAB 필요</td></tr>
+<tr><td>적용</td><td>클린룸·병원 수술실·실험실 등 풍량 고정 필요실, 대공간</td><td>사무소·업무시설 내주부 등 부하변동 큰 다수 존</td></tr></table>
+
+<div class="fig"><img src="032/fig3.png"><div class="cap">그림 3 — (a) 덕트 정압센서 신호로 급기팬 인버터를 제어하고, 각 VAV 유닛은 실온에 따라 풍량설정을 바꾼다. (b) 냉방 시 최대→최소풍량, 불감대에서 최소풍량 유지, 난방 시 최소풍량 + 재열.</div></div>
+
+<p><b>3. VAV 유닛의 종류</b></p>
+<table><tr><th style="width:17%">종류</th><th>원리</th><th>특징</th></tr>
+<tr><td>교축형(Throttling)</td><td>댐퍼로 유로를 교축해 풍량 조절. 풍량센서 유무에 따라 <b>압력독립형</b>/압력종속형</td><td>가장 일반적, 송풍동력 절감 효과 최대. 압력독립형은 덕트 정압 변동에도 설정풍량 유지</td></tr>
+<tr><td>바이패스형</td><td>잉여 급기를 천장 플리넘(환기측)으로 바이패스</td><td>실 공급풍량만 변하고 <b>총 송풍량은 일정 → 동력 절감 없음</b>, 소규모·정속팬 시스템용</td></tr>
+<tr><td>유인형(Induction)</td><td>1차 고압공기로 실내(플리넘) 공기 유인</td><td>실 기류량 확보 유리 / 1차 정압 높아 동력·소음 증가</td></tr>
+<tr><td>팬구동형(FPB)</td><td>유닛 내 소형 팬 탑재(직렬형·병렬형)</td><td>저부하에도 기류량 유지, 플리넘 열 재이용 / 팬 소음·전력, 유지관리 부위 증가</td></tr></table>
+
+<p><b>4. 제어방식</b></p>
+<table><tr><th style="width:20%">제어</th><th>내용</th></tr>
+<tr><td>덕트 정압 일정제어</td><td>주덕트 약 2/3 지점(말단 측) 정압을 설정치로 유지하도록 급기팬 회전수 PID 제어. 단순하나 저부하 시 불필요한 정압 유지 → 동력 손실(그림 1 C점)</td></tr>
+<tr><td><b>정압 리셋제어</b></td><td>DDC가 각 VAV 댐퍼 개도를 감시, 가장 많이 열린 유닛이 거의 전개되도록 정압 설정치를 낮춤(Trim &amp; Respond). 시스템곡선이 원점 통과 곡선에 근접 → 동력 ≈ Q³(그림 1 D점)</td></tr>
+<tr><td>풍량합산제어</td><td>각 VAV 요구풍량 합계로 송풍기 풍량을 직접 제어(정압센서 위치 문제 회피)</td></tr>
+<tr><td>급기온도 리셋</td><td>저부하 시 급기온도 상향 → 재열 감소·이코노마이저 연장. 단 풍량 증가로 팬동력과 상충, 제습 한계 확인</td></tr>
+<tr><td>환기팬 추종</td><td>급기량 − 환기량 차를 일정하게(풍량 트래킹) 또는 실압 제어 → 건물 정압·외기량 유지</td></tr></table>
+
+<div class="fig"><img src="032/fig1.png" style="width:76%"><div class="cap">그림 1 — 같은 60% 풍량이라도 댐퍼 교축(B)은 고정속 곡선을 따라 정압이 오르고, 회전수 제어 시 정압 일정(C, 약 70% 회전수)보다 정압 리셋(D, 60% 회전수)이 운전점을 더 낮춘다.</div></div>
+<div class="fig"><img src="032/fig2.png" style="width:72%"><div class="cap">그림 2 — 풍량 60%에서 축동력비: 토출댐퍼 약 92%, 인버터+정압일정 약 34%, 인버터+정압리셋 약 22%(계산 예시값).</div></div>
+
+<p><b>5. 설계·시공 고려사항</b></p>
+<ul><li>최소풍량: 환기량·기류분포·재열 요구로 결정(통상 최대풍량의 30~40% 내외, 설계조건에 따라 다름), 실내공기질 유지기준과 연계.</li>
+<li>취출구: 저풍량에서도 도달거리 확보되는 <b>고유인형·라인형(코안다 효과)</b> 디퓨저 선정.</li>
+<li>정압센서 위치: 말단부 근처(주덕트 약 2/3), 분기 다수 시 복수 센서 최솟값 선택.</li>
+<li>VAV 유닛 입구 직관부 확보(풍량센서 정확도, 통상 덕트 지름의 수 배), 유닛 소음(NC) 검토, 점검구 확보.</li>
+<li>에너지절약설계기준의 송풍기 가변속(인버터) 제어 관련 권장 항목 반영 (최신 고시 확인).</li></ul>
+
+<p><b>6. 문제점과 대책</b></p>
+<table><tr><th style="width:22%">문제점</th><th>원인</th><th>대책</th></tr>
+<tr><td>최소외기량 부족</td><td>총 급기량 감소에 비례해 외기량 감소</td><td>외기 풍량측정장치(OA 플로스테이션)로 외기 댐퍼 독립제어, <b>DOAS(외기전용) 병용</b>, CO<sub>2</sub> 기반 DCV</td></tr>
+<tr><td>기류 정체·콜드 드래프트</td><td>저풍량 시 도달거리 감소(덤핑)</td><td>고유인 디퓨저, 최소풍량 설정, 팬구동형 유닛</td></tr>
+<tr><td>습도 상승</td><td>저풍량·급기온도 리셋 시 제습량 부족</td><td>급기온도 리셋 상한 제한, 노점 제어, 재열 최소화 시퀀스</td></tr>
+<tr><td>재열 에너지 과다</td><td>최소풍량 과대 설정</td><td>최소풍량 재산정(TAB), 듀얼 맥시멈 제어</td></tr>
+<tr><td>헌팅·소음</td><td>제어 파라미터 부적정, 과도한 정압</td><td>PID 튜닝, 정압 리셋, 소음기·유닛 위치 조정</td></tr>
+<tr><td>건물 압력 불균형</td><td>급·환기팬 추종 불량</td><td>풍량 트래킹 + 실압 감시, 출입구 바람 점검</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>VAV는 송풍동력을 크게 줄이는 방식이지만, 효과의 대부분은 <b>회전수 제어 + 정압 리셋</b>이라는 제어 품질에서 나온다. 설계 단계에서 최소풍량·외기량·취출구를 함께 검토하고, 준공 후 TAB와 성능점검으로 제어 시퀀스가 의도대로 동작하는지 확인해야 실제 절감이 실현된다. 외기 처리는 DOAS로 분리하는 방향이 실내공기질과 에너지 측면에서 유리하다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검에서 자주 보는 VAV 시스템 이상은 ① 정압 설정치가 준공 당시 높은 값으로 고정되어 인버터가 늘 고주파수로 운전, ② VAV 유닛 풍량센서 오염·튜브 이탈로 실제 풍량과 표시값 불일치, ③ 최소풍량 과대로 동절기 재열 과다, ④ 외기 댐퍼 고정으로 저부하 시 CO<sub>2</sub> 상승이다. 인버터 주파수·덕트 정압·VAV 댐퍼 개도 트렌드를 BAS에서 받아 "정압 리셋 적용 + 최소풍량 재설정"을 제안하면 정량적인 개선안이 된다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>송풍기 특성곡선 × 시스템곡선</b>(그림 1): 댐퍼·정압일정·정압리셋 운전점 비교.</li>
+<li><b>풍량비–축동력비 선도</b>(그림 2): 제어방식별 곡선, L∝N³ 표기.</li>
+<li><b>VAV 계통도 + 존 제어 시퀀스</b>(그림 3): AHU–정압센서–INV–VAV 유닛(풍량센서·댐퍼·재열)–TC, 최대/최소풍량·불감대·재열 구간.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>CAV: 급기온도 제어</span><span>VAV: 급기풍량 제어</span><span>교축형·압력독립형</span><span>바이패스형(동력절감 無)</span><span>팬구동형(직렬·병렬)</span><span>덕트 정압제어(2/3 지점)</span><span>정압 리셋(Trim &amp; Respond)</span><span>급기온도 리셋</span><span>최소풍량·최소외기량</span><span>DOAS 병용</span><span>동시사용률(Diversity)</span><span>L∝N³ 반송동력 절감</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: 덕트 정압제어는 VAV 시스템에서 주덕트 정압을 설정치로 유지하도록 급기팬 회전수를 제어하는 방식.</li>
+<li>원리: VAV 유닛 개도 변화 → 덕트 정압 변동 → 정압센서(주덕트 약 2/3 지점) 신호로 인버터 PID 제어.</li>
+<li>한계: 정압 일정 시 저부하에도 높은 정압 유지 → 시스템곡선이 원점을 지나지 않아 동력 절감 제한.</li>
+<li>정압 리셋: DDC가 VAV 댐퍼 개도를 감시해 최대 개도 유닛이 거의 전개되도록 설정치를 하향(Trim &amp; Respond).</li>
+<li>효과: 운전점이 원점 통과 곡선에 근접 → 축동력 ≈ Q³, 소음·VAV 유닛 교축손실 감소.</li>
+<li>의견: DDC 연동 정압 리셋을 기본 적용하고, 최소외기량은 별도 외기 풍량제어 또는 DOAS로 확보해야 한다.</li></ol>
+
+<p class="small">※ 그림 1·2: 후곡형 송풍기 가정, 100% 회전수 정압곡선 Ps = 1250 − 450(Q/10)² [Pa], 효율 η = 0.78 − 0.55(Q/(10·N비) − 1)², 설계점 10 m³/s·800 Pa, 정압 일정 설정 250 Pa(시스템곡선 P = 250 + 550(Q/10)²). 상사법칙으로 회전수별 곡선을 구해 운전점·축동력을 계산한 예시값입니다. 그림 3의 최소풍량 30%·불감대 21~24℃는 예시 설정값입니다. 법령 기준값은 시험 전 최신 고시로 확인하세요.<br>내일 주제: [33/98] 가스설비·도시가스</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

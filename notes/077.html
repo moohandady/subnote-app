@@ -1,0 +1,137 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[77/98] 열역학 기초(임계점·톰슨효과·물성)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/077.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 77 / 98 · A등급</span>
+<h1>열역학 기초 (열역학 법칙 · 임계점 · 줄-톰슨 효과 · 물성)</h1>
+<div class="meta">출제 11회(101~140회) · 최근 4년(2023~) 2회 · 관련: 히트펌프·COP, 냉매, 습공기선도, 흡수식 냉동기, 가스설비(정압기), 유체역학</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 줄-톰슨 효과(Joule-Thomson Effect)와 역전온도(Inversion Temperature)에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 열역학 제0~3법칙과 엔트로피·엑서지의 개념을 설명하고, 물·냉매의 임계점과 줄-톰슨 효과 등 기초 물성이 건축 기계설비(냉동·공조·가스설비)의 설계 및 운전에 미치는 영향에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>열역학은 <b>에너지의 양(제1법칙)과 질·방향(제2법칙)</b>을 다루는 학문으로, 냉동기·히트펌프·보일러·공조기 등 모든 열원·공조설비의 성능 한계를 규정한다. 설비 기술자는 ① 에너지 보존과 엔탈피 수지, ② 엔트로피·엑서지에 의한 이론 효율 한계(카르노), ③ 임계점·포화압력·잠열 등 <b>작동유체 물성</b>, ④ 교축 시 온도변화(<b>줄-톰슨 효과</b>)를 이해해야 냉매 선정, 사이클 효율 개선, 감압부 결빙 같은 현장 문제를 바르게 판단할 수 있다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 열역학 법칙</b></p>
+<table><tr><th style="width:12%">법칙</th><th style="width:43%">내용</th><th>설비 적용·의미</th></tr>
+<tr><td>제0법칙</td><td>A=C, B=C 열평형이면 A=B 열평형 → <b>온도의 정의</b></td><td>온도계·센서 측정 원리(측정체와 열평형)</td></tr>
+<tr><td>제1법칙</td><td>에너지 보존: 밀폐계 Q = ΔU + W, 개방계(정상유동) q = Δh + w (+Δke+Δpe) / 제1종 영구기관 부정</td><td>열교환기·코일 열수지 q = G·c·Δt = G·Δh, 냉동사이클 Q<sub>c</sub> = Q<sub>e</sub> + W</td></tr>
+<tr><td>제2법칙</td><td>열은 스스로 저온→고온 이동 불가(클라우지우스), 단일 열원으로 100% 일 변환 불가(켈빈-플랑크) / <b>고립계 엔트로피 증가 ΔS ≥ 0</b> / 제2종 영구기관 부정</td><td>카르노 효율 η = 1 − T<sub>L</sub>/T<sub>H</sub>, 냉동 COP<sub>C</sub> = T<sub>L</sub>/(T<sub>H</sub>−T<sub>L</sub>), 난방 COP<sub>H</sub> = T<sub>H</sub>/(T<sub>H</sub>−T<sub>L</sub>) → 온도차(리프트) 축소가 효율 향상의 본질</td></tr>
+<tr><td>제3법칙</td><td>0 K에서 완전결정의 엔트로피 = 0, 유한 과정으로 절대영도 도달 불가(네른스트)</td><td>엔트로피 절대값 기준, 극저온 냉동의 한계</td></tr></table>
+
+<p><b>2. 엔트로피와 엑서지(그림 3)</b></p>
+<ul><li><b>엔트로피</b> dS = δQ<sub>rev</sub>/T [kJ/K]: 비가역성(마찰·유한 온도차 전열·교축·혼합)의 척도. 실제 사이클 S<sub>gen</sub> &gt; 0.</li>
+<li><b>엑서지(유효에너지)</b>: 환경상태(T<sub>0</sub>)까지 가역적으로 얻을 수 있는 최대 일. 열 Q의 엑서지 E = Q(1 − T<sub>0</sub>/T), 손실 엑서지 = T<sub>0</sub>·S<sub>gen</sub>(구이-스토돌라).</li>
+<li>T<sub>0</sub> 25 ℃ 기준 엑서지율: 45 ℃ 온수 6.3 %, 80 ℃ 15.6 %, 0.8 MPa 증기(약 170 ℃) 32.7 % → <b>저온 난방에 고온 연소열을 쓰는 것은 엑서지 낭비</b>, 히트펌프·폐열 캐스케이드 이용이 합리적.</li>
+<li>예) 냉수 7 ℃·응축 35 ℃ 카르노 COP = 280.15/28 = <b>10.0</b>, 외기 0 ℃→난방수 45 ℃ 카르노 COP<sub>H</sub> = 318.15/45 = <b>7.1</b>.</li></ul>
+
+<p><b>3. 이상기체 상태식과 상태변화</b></p>
+<ul><li><b>Pv = RT, PV = mRT</b> (P 절대압, T 절대온도), 공기 R = 0.287 kJ/(kg·K), c<sub>p</sub> − c<sub>v</sub> = R, k = c<sub>p</sub>/c<sub>v</sub>(공기 1.4). 보일(T 일정 PV = C), 샤를(P 일정 V/T = C).</li>
+<li>실제기체: 압축계수 Z = Pv/RT, 고압·저온·임계점 부근에서 Z ≠ 1 → 냉매는 물성표·선도(CoolProp, REFPROP) 사용.</li></ul>
+<table><tr><th>변화</th><th>관계식</th><th>일 w(밀폐계)</th><th>설비 예</th></tr>
+<tr><td>등적</td><td>P/T = C</td><td>0</td><td>밀폐 배관 내 수온 상승 → 압력 상승(팽창탱크 필요)</td></tr>
+<tr><td>등압</td><td>v/T = C</td><td>P(v<sub>2</sub>−v<sub>1</sub>)</td><td>코일 가열·냉각, 증발·응축</td></tr>
+<tr><td>등온</td><td>Pv = C</td><td>RT ln(v<sub>2</sub>/v<sub>1</sub>)</td><td>이상적 다단 압축(중간냉각)의 목표</td></tr>
+<tr><td>단열(가역)</td><td>Pv<sup>k</sup> = C, s = C</td><td>(P<sub>1</sub>v<sub>1</sub>−P<sub>2</sub>v<sub>2</sub>)/(k−1)</td><td>이상 압축기(등엔트로피 효율 기준)</td></tr>
+<tr><td>교축</td><td>h<sub>1</sub> = h<sub>2</sub></td><td>0 (비가역)</td><td>팽창밸브, 감압밸브, 정압기</td></tr></table>
+
+<p><b>4. 임계점·삼중점과 작동유체 물성(그림 1)</b></p>
+<ul><li><b>임계점</b>: 포화액선과 건포화증기선이 만나는 점, 증발잠열 = 0, 이상에서는 액·기 구분 없는 <b>초임계 유체</b>. 물 <b>373.95 ℃ · 22.064 MPa</b>(IAPWS).</li>
+<li><b>삼중점</b>: 고·액·기 3상 공존, 물 <b>0.01 ℃(273.16 K) · 611.7 Pa</b>. 물 비열 4.19 kJ/(kg·K), 0 ℃ 융해잠열 약 334 kJ/kg, 100 ℃ 증발잠열 약 2,257 kJ/kg.</li></ul>
+<table><tr><th>유체</th><th>임계온도 [℃]</th><th>임계압력 [MPa]</th><th>설비상 의미</th></tr>
+<tr><td>물(R-718)</td><td>373.95</td><td>22.064</td><td>보일러·지역난방, 초임계 발전</td></tr>
+<tr><td>CO<sub>2</sub>(R-744)</td><td>30.98</td><td>7.377</td><td>외기·방열온도가 임계 이상 → <b>초월임계 사이클</b>(응축기 대신 가스쿨러), 고온 급탕 히트펌프 유리</td></tr>
+<tr><td>R-410A</td><td>71.34</td><td>4.901</td><td>임계온도 낮아 고외기 시 잠열·COP 감소 큼</td></tr>
+<tr><td>R-32</td><td>78.11</td><td>5.783</td><td>R-410A 대체(GWP 675), 토출온도 높음</td></tr>
+<tr><td>R-134a / R-1234yf</td><td>101.06 / 94.7</td><td>4.059 / 3.384</td><td>중·저압 터보냉동기, 저GWP 대체</td></tr>
+<tr><td>암모니아(R-717)</td><td>약 132.4</td><td>약 11.36</td><td>산업용 냉동, 독성·가연성 관리</td></tr></table>
+<p class="small">값: CoolProp 6.x 상태방정식 계산값(문헌과 소수점 차이 가능).</p>
+<div class="fig"><img src="077/fig1.png" style="width:80%"><div class="cap">그림 1 — 물의 T-s 선도. 압력이 높아질수록 증발 구간(등압=등온 수평선)이 짧아지고, 22.064 MPa 임계점에서 잠열이 0이 된다. 40 MPa 등압선은 상변화 없이 연속적으로 변화(초임계).</div></div>
+
+<p><b>5. 줄-톰슨 효과(교축 시 온도변화)(그림 2)</b></p>
+<ul><li>실제기체가 단열 교축(h = 일정)될 때 압력 강하에 따라 온도가 변하는 현상. <b>줄-톰슨 계수 μ<sub>JT</sub> = (∂T/∂P)<sub>h</sub></b>.</li>
+<li>이상기체는 h = f(T)이므로 μ<sub>JT</sub> = 0(온도 불변). 실제기체는 분자 간 인력으로 μ<sub>JT</sub> &gt; 0이면 <b>냉각</b>, μ<sub>JT</sub> &lt; 0이면 <b>가열</b>, 경계(μ<sub>JT</sub> = 0)가 <b>역전온도(역전곡선)</b>.</li>
+<li>27 ℃·1 atm 기준 μ<sub>JT</sub>: 공기 약 0.23 K/bar, 질소 0.21, CO<sub>2</sub> 1.08(냉각 큼), 수소 −0.03, 헬륨 −0.06(상온에서 가열) → 수소·헬륨은 역전온도 이하로 예냉 후 교축해야 액화 가능.</li></ul>
+<table><tr><th style="width:24%">적용</th><th>현상·설계 포인트</th></tr>
+<tr><td>냉동 팽창밸브</td><td>등엔탈피 교축으로 냉매 일부 플래시 → 저온 습증기. 과냉각도 확보 시 플래시 감소·냉동효과 증가</td></tr>
+<tr><td>도시가스 정압기·감압</td><td>고압→저압 감압 시 온도 강하 → 수분 동결·정압기 작동 불량 → 가온장치·단계 감압·수분 제거</td></tr>
+<tr><td>증기 감압밸브</td><td>포화증기 교축 시 건도 상승·과열 증기화(교축 열량계 원리) → 감압 후 온도 기준 설계</td></tr>
+<tr><td>기체 액화(린데식)</td><td>재생 열교환 + 반복 교축으로 공기·질소 액화</td></tr>
+<tr><td>CO<sub>2</sub> 소화설비·용기</td><td>방출·누설 시 급격한 온도 강하 → 드라이아이스·결빙, 노즐·배관 재질 고려</td></tr></table>
+<div class="fig"><img src="077/fig2.png" style="width:80%"><div class="cap">그림 2 — 질소의 등엔탈피선(회색)과 역전곡선(적색 점). 역전곡선 내부에서 교축하면 냉각된다. 예: 20 MPa·26.9 ℃ → 0.1 MPa 교축 시 −4.0 ℃(ΔT ≈ 31 K, 평균 μ<sub>JT</sub> ≈ 0.16 K/bar).</div></div>
+
+<p><b>6. (구분) 톰슨 효과 — 열전효과</b></p>
+<table><tr><th style="width:18%">효과</th><th>내용</th><th style="width:30%">적용</th></tr>
+<tr><td>제벡(Seebeck)</td><td>두 이종 금속 접점 온도차 → 기전력 발생</td><td>열전대(K·T형) 온도측정</td></tr>
+<tr><td>펠티에(Peltier)</td><td>이종 접점에 전류 → 한쪽 흡열·한쪽 발열</td><td>열전냉각소자(TEC), 소형 제습기</td></tr>
+<tr><td>톰슨(Thomson)</td><td>온도구배가 있는 <b>단일 도체</b>에 전류 → 흡열 또는 발열</td><td>열전소자 성능 해석</td></tr></table>
+<p class="small">※ 시험에서 "톰슨효과"는 줄-톰슨(교축 냉각)을 묻는 경우가 대부분이나, 열전효과(톰슨)와 구분해 한 줄 언급하면 가점 요소.</p>
+
+<p><b>7. 설계·운전 문제점과 대책</b></p>
+<table><tr><th style="width:34%">문제점</th><th>대책</th></tr>
+<tr><td>고외기 시 응축온도가 임계점에 근접 → 잠열·COP 급감, 고압 트립</td><td>응축기 용량 여유·청결, 냉각수 온도관리, 고온 지역은 임계온도 높은 냉매 또는 CO<sub>2</sub> 초월임계 전용 설계</td></tr>
+<tr><td>리프트(T<sub>H</sub>−T<sub>L</sub>) 과대로 효율 저하</td><td>냉수 온도 상향·냉각수 온도 하향 재설정, 대온도차·직렬 냉동기, 히트펌프 열원온도 확보</td></tr>
+<tr><td>교축·혼합에 따른 엑서지 손실</td><td>과냉각·이코노마이저, 팽창기·이젝터, 냉온수 혼합 최소화(2-way·변유량)</td></tr>
+<tr><td>감압부 결빙·작동불량</td><td>정압기 가온, 단계 감압, 수분 제거, 보온</td></tr>
+<tr><td>게이지압·절대압, ℃·K 혼용 계산 오류</td><td>상태식·카르노식은 절대값 사용, 포화온도 환산 시 대기압 가산</td></tr></table>
+<div class="fig"><img src="077/fig3.png" style="width:80%"><div class="cap">그림 3 — 열의 온도별 엑서지율 |1 − T<sub>0</sub>/T| (T<sub>0</sub> 25 ℃). 45 ℃ 난방수의 엑서지는 열량의 6 %에 불과해 고온 연소보다 히트펌프로 공급하는 것이 엑서지 측면에서 합리적이다.</div></div>
+
+<h3>Ⅲ. 결론</h3>
+<p>열역학 제1법칙은 <b>에너지 수지(얼마나)</b>, 제2법칙은 <b>효율 한계와 질(얼마나 잘)</b>을 말한다. 설비 효율 향상의 본질은 ① 열원·방열 온도차(리프트) 축소, ② 교축·혼합·유한 온도차 전열 등 비가역성 감소, ③ 온도 수준에 맞는 에너지 공급(엑서지 매칭)이다. 냉매 선정·사이클 설계 시 <b>임계점·포화압력·μ<sub>JT</sub> 등 물성</b>을 함께 검토하고, 저온 열원(지열·하수열·배열)을 히트펌프로 활용하는 엑서지 관점의 설계가 탄소중립 시대의 방향이다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 냉동기 성능점검 시 실측 COP만 보지 말고 <b>카르노 COP 대비 비율</b>로 판단한다. 예) 냉수 출구 7 ℃, 냉각수 출구 37 ℃ → 카르노 COP = 280.15/30 ≈ 9.3, 실측 COP 5.0이면 약 54 %. 같은 기기라도 냉각탑 성능 저하로 냉각수가 4 ℃ 높아지면 이론 COP가 약 12 % 떨어진다(280.15/34 ≈ 8.2). 또한 냉매 압력계(게이지압)에 대기압을 더해 <b>절대압 → 포화온도</b>로 환산해야 과열도·과냉도를 바르게 산정할 수 있고, 가스 정압기·증기 감압밸브 2차측의 결빙·과열 흔적은 교축(줄-톰슨) 현상의 결과로 점검표에 기록한다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>물의 T-s(또는 P-h) 선도</b>(그림 1): 포화액선·건포화증기선, 임계점, 습증기·과열·초임계 영역.</li>
+<li><b>등엔탈피선과 역전곡선</b>(그림 2): μ<sub>JT</sub> &gt; 0 냉각 영역, 교축 화살표.</li>
+<li><b>온도별 엑서지율 곡선</b>(그림 3): 1 − T<sub>0</sub>/T, 저온열의 낮은 질.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>열역학 제0~3법칙</span><span>Q = ΔU + W, q = Δh + w</span><span>엔트로피 증가 ΔS ≥ 0</span><span>엑서지 E = Q(1 − T<sub>0</sub>/T)</span><span>카르노 COP = T<sub>L</sub>/(T<sub>H</sub>−T<sub>L</sub>)</span><span>PV = mRT · 압축계수 Z</span><span>임계점 373.95 ℃·22.064 MPa</span><span>삼중점 0.01 ℃·611.7 Pa</span><span>μ<sub>JT</sub> = (∂T/∂P)<sub>h</sub></span><span>역전온도</span><span>등엔탈피 교축(팽창밸브·정압기)</span><span>CO<sub>2</sub> 초월임계 사이클</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: 실제기체가 단열 교축(등엔탈피, h<sub>1</sub> = h<sub>2</sub>)될 때 압력 강하에 따라 온도가 변하는 현상, 계수 μ<sub>JT</sub> = (∂T/∂P)<sub>h</sub>.</li>
+<li>원리: 이상기체는 h = f(T)라 μ<sub>JT</sub> = 0, 실제기체는 분자 간 인력·체적 효과로 온도 변화 발생.</li>
+<li>역전온도: μ<sub>JT</sub> = 0인 경계. 그 이하에서 교축 시 냉각(μ &gt; 0), 이상에서 가열(μ &lt; 0).</li>
+<li>예: 27 ℃·1 atm 공기 약 0.23 K/bar 냉각, 수소·헬륨은 상온에서 μ &lt; 0 → 예냉 후 교축해야 액화 가능.</li>
+<li>적용: 냉동 팽창밸브, 린데식 액화, 도시가스 정압기 감압 결빙(가온·단계 감압), 증기 감압 후 과열.</li>
+<li>의견: 교축은 비가역 엑서지 손실이므로 과냉각·이젝터·팽창기 활용으로 손실 최소화 필요. ※ 열전 "톰슨효과"(단일 도체 온도구배+전류 흡·발열)와 구분.</li></ol>
+
+<p class="small">※ 그림 1·2·3 계산조건: CoolProp(Python) 상태방정식 — 물 IAPWS-95, 질소 Span et al. 상태식. 그림 2 등엔탈피선은 0.1 MPa에서 각 온도를 지나는 h 일정선, 역전곡선은 μ<sub>JT</sub> 부호 변화점을 0.1~42 MPa 범위에서 탐색(저압 상한 역전온도 약 330 ℃ 내외, 문헌 약 620 K와 소폭 차이 가능). 그림 3: T<sub>0</sub> = 25 ℃(298.15 K), 환경온도 이하 냉열은 |1 − T<sub>0</sub>/T|로 표시, 0.8 MPa 증기 포화온도 약 170 ℃(절대압 기준). μ<sub>JT</sub> 수치는 27 ℃·101.325 kPa CoolProp 계산값. 카르노 COP 예시는 냉매·열교환 온도차를 무시한 이론값.<br>내일 주제: [78/98] EHP·GHP·시스템에어컨</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

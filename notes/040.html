@@ -1,0 +1,105 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[40/98] 유지관리를 고려한 설계(기계실·PIT·샤프트)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/040.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 40 / 98 · A등급 · 유지관리</span>
+<h1>유지관리를 고려한 설계 (기계실 · PIT · 샤프트)</h1>
+<div class="meta">출제 11회(101~140회) · 최근 4년(2023~) 4회 · 관련: 기계설비 기술기준, 유지관리기준, 성능점검, 커미셔닝, LCC, BIM</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 기계설비의 유지관리를 고려한 설계 시 기계실 계획에서 검토하여야 할 사항을 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 건축물 기계설비의 생애주기비용(LCC) 측면에서 유지관리를 고려한 설계의 필요성을 설명하고, 기계실·설비 PIT·설비샤프트의 계획 시 고려사항과 장비 반출입 계획, 설계단계별 유지관리 검토방안에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>기계설비는 건축물 수명(50년 내외) 동안 2~3회 교체되며, <b>생애주기비용(LCC) 중 운영·유지관리비 비중이 초기 공사비보다 크다</b>. 그러나 점검공간·반출입로·점검구가 설계단계에서 누락되면 사후 보완이 거의 불가능하므로, 「기계설비법」에 따른 <b>기계설비 기술기준</b>과 유지관리기준을 설계에 반영하고 <b>설계단계부터 운영자(유지관리자)가 참여</b>하는 것이 핵심이다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 필요성(원리)</b></p>
+<ul><li><b>LCC 관점</b>: 초기 투자비 &lt; 운영·에너지·보수·교체비 → 유지관리 용이성 확보가 총비용을 줄인다.</li>
+<li><b>영향력–비용 곡선</b>(그림 3): 기획·설계 단계에서는 적은 비용으로 유지관리성을 크게 바꿀 수 있으나 시공·운영단계에서는 변경비용이 급증.</li>
+<li><b>제도</b>: 기계설비법 — 기술기준 준수, 착공 전 확인·사용 전 검사, 유지관리기준·성능점검(연 1회)과 연계. 설계 시 확보한 공간이 곧 성능점검·유지관리의 전제조건.</li></ul>
+
+<p><b>2. 공간별 계획 고려사항</b></p>
+<table><tr><th style="width:14%">구분</th><th>계획 고려사항</th><th style="width:28%">흔한 하자·문제</th></tr>
+<tr><td>기계실</td><td>부하중심·건물 하부(또는 중간층) 배치, 연면적 대비 적정 면적·<b>층고(보 하부 유효높이)</b>, 장비 주위 점검공간, 냉동기 <b>튜브 인출공간(≈ 동체 길이)</b>, 주 통로, 바닥 배수·방수·방진기초, 환기·조명·전원, 호이스트 빔, 소음·진동 차단</td><td>튜브 인출 불가, 밸브 고소 설치, 배수 불량·침수</td></tr>
+<tr><td>반출입</td><td>최대 중량·최대 치수 장비 기준 반출입 경로(드라이에어리어·개구부·양중장치·하중), 경로상 문·복도 폭과 바닥 내하중, 분해반입 가능 여부</td><td>교체 시 벽체 철거·장비 절단</td></tr>
+<tr><td>설비 PIT</td><td>사람이 이동·작업할 수 있는 유효높이, 점검구(맨홀) 위치·크기, 조명·환기, 바닥 구배·집수정·배수펌프, 배관 지지·누수감지</td><td>점검 불가 PIT, 누수 방치, 산소결핍 위험</td></tr>
+<tr><td>설비샤프트</td><td>세대·층별 계량기·밸브의 <b>점검문 정면 배치</b>, 배관 간 이격(보온 외경 고려), 신축·교체 여유, 층간 방화구획(관통부 내화충전), 향후 증설 예비공간</td><td>배관 과밀, 보온 생략, 계량기 판독 불가</td></tr>
+<tr><td>천장·점검구</td><td>FCU·VAV·댐퍼·밸브·필터 하부 <b>점검구</b>(크기·위치), 천장 내 유효높이, 덕트·배관·전기 간섭(BIM)</td><td>점검구 누락으로 천장 파손</td></tr>
+<tr><td>옥상·외부</td><td>냉각탑·실외기 주위 점검·재순환 이격, 안전난간·점검발판, 양중 경로</td><td>추락 위험, 성능저하</td></tr></table>
+<p class="small">※ 기계설비 기술기준(국토교통부 고시)에 유지관리를 위한 설치기준(별표)이 규정되어 있으며 세부 수치는 개정이 잦음 (최신 고시 확인). 그림의 이격 수치는 일반적 권장 예시.</p>
+
+<div class="fig"><img src="040/fig1.png"><div class="cap">그림 1 — 냉동기 튜브 인출공간(≥ 동체 길이 L), 장비 주위 점검공간, 주 통로가 반출입구까지 직선으로 연결되도록 배치한 예.</div></div>
+<div class="fig"><img src="040/fig2.png"><div class="cap">그림 2 — 샤프트는 밸브·계량기를 점검문 정면에, PIT는 유효높이·점검구·조명·배수를 확보한다. 배관 외경은 KS 강관 실치수(80A 89.1mm 등)로 축척 표현.</div></div>
+
+<p><b>3. 설계단계별 유지관리 검토방안</b></p>
+<table><tr><th style="width:16%">단계</th><th>검토 내용</th></tr>
+<tr><td>기획</td><td>유지관리 요구사항(OPR) 수립, LCC 기준 설비시스템 선정, 운영조직 참여</td></tr>
+<tr><td>계획·기본설계</td><td>기계실·샤프트·PIT 위치/면적/층고 확보, 반출입 경로, 타공종(건축·구조·전기) 협의표</td></tr>
+<tr><td>실시설계</td><td>장비별 점검공간 도면화, BIM 간섭·유지관리 공간 검토(Clearance zone 모델링), 점검구 위치도, 계측기·관제점 계획</td></tr>
+<tr><td>시공·준공</td><td>시공상세도 검토, 커미셔닝·TAB, 유지관리지침서·준공도서·장비이력 인계(BIM/FM 연계)</td></tr></table>
+
+<p><b>4. 문제점 및 개선대책</b></p>
+<table><tr><th style="width:26%">문제점</th><th>대책</th></tr>
+<tr><td>임대면적 확보 위주로 기계실·샤프트 축소</td><td>기술기준·발주처 지침으로 최소 공간 명시, 설계 VE 시 유지관리 항목 감점 방지</td></tr>
+<tr><td>설계자–운영자 단절</td><td>설계 검토회의에 유지관리자·성능점검 기술자 참여, 유지관리 체크리스트</td></tr>
+<tr><td>도면상 점검공간 미표기</td><td>BIM 점검공간(Clearance) 객체화 및 간섭검토 필수화</td></tr>
+<tr><td>교체 고려 부족</td><td>장비 교체 시나리오(반출입·양중·분해) 설계도서화</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>유지관리를 고려한 설계는 <b>"공간(점검·반출입) + 접근성(점검구·통로) + 정보(도면·BIM·지침서)"</b>를 설계단계에서 확보하는 것이다. 설계 초기 운영자 참여, 기술기준 준수, BIM 기반 점검공간 검토와 커미셔닝을 연계하면 LCC 절감과 성능점검 실효성을 동시에 확보할 수 있다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 현장에서 자주 보는 장면: ① 냉동기 튜브 인출공간이 벽에 막혀 세관(튜브 클리닝) 불가 → 응축압력 상승·COP 저하, ② 샤프트 내 계량기·밸브가 배관 뒤에 가려 판독·조작 불가, ③ 천장 점검구 누락으로 FCU 필터 미청소. 점검 보고서에 "공간 부적합 → 성능저하" 인과를 사진·측정값과 함께 제시하고, 리모델링 시 반영할 개선안(점검구 신설, 밸브 위치 이설)을 제안하면 실무형 결론이 된다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>기계실 평면 배치도</b>(그림 1): 장비 + 점검공간(점선) + 튜브 인출공간 + 주 통로 → 반출입구 화살표.</li>
+<li><b>샤프트 평면·PIT 단면</b>(그림 2): 점검문 정면 밸브, 배관 이격, PIT 유효높이·점검구·집수정.</li>
+<li><b>단계별 영향력–변경비용 곡선</b>(그림 3): 설계 초기 검토의 중요성 강조.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>LCC(생애주기비용)</span><span>기계설비 기술기준</span><span>점검공간(Clearance)</span><span>튜브 인출공간</span><span>장비 반출입 경로·양중</span><span>유효높이(층고·PIT)</span><span>점검구·점검문</span><span>설비샤프트 이격·예비공간</span><span>방화구획 관통부</span><span>운영자 참여(OPR)</span><span>BIM 간섭검토</span><span>커미셔닝·유지관리지침서</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>개요: 유지관리비가 LCC의 대부분이므로 설계단계에서 점검·교체 공간을 확보해야 하며, 사후 보완은 어렵다.</li>
+<li>배치: 부하중심·하부층 배치, 연면적 대비 적정 면적과 보 하부 유효높이 확보.</li>
+<li>점검공간: 장비 주위 점검공간, 냉동기 튜브 인출공간(≈동체 길이), 주 통로.</li>
+<li>반출입: 최대 장비 기준 개구부·드라이에어리어·양중장치·바닥 내하중 검토.</li>
+<li>환경: 바닥 배수·방수, 방진기초, 환기·조명, 호이스트 빔, 소음·진동 차단.</li>
+<li>의견: 기계설비 기술기준 준수 + 설계 초기 운영자 참여 + BIM 점검공간 검토로 유지관리성을 확보.</li></ol>
+
+<p class="small">※ 그림 1은 24m×14m 기계실 예시(냉동기 동체 4.5m, 점검공간 0.6~1.2m 권장값), 그림 2는 3.0m×1.4m 샤프트·KS 강관 외경 실치수, 그림 3은 MacLeamy 곡선 개념도(정량값 아님)입니다. 법령 기준값은 시험 전 최신 고시로 확인하세요.<br>내일 주제: [41/98] 전열교환기·열회수환기장치</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

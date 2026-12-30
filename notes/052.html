@@ -1,0 +1,121 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[52/98] 열관류율·열저항 계산</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/052.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 52 / 98 · A등급 · 계산형</span>
+<h1>열관류율 · 열저항 계산</h1>
+<div class="meta">출제 15회(101~140회) · 최근 4년(2023~) 3회 · 관련: 결로·TDR(1·50번), 에너지절약설계기준(7번), 패시브하우스, 보온재·단열기준</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 열전도율, 열전도저항, 열관류율의 정의와 단위를 쓰고, 다층 벽체의 열관류율 산정식을 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 다층 구조 외벽의 열관류율 산정방법을 설명하고, 기존 외벽(U=0.47 W/m²·K)을 중부1지역 외벽 기준(0.150 W/m²·K)에 맞추기 위한 추가 단열재(λ=0.027 W/m·K) 두께를 계산하시오. 또한 열교(선형 열관류율)가 실제 외피 성능에 미치는 영향과 대책을 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>열관류율(U, W/m²·K)은 벽체 양측 공기 온도차 1K일 때 <b>단위면적·단위시간에 통과하는 열량</b>으로, 외피 단열성능의 대표 지표이자 「건축물의 에너지절약설계기준」 의무사항의 판정값이다. 열관류율은 각 층 열저항의 합(총열관류저항 R<sub>T</sub>)의 역수이므로, 표면열전달저항·재료 열전도저항·중공층 열저항을 정확히 합산하고, 실제 건물에서는 <b>열교에 의한 선형 열관류율(ψ)</b>까지 반영해야 한다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 용어와 기본식</b></p>
+<table><tr><th style="width:20%">용어</th><th style="width:32%">정의</th><th style="width:20%">식</th><th>단위</th></tr>
+<tr><td>열전도율 λ</td><td>재료 두께 1m, 온도차 1K일 때 전도 열량(재료 고유값)</td><td>q = λ·Δθ/d</td><td>W/m·K</td></tr>
+<tr><td>열전도저항 R</td><td>재료층의 전도 저항</td><td>R = d/λ</td><td>m²·K/W</td></tr>
+<tr><td>표면열전달저항</td><td>공기↔표면의 대류·복사 저항</td><td>R<sub>si</sub>=1/α<sub>i</sub>, R<sub>so</sub>=1/α<sub>o</sub></td><td>m²·K/W</td></tr>
+<tr><td>열관류율 U(K)</td><td>공기–벽–공기 전체 열통과율</td><td><b>U = 1/(R<sub>si</sub> + Σd/λ + R<sub>a</sub> + R<sub>so</sub>)</b></td><td>W/m²·K</td></tr>
+<tr><td>선형 열관류율 ψ</td><td>접합부 등 선형 열교의 추가 열손실(길이당)</td><td>ψ = L<sup>2D</sup> − ΣU·l</td><td>W/m·K</td></tr></table>
+
+<p><b>2. 계산 조건값(에너지절약설계기준 별표 기준, 최신 고시 확인)</b></p>
+<table><tr><th style="width:24%">구분</th><th>값(m²·K/W)</th></tr>
+<tr><td>표면열전달저항 — 외벽</td><td>실내 R<sub>si</sub> 0.11 / 실외 R<sub>so</sub> 외기 직접 0.043, 외기 간접 0.11</td></tr>
+<tr><td>표면열전달저항 — 지붕·최하층 바닥</td><td>실내 0.086 / 실외 직접 0.043, 간접 0.086(지붕)·0.15(바닥) (최신 고시 확인)</td></tr>
+<tr><td>중공층 열저항 R<sub>a</sub></td><td>공장생산 기밀제품 2cm 초과 0.17, 현장시공 1cm 초과 0.086, 그 이하는 0.086×두께(cm) — 반사형 단열재 면하면 할증 (최신 고시 확인)</td></tr>
+<tr><td>외벽(거실, 외기 직접) 기준 U</td><td>공동주택: 중부1 0.150 · 중부2 0.170 · 남부 0.220 · 제주 0.290 W/m²·K / 공동주택 외: 0.170 · 0.240 · 0.320 · 0.410 (최신 고시 확인)</td></tr></table>
+
+<p><b>3. 계산 예 ① — 외단열 벽체(그림 1)</b></p>
+<table><tr><th>층(실외→실내)</th><th>d [m]</th><th>λ [W/m·K]</th><th>R [m²·K/W]</th></tr>
+<tr><td>실외 표면 R<sub>so</sub></td><td>–</td><td>–</td><td>0.043</td></tr>
+<tr><td>외부 미장</td><td>0.010</td><td>1.4</td><td>0.007</td></tr>
+<tr><td>압출법보온판(XPS)</td><td>0.180</td><td>0.027</td><td>6.667</td></tr>
+<tr><td>철근콘크리트</td><td>0.200</td><td>1.6</td><td>0.125</td></tr>
+<tr><td>석고보드 2겹</td><td>0.019</td><td>0.18</td><td>0.106</td></tr>
+<tr><td>실내 표면 R<sub>si</sub></td><td>–</td><td>–</td><td>0.110</td></tr>
+<tr><th colspan="3">총열관류저항 R<sub>T</sub> → U = 1/7.057</th><th>7.057 → <b>U = 0.142 W/m²·K</b> (중부1 0.150 만족)</th></tr></table>
+<p>실내표면온도 θ<sub>si</sub> = t<sub>i</sub> − U·R<sub>si</sub>(t<sub>i</sub>−t<sub>o</sub>) = 20 − 0.142×0.11×30 = <b>19.53℃</b> → 노점 12.0℃(20℃·60%)보다 충분히 높아 표면결로 없음. 온도강하는 열저항에 비례하므로 <b>단열재 층에서 약 94%</b>가 일어난다.</p>
+<div class="fig"><img src="052/fig1.png"><div class="cap">그림 1 — 층별 온도강하 ∝ 층 열저항. 외단열이면 구조체(콘크리트)가 실내온도 가까이 유지된다(18.6~19.1℃).</div></div>
+
+<p><b>4. 계산 예 ② — 추가 단열재 두께(리모델링)</b></p>
+<ol><li>필요 총저항 R<sub>T,req</sub> = 1/0.150 = 6.667, 기존 R<sub>T,0</sub> = 1/0.47 = 2.128 m²·K/W</li>
+<li>부족 저항 ΔR = 6.667 − 2.128 = 4.539 m²·K/W</li>
+<li>추가 두께 d = ΔR × λ = 4.539 × 0.027 = 0.1226 m → <b>125mm 이상</b>(제품 규격 올림)</li>
+<li>U-두께 관계는 쌍곡선이라 두께를 늘릴수록 감소폭이 작아짐(그림 2) → 고성능 λ 재료·열교 차단이 두께 증가보다 효과적인 구간이 존재.</li></ol>
+<div class="fig"><img src="052/fig2.png" style="width:90%"><div class="cap">그림 2 — 그림 1 벽체에서 단열재만 바꾼 계산. 같은 0.150 기준이라도 λ 0.027 → 0.040이면 필요 두께가 169 → 251mm로 약 1.5배.</div></div>
+
+<p><b>5. 열교와 선형 열관류율(그림 3)</b></p>
+<ul><li><b>평균 열관류율</b> U<sub>avg</sub> = (ΣU<sub>i</sub>A<sub>i</sub> + Σψ<sub>j</sub>L<sub>j</sub> + Σχ<sub>k</sub>)/ΣA — 1차원 U만 맞춰도 접합부 손실은 별도로 발생.</li>
+<li>내단열 슬래브 관통부 ψ ≈ 0.69 W/m·K(계산값) → 층고 3m 벽 1m당 0.69/3 = 0.23 W/m²·K가 더해져 <b>유효 U 0.144 → 약 0.37(2.6배)</b>, 실내 모서리 표면온도 11.8℃로 노점 이하(결로·곰팡이).</li>
+<li>외단열로 단열층을 연속시키면 같은 접합부 ψ ≈ 0, 최저 표면온도 19.5℃.</li></ul>
+<div class="fig"><img src="052/fig3.png"><div class="cap">그림 3 — 5mm 격자 유한체적 정상해석. (a) 슬래브가 단열층을 끊는 곳에 등온선이 실내로 휘어 들어오고 모서리(▼)가 노점선 밖으로 나온다.</div></div>
+
+<p><b>6. 설계·시공 고려사항 / 문제점·대책</b></p>
+<table><tr><th style="width:22%">문제점</th><th>대책</th></tr>
+<tr><td>열교(슬래브·발코니·보·창호 주위)</td><td>외단열 우선, 열교차단재(단열 브래킷·캔틸레버 열교차단장치), 내단열 시 슬래브 상·하부 측면 단열 보강, 단열간봉 창호</td></tr>
+<tr><td>설계값–현장값 괴리</td><td>λ 설계값은 KS 인증 시험값(경시변화·함수율 고려 여유), 단열재 이음부 밀착·테이핑, 앵커 점형 열교(χ) 반영</td></tr>
+<tr><td>중공층 과대평가</td><td>밀폐되지 않은 통기층은 열저항 미산입(외부 마감까지 제외), 공장 기밀제품만 0.17 적용</td></tr>
+<tr><td>습기에 의한 성능저하</td><td>방습층 고온측 설치, 투습 방수지 외측, 내부결로 검토(글레이저법)</td></tr>
+<tr><td>검증</td><td>설계: ISO 6946(1D)·ISO 10211(2D/3D 열교) / 실험: KS F 2277 열상자법 / 현장: 열류계법(ISO 9869)·적외선 열화상</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>열관류율 계산은 <b>“저항의 직렬 합 → 역수”</b>라는 단순한 식이지만, 실제 성능은 열교·시공 연속성·습기에 의해 좌우된다. 설계단계에서 1차원 U 기준 충족과 함께 선형 열관류율을 반영한 평균 열관류율로 관리하고, 외단열·열교차단 상세와 현장 단열 검측(이음부·관통부)을 연계해야 제로에너지건축물 수준의 외피성능을 확보할 수 있다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 중 동절기 열화상 촬영 시 공동주택 세대 외벽 모서리·슬래브 라인에 선형 저온부가 나타나면, 실내·외 온도와 표면온도를 동시 측정해 <b>현장 TDR</b>을 구하고 설계 U·ψ와 비교한다. 설비적 보완으로 ① 해당 실의 환기량 확보(열회수환기) ② 창하부·외벽측 방열 배치 ③ 실내 습도 관리 기준(40~60%)을 제시하고, 건축적 보수(단열 보강)를 병행 권고하면 실무형 결론이 된다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>다층 벽체 단면 온도분포도</b>(그림 1): 재료별 해칭·두께, 층별 경계온도, R<sub>si</sub>/R<sub>so</sub> 구간 기울기, 노점선.</li>
+<li><b>두께–U 곡선</b>(그림 2): 쌍곡선(수확체감), 기준선과의 교점 = 필요 두께.</li>
+<li><b>열교 등온선도</b>(그림 3): 내단열(등온선 휨·모서리 저온) vs 외단열(연속) 비교.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>U = 1/ΣR (W/m²·K)</span><span>열전도저항 d/λ</span><span>R<sub>si</sub> 0.11 · R<sub>so</sub> 0.043</span><span>중공층 열저항 R<sub>a</sub></span><span>총열관류저항 R<sub>T</sub></span><span>추가 단열두께 = ΔR×λ</span><span>지역별 기준(중부1 0.150)</span><span>선형 열관류율 ψ</span><span>평균 열관류율</span><span>외단열·열교차단</span><span>θ<sub>si</sub>·TDR 연계</span><span>KS F 2277·ISO 6946/10211</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>열전도율 λ(W/m·K): 재료 두께 1m·온도차 1K에서의 전도 열량, 재료 고유값.</li>
+<li>열전도저항 R = d/λ (m²·K/W): 두께에 비례, 직렬 층은 합산.</li>
+<li>열관류율 U(W/m²·K): 공기–벽체–공기 전체 열통과율, U = 1/(R<sub>si</sub> + Σd/λ + R<sub>a</sub> + R<sub>so</sub>).</li>
+<li>조건값: R<sub>si</sub> 0.11, R<sub>so</sub> 0.043(외기 직접), 중공층은 기밀 여부·두께별 값 적용(최신 고시 확인).</li>
+<li>활용: 열손실 Q = U·A·Δt, 표면온도 θ<sub>si</sub> = t<sub>i</sub> − U·R<sub>si</sub>·Δt → 결로·TDR 판정, 추가 단열두께 d = (1/U<sub>req</sub> − R<sub>T,0</sub>)·λ.</li>
+<li>의견: 1차원 U뿐 아니라 열교의 선형 열관류율을 포함한 평균 열관류율로 관리해야 실제 외피성능이 확보된다.</li></ol>
+
+<p class="small">※ 그림 1·2: 실내 20℃·RH 60%(노점 12.0℃, Magnus식), 실외 −10℃, R<sub>si</sub> 0.11·R<sub>so</sub> 0.043, 외부 미장 10mm(λ1.4)·콘크리트 200mm(λ1.6)·석고보드 19mm(λ0.18) 정상상태 1차원 계산. 그림 3: 같은 온도조건, 콘크리트 200 + XPS 180(λ0.027), 슬래브 210mm, 해석영역 높이 3.0m·깊이 1.2m(단면 경계 단열), 5mm 격자 2차원 유한체적법, ψ = Q/Δt − U<sub>1D</sub>×3.0m(외부치수 기준), 내부 표면저항은 모든 실내면 0.11로 단순화. 법령 기준값은 시험 전 최신 고시로 확인하세요.<br>내일 주제: [53/98] 클린룸 방식·청정도</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

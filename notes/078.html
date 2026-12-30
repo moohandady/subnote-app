@@ -1,0 +1,117 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[78/98] EHP·GHP·시스템에어컨</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/078.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 78 / 98 · A등급</span>
+<h1>EHP · GHP · 시스템에어컨 (멀티형 개별공조)</h1>
+<div class="meta">출제 10회(101~140회) · 최근 4년(2023~) 2회 · 관련: 히트펌프 원리·제상, 냉매·GWP, COP·EER·IPLV, 전열교환기, 공동주택 환기설비, 에너지절약설계기준</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> GHP(Gas Engine driven Heat Pump)의 구성과 특징을 EHP와 비교하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 업무시설에 적용되는 멀티형 시스템에어컨(EHP·GHP)의 특징을 비교하고, 냉매배관 계통 설계 및 실외기 설치 시 발생하는 문제점(배기 단락 등)과 대책, 외기도입(환기) 방안에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>시스템에어컨은 <b>1대의 실외기에 다수의 실내기를 냉매배관으로 연결</b>하고 실내기별 전자팽창밸브(EEV)와 인버터 압축기로 냉매유량을 가변(VRF, Variable Refrigerant Flow)하는 <b>개별 분산형 히트펌프 공조방식</b>이다. 구동원에 따라 전동기로 압축기를 돌리는 <b>EHP</b>와 가스엔진으로 돌리는 <b>GHP</b>로 나뉜다. 중앙 열원 대비 기계실·덕트 공간이 작고 실별 운전·과금이 쉬워 중소형 업무시설·학교·근린생활시설에서 급증했으나, <b>외기도입(환기) 부재, 실외기 배기 단락, 장배관·고낙차, 냉매 누설·GWP</b>, EHP의 하절기 전력피크 문제를 함께 검토해야 한다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 원리와 구성(그림 1·2)</b></p>
+<ul><li><b>냉방</b>: 실외기 압축기 → 4방밸브 → 실외 코일(응축) → 액관 → 실내기 EEV(교축) → 실내 코일(증발) → 가스관 → 어큐뮬레이터 → 압축기.</li>
+<li><b>난방</b>: 4방밸브 전환으로 실내 코일이 응축기(고온가스 공급), 실외 코일이 증발기 → 저외기 시 착상·<b>제상(역사이클)</b> 필요.</li>
+<li><b>VRF 제어</b>: 실내 부하 합계에 따라 압축기 회전수(인버터) 또는 엔진 회전수 가변, 실내기별 EEV 개도로 과열도 제어. 3관식(또는 분배기 방식)은 <b>냉난방 동시운전·열회수</b> 가능.</li></ul>
+
+<p><b>2. EHP vs GHP 비교</b></p>
+<table><tr><th style="width:17%">구분</th><th style="width:41%">EHP (Electric Heat Pump)</th><th>GHP (Gas Engine Heat Pump)</th></tr>
+<tr><td>구동원</td><td>전동기(BLDC) + 인버터 압축기</td><td>LNG·LPG 가스엔진 + 벨트/클러치 구동 압축기</td></tr>
+<tr><td>용량제어</td><td>인버터 주파수 제어, 부분부하 효율 우수</td><td>엔진 회전수 제어 + 다대 압축기 클러치 On/Off</td></tr>
+<tr><td>난방 특성</td><td>저외기 시 능력 저하·제상 빈번</td><td><b>엔진 배열(냉각수·배기) 회수</b> → 저외기 난방능력 유지, 제상 부담 작음, 온수 공급 겸용 기종</td></tr>
+<tr><td>수전 전력</td><td>큼 → 수변전 용량·<b>하절기 전력피크</b> 증가</td><td>팬·제어용 보조전력만 필요 → 수전설비 축소, 전력피크 완화</td></tr>
+<tr><td>에너지원 효율</td><td>사이트 COP 높음(1차에너지 환산 시 발전효율 반영)</td><td>1차에너지 기준 효율(PER)로 평가, 배열 회수 시 난방 유리</td></tr>
+<tr><td>유지관리</td><td>간단(필터·코일·냉매)</td><td>엔진오일·점화플러그·에어필터 등 <b>운전시간 기준 정기점검</b> 필요, 비용 발생</td></tr>
+<tr><td>설치·환경</td><td>소음·진동 작음, 배기 없음</td><td>엔진 소음·진동, <b>배기가스·응축수 배출</b>, 가스배관·안전관리</td></tr>
+<tr><td>정책</td><td>전기화·탄소중립 흐름에 부합</td><td>가스냉방 보조금 운영 이력, 비전기식 냉방 의무 제도는 2026년 폐지·개편 추진(최신 고시 확인)</td></tr></table>
+
+<p><b>3. 냉매배관 계통 설계 고려사항(그림 1)</b></p>
+<table><tr><th style="width:24%">항목</th><th>설계 포인트</th></tr>
+<tr><td>배관 길이·고저차</td><td>실배관 최대길이, 실외기–실내기 고저차 H, 실내기 간 고저차 h, 첫 분기 후 최장길이 등 <b>제조사·모델별 허용치</b> 이내(예: 고저차 50~110 m 수준, 모델별 상이) → 초과 시 능력 저하·오일 회수 불량·압축기 고장</td></tr>
+<tr><td>관경·능력 보정</td><td>등가길이(엘보·분기관 포함)로 능력 보정계수 적용, 가스관은 압력손실·오일회수 속도 동시 만족</td></tr>
+<tr><td>분기 방식</td><td>Y분기관(분기 키트)·헤더 사용, 수평/수직 설치 각도 준수(편류 방지), 현장 T분기 금지</td></tr>
+<tr><td>추가 냉매량</td><td>액관 관경·길이별 추가 충전량 산정·기록(누설 판단 기준), 기밀시험(질소) → 진공건조 → 충전</td></tr>
+<tr><td>조합비·용량</td><td>실내기 합계/실외기 용량 비(통상 50~130 % 범위, 제조사 기준) 및 동시사용률 검토</td></tr>
+<tr><td>냉매 누설 안전</td><td>소규모 밀폐실은 냉매 농도 한계(ISO 5149·KS, R-410A 약 0.44 kg/m³) 검토 → 계통 분할·누설감지기·환기. R-32 등 미연성(A2L) 냉매는 가연성 기준 적용</td></tr>
+<tr><td>드레인·보온</td><td>드레인 1/100 이상 구배·트랩, 냉매배관 보온(결로·열손실), 가스관·액관 개별 보온</td></tr></table>
+
+<p><b>4. 실외기 설치 문제점과 대책(그림 3)</b></p>
+<table><tr><th style="width:30%">문제점</th><th>대책</th></tr>
+<tr><td><b>배기 단락(쇼트서킷)</b>: 토출 열기 재흡입 → 흡입온도 상승 → 고압 상승·COP 저하·고압 트립</td><td>제조사 이격거리 확보, 토출 덕트·가이드로 상향 토출, 루버 개구율·각도 확보(유효개구율 검토), 다대 배치 시 열섬 해석(CFD)</td></tr>
+<tr><td>실외기실(발코니형) 환기 부족</td><td>토출측 루버와 실외기 밀착·틈새 밀실, 흡입·토출 분리, 루버 자동개폐 연동</td></tr>
+<tr><td>소음·진동 민원</td><td>방진가대·방진패드, 방음벽, 저소음 야간모드, 인접 세대·대지경계 이격</td></tr>
+<tr><td>열기 배출로 보행자 피해</td><td>건축물의 설비기준 등에 관한 규칙상 냉방시설 배기구는 도로면에서 2 m 이상 높이, 열기가 보행자·인접 거주자에 직접 닿지 않게 설치(최신 고시 확인)</td></tr>
+<tr><td>적설·강풍·제상수 결빙</td><td>가대 높이 확보, 방설후드, 내풍 고정(내진·내풍 앵커), 드레인 동결 방지</td></tr>
+<tr><td>GHP 배기·가스</td><td>배기구 위치(급기구·창호 이격), 가스배관 안전·누설경보, 응축수 중화 배출</td></tr></table>
+<div class="fig"><img src="078/fig3.png" style="width:72%"><div class="cap">그림 3 — R-410A 사이클 계산(증발 6 ℃, 응축 = 흡입공기 + 10 K). 흡입공기가 35 → 45 ℃로 상승하면 응축압력 2.73 → 3.44 MPa(절대), 냉동효과 −11.7 %, COP 3.90 → 2.81(약 −28 %), 토출온도 76 → 92 ℃.</div></div>
+
+<p><b>5. 외기도입·실내공기질 문제와 대책</b></p>
+<ul><li>시스템에어컨은 <b>재순환 전용</b> → CO<sub>2</sub>·미세먼지 축적, 실내공기질 관리법·건축물 설비기준의 필요환기량 별도 확보 필요.</li>
+<li>대책: <b>전열교환기(ERV)·외기처리 공조기(DOAS)</b> 병설, 실내기–환기장치 연동 제어, CO<sub>2</sub> 센서 DCV, 외기 예냉·예열로 실내기 잠열부하 경감.</li>
+<li>잠열 처리 한계(코일 온도 높음) → 고습 실은 제습 운전·외기 제습 병행.</li></ul>
+
+<div class="fig"><img src="078/fig1.png" style="width:56%"><div class="cap">그림 1 — 멀티형 시스템에어컨 냉매배관 계통. 가스관(적색, 관경 큼)과 액관(청색)을 Y분기관으로 실내기에 분배하고, 실내기별 EEV로 개별 제어한다. 고저차 H·h와 배관 길이는 제조사 허용치 이내로 설계한다.</div></div>
+<div class="fig"><img src="078/fig2.png" style="width:70%"><div class="cap">그림 2 — EHP(전동기 + 인버터)와 GHP(가스엔진 + 배열 회수) 실외기 구성. 냉방 시 토출가스(적색)가 4방밸브를 거쳐 실외 코일로 가며, GHP는 난방 시 엔진 냉각수 배열을 회수한다.</div></div>
+
+<h3>Ⅲ. 결론</h3>
+<p>시스템에어컨은 실별 제어·공간 절약·설치 용이성이 장점이지만, <b>환기 미확보, 실외기 배기 단락, 장배관·고낙차, 냉매 누설</b>이 성능과 안전을 좌우한다. EHP는 부분부하 효율·간편한 유지관리, GHP는 수전용량 축소·전력피크 완화·배열 회수 난방이 강점이므로 <b>건물 용도·전력 여건·가스 인프라·LCC</b>로 선정해야 한다. 탄소중립에 따라 비전기식 냉방 의무가 폐지·개편되는 흐름(최신 고시 확인)과 저GWP 냉매(R-32 등) 전환을 반영하고, 설계 단계에서 실외기실 CFD·배관 허용치 검토, 준공 시 TAB·커미셔닝으로 성능을 확인하는 것이 바람직하다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 개별공조 실외기 점검 시 <b>흡입공기 온도와 외기 온도의 차</b>를 먼저 측정한다. 외기 33 ℃인데 흡입부가 41 ℃이면 배기 단락이 의심되며, 그림 3 계산상 흡입온도 +8~10 K는 COP 약 20~28 % 저하에 해당한다. 고압(절대압 환산 포화온도)–흡입공기 온도차가 비정상적으로 크면 코일 오염·팬 불량을, 루버 앞 열화상으로 재순환 경로를 기록한다. 또한 실내기 운전만 하고 <b>전열교환기가 정지된 사례</b>가 많으므로 CO<sub>2</sub> 농도(실내공기질 유지기준 1,000 ppm 이하)를 함께 측정해 환기 연동을 개선 권고한다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>멀티 냉매배관 계통도</b>(그림 1): 실외기–가스관/액관–Y분기관–실내기(EEV), 고저차 H·h 표기.</li>
+<li><b>EHP·GHP 실외기 구성</b>(그림 2): 인버터·압축기·4방밸브 / 가스엔진·배열 회수 열교환기.</li>
+<li><b>쇼트서킷 영향</b>(그림 3): p-h 선도에서 응축압력 상승, 흡입온도–COP 곡선.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>VRF(가변냉매유량)</span><span>인버터 압축기</span><span>EEV 개별 제어</span><span>4방밸브·제상</span><span>GHP 엔진 배열 회수</span><span>수전용량·전력피크</span><span>배관 길이·고저차 허용치</span><span>Y분기관·추가 냉매량</span><span>실외기 쇼트서킷</span><span>냉매 농도 한계·누설</span><span>외기도입(ERV·DOAS)</span><span>저GWP 냉매(R-32)</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: GHP는 가스엔진(LNG·LPG)으로 압축기를 구동하는 히트펌프식 멀티 냉난방기, EHP는 전동기 구동.</li>
+<li>구성: 가스엔진 + 압축기(벨트·클러치) + 4방밸브 + 실외 코일 + 배열 회수 열교환기 / 실내기(EEV).</li>
+<li>장점: 수전 전력 작음 → 수변전 설비 축소·하절기 전력피크 완화, 엔진 배열 회수로 저외기 난방·제상 유리.</li>
+<li>단점: 엔진오일·플러그 등 정기 유지관리비, 소음·진동, 배기가스·응축수 처리, 가스배관 안전관리.</li>
+<li>EHP 비교: EHP는 인버터 부분부하 효율·유지관리 간편, 저외기 난방능력 저하·전력피크 증가.</li>
+<li>의견: 전력·가스 인프라와 LCC로 선정, 공통적으로 외기도입(ERV)과 실외기 쇼트서킷 방지 설계 필수.</li></ol>
+
+<p class="small">※ 그림 3 계산조건: CoolProp(Python) R-410A 물성, 증발온도 6 ℃·과열도 5 K, 응축온도 = 실외기 흡입공기 + 10 K·과냉도 5 K, 압축기 등엔트로피효율 0.70, 배관 압력손실 무시, 냉동효과는 단위 냉매유량당 값(실제 기기는 인버터 보상·흡입밀도 변화로 차이 가능). 그림 1·2는 원리도(배관 허용치·조합비는 제조사 기술자료 확인). 비전기식 냉방 관련 제도: 2026년 「건축물의 냉방설비에 대한 설치 및 설계기준」 폐지안 행정예고, 「공공기관 에너지이용 합리화 추진에 관한 규정」 2026.11.30 개정 시행(최신 고시 확인).<br>내일 주제: [79/98] 유체역학(베르누이·토리첼리)</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

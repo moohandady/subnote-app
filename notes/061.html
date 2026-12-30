@@ -1,0 +1,120 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[61/98] 급수방식(고가수조·부스터 등)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/061.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 61 / 98 · A등급</span>
+<h1>급수방식 (수도직결 · 고가수조 · 압력탱크 · 펌프직송(부스터) · 초고층 조닝)</h1>
+<div class="meta">출제 10회(101~140회) · 최근 4년(2023~) 3회 · 관련: 저수조 설치기준(59), 급수량·급수관경 산정(63), 펌프 상사법칙·회전수 제어(81), 펌프 공동현상(14), 역류방지·크로스커넥션(64), 마찰손실(22), 팽창탱크·압력계획(92)</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 펌프직송(부스터)방식의 제어방식 중 토출압력 일정제어와 추정말단압력 일정제어를 비교 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 건축물 급수방식의 종류별 특징을 비교하고, 초고층 건축물에서 급수 조닝(zoning) 방법과 부스터펌프 방식 적용 시 발생할 수 있는 문제점 및 대책을 기술하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p><b>급수방식</b>은 상수도 본관의 물을 건물 내 각 기구까지 <b>적정 수압·수량·수질</b>로 공급하는 방법으로, 수도직결·고가수조·압력탱크·펌프직송(부스터)방식으로 나뉜다. 선정 시 <b>건물 높이·규모, 본관 수압, 위생성(수조 오염), 정전·단수 대응, 에너지, 공간·하중</b>을 함께 고려해야 한다. 최근에는 옥상 고가수조를 없애고 <b>인버터 부스터</b>로 직송하는 방식이 주류이며, 초고층은 기구 수압 상한을 넘지 않도록 <b>조닝(zoning)</b>이 필수다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 급수방식 선정 요소와 적정 수압</b></p>
+<table><tr><th style="width:24%">항목</th><th>내용</th></tr>
+<tr><td>최저 필요압력</td><td>일반 수전 약 0.03 MPa, <b>대변기 세정밸브·샤워 약 0.07 MPa</b>, 가스순간온수기 약 0.04~0.08 MPa(설계 관례·제조사 사양)</td></tr>
+<tr><td>최고 사용압력(상한)</td><td><b>주택·호텔 0.3~0.4 MPa, 사무소 0.4~0.5 MPa</b> 이하 권장 → 초과 시 수격·소음·토수 비산·기구 파손(설계 관례, 최신 KDS 확인)</td></tr>
+<tr><td>본관 수압</td><td>수도사업자의 직결급수 허용 층수·관경 기준(지자체 수도급수조례) 확인(최신 고시 확인)</td></tr>
+<tr><td>위생·안전</td><td>수조 개방부 오염, 체류시간(잔류염소 소실), 정전·단수 시 공급 지속성</td></tr></table>
+
+<p><b>2. 급수방식 종류별 비교</b></p>
+<table><tr><th style="width:14%">구분</th><th>수도직결</th><th>고가수조</th><th>압력탱크</th><th>펌프직송(부스터)</th></tr>
+<tr><td>원리</td><td>본관압으로 직접(증압직결: 본관에 직결 가압펌프)</td><td>저수조→양수펌프→옥상수조→중력 하향</td><td>저수조→펌프→압력탱크 공기압축으로 가압</td><td>저수조→인버터 펌프 병렬 직송</td></tr>
+<tr><td>수압 변동</td><td>본관압 따라 변동</td><td><b>일정(가장 안정)</b></td><td>상·하한 사이 변동 큼</td><td>제어로 일정</td></tr>
+<tr><td>오염 가능성</td><td><b>최소</b></td><td>최대(수조 2개)</td><td>중간</td><td>중간(저수조 1개)</td></tr>
+<tr><td>정전 시</td><td>급수 가능</td><td>수조 저장량만큼 가능</td><td>탱크 잔량 소량</td><td><b>정지</b>(비상전원 필요)</td></tr>
+<tr><td>에너지</td><td>없음(증압 시 소)</td><td>양수 동력 + 상층 과압 감압 손실</td><td>잦은 기동</td><td><b>변유량 절감</b></td></tr>
+<tr><td>적용</td><td>저층·주택</td><td>중·고층(기존 건물)</td><td>소규모·임시</td><td><b>대부분의 신축</b>, 초고층 조닝</td></tr></table>
+<div class="fig"><img src="061/fig3.png"><div class="cap">그림 1 — 급수방식 계통 비교. 상수도 본관(진청) → 계량기(M) → 저수조 → 펌프 → 각 층 급수(청). 기기 기호: 펌프(원+삼각), 밸브(나비형), 압력스위치(PS), 인버터(INV).</div></div>
+
+<p><b>3. 부스터펌프 제어방식(에너지 핵심)</b></p>
+<table><tr><th style="width:22%">방식</th><th>원리</th><th style="width:28%">특징</th></tr>
+<tr><td>토출압력 일정제어</td><td>펌프 토출측 압력발신기 값을 설정압(설계 최대유량 기준)으로 유지하도록 회전수 제어</td><td>단순·안정, 저유량 시 <b>말단 과압·동력 낭비</b></td></tr>
+<tr><td>추정말단압력 일정제어</td><td>유량(또는 회전수)에 따라 설정압을 <b>시스템곡선(H = Hs + kQ²)</b>에 맞춰 낮춤</td><td>말단압 일정, <b>부분부하 동력 추가 절감</b>(그림 2: 50 % 유량에서 약 27 %)</td></tr>
+<tr><td>대수제어·교호운전</td><td>유량 증가 시 병렬 대수 증가, 운전 시간 균등화</td><td>고효율점 운전, 예비기 확보</td></tr>
+<tr><td>소유량 정지</td><td>소형 압력탱크로 압력 유지 후 펌프 정지</td><td>심야 소유량 운전 과열·동력 방지</td></tr></table>
+<div class="fig"><img src="061/fig1.png"><div class="cap">그림 2 — 부스터펌프 운전점(상사법칙). 설계점 30 m³/h·55 m, 실양정 35 m, 유량 15 m³/h에서 토출압 일정(A, 89 % 회전) vs 추정말단압(B, 77 % 회전, 40 m). (b) 축동력 = ρgQH/η, η 0.62 일정 가정(정속 곡선은 효율 저하 근사 포함).</div></div>
+
+<p><b>4. 초고층 급수 조닝</b></p>
+<table><tr><th style="width:20%">방식</th><th>방법</th><th>장단점</th></tr>
+<tr><td>중간수조방식</td><td>중간 기계실층(피난층 등)에 수조 설치, 단계 양수</td><td>정전 대응 우수 / 수조 하중·공간·오염 관리</td></tr>
+<tr><td>감압밸브방식</td><td>고층 수조·펌프에서 하향 공급, 존별 <b>감압밸브(PRV)</b>로 2차압 설정</td><td>설비 단순 / PRV 고장 시 하층 과압 → <b>병렬 PRV + 안전밸브</b></td></tr>
+<tr><td>부스터 조닝</td><td>고층·저층 계통별 부스터 분리(+ 존 하부 PRV)</td><td>제어 유연·절전 / 정전 대비 비상전원</td></tr></table>
+<div class="fig"><img src="061/fig2.png"><div class="cap">그림 3 — 40층(층고 3.5 m) 기구 급수압 분포. (a) 옥상수조 단일계통은 1층 약 1.36 MPa로 상한 초과 → 10개층 단위 PRV 조닝 시 0.08~0.38 MPa로 수렴. (b) 단일 부스터는 최상층 0.10 MPa 확보를 위해 1층 1.38 MPa → 2계통 + 하부 PRV로 0.4 MPa 이내.</div></div>
+
+<p><b>5. 설계·시공 고려사항</b></p>
+<ul><li><b>펌프 양정</b> H = 실양정 + 배관·기기 마찰손실 + 최고층 최저 필요압(여유 10~20 % 관례), 유량은 <b>순간최대 급수량</b>(기구급수부하단위법 등) 기준.</li>
+<li>부스터 흡입측 <b>NPSH 확보</b>(저수조 저수위 기준), 흡입관 짧게, 플렉시블·방진.</li>
+<li>토출측 <b>스모렌스키형 체크밸브</b>·수격방지기, 압력탱크 프리차지 압력 점검.</li>
+<li>저수조·고가수조: 6면 점검, 오버플로·통기관 방충망, 크로스커넥션 금지(주제 59·64).</li>
+<li>조닝 경계 PRV: 병렬 2대, 전후 압력계·스트레이너·바이패스, 하류 안전밸브.</li></ul>
+
+<p><b>6. 부스터 방식 문제점 및 대책</b></p>
+<table><tr><th style="width:32%">문제점</th><th>대책</th></tr>
+<tr><td>헌팅(압력 진동)·빈번 기동</td><td>PID 튜닝, 압력탱크 용량·프리차지 적정화, 대수 전환 히스테리시스</td></tr>
+<tr><td>수격(급정지·밸브 급폐)</td><td>소프트 정지, 스모렌스키 체크밸브, 수격방지기</td></tr>
+<tr><td>공동현상</td><td>저수조 LWL 기준 NPSH<sub>av</sub> ≥ 1.3 NPSH<sub>re</sub> 수준 확보(관례), 흡입 스트레이너 청소</td></tr>
+<tr><td>정전·제어 고장 시 단수</td><td>비상발전기 연결, 예비펌프 자동 절체, 고장 알람(BAS)</td></tr>
+<tr><td>저층 과압·고층 압력 부족</td><td>조닝·PRV, 추정말단압 제어 설정 재조정</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>급수방식은 <b>위생성(직결 &gt; 부스터 &gt; 고가수조)</b>, <b>수압 안정성</b>, <b>정전 대응</b>, <b>에너지</b>를 비교해 선정하며, 신축은 저수조 1개 + 인버터 부스터가 표준이다. 초고층은 <b>기구 수압 상한 이내 조닝</b>이 핵심이고, 부스터는 <b>추정말단압 제어·대수제어·소유량 정지</b>로 에너지를 줄이되 <b>비상전원·수격 대책</b>으로 신뢰성을 확보해야 한다. 기술사로서 LCC와 수질(잔류염소)까지 고려한 <b>증압직결 확대</b>를 제언한다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 급수 부스터 점검에서 자주 보는 것: ① 토출압 설정이 준공 후 그대로 높게 유지되어(예: 0.7 MPa) 저층 세대 소음·수전 비산 민원, ② 압력탱크 공기 빠짐으로 수 초 간격 On/Off(헌팅) → 접점·베어링 마모, ③ 예비펌프 교호운전 미설정으로 1대만 장시간 운전, ④ PRV 2차압계 고장·미설치. 점검표에 <b>설정압·실측 토출압·말단 최고층 압력·기동횟수</b>를 기록하고, 야간 최소유량 시 압력·전류를 비교하면 추정말단압 제어 전환에 따른 절감량을 정량 제시할 수 있다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>급수방식 4종 계통도</b>(그림 1): 저수조·펌프·고가수조·압력탱크 위치와 흐름.</li>
+<li><b>부스터 운전점 그래프</b>(그림 2): 토출압 일정선 vs 시스템곡선, 회전수 곡선.</li>
+<li><b>초고층 층별 수압 분포</b>(그림 3): 상한·하한선과 PRV 조닝.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>수도직결·증압직결</span><span>고가수조(중력식)</span><span>압력탱크(공기압)</span><span>펌프직송(부스터)</span><span>최저 필요압 0.07 MPa</span><span>수압 상한 0.3~0.4 MPa</span><span>조닝(중간수조·PRV)</span><span>토출압 일정제어</span><span>추정말단압 제어</span><span>대수제어·교호운전</span><span>수격·헌팅</span><span>비상전원·위생성</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: 부스터 방식은 저수조 물을 인버터 펌프로 직송, 회전수 제어로 급수압 유지.</li>
+<li>토출압 일정: 토출측 압력을 설계 최대유량 기준 설정압으로 고정 → 단순·안정.</li>
+<li>단점: 저유량 시 말단 과압, 마찰손실 감소분만큼 동력 낭비.</li>
+<li>추정말단압: 유량에 따라 설정압을 H = Hs + kQ² 곡선으로 낮춰 말단압 일정.</li>
+<li>효과: 부분부하 회전수 추가 저감(예: 50 % 유량 시 동력 약 25~30 % 절감), 과압·소음 감소.</li>
+<li>유의: 실양정·마찰 산정 정확도, 소유량 정지·압력탱크, 헌팅 방지 PID 튜닝.</li></ol>
+
+<p class="small">※ 그림 2: 펌프 H = 75r² − 20(Q/30)² m(r: 회전수비), 시스템 H = 35 + 20(Q/30)² m, 상사법칙 Q∝N, H∝N², 효율 0.62 일정 가정(정속 감압 운전은 유량에 따른 효율 저하 근사). 그림 3: 층고 3.5 m, 기구높이 FL+1.2 m, 옥상수조 수위 EL 146 m, 마찰 약 4 % 가정, 상·하한은 설계 관례값. 법령·조례·KDS 수치는 최신 고시 확인.<br>내일 주제: [62/98] 리모델링·그린리모델링</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

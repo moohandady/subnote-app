@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[55/98] 연도·연소·인화점</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/055.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 55 / 98 · A등급</span>
+<h1>연도 · 연소 · 인화점</h1>
+<div class="meta">출제 13회(101~140회) · 최근 4년(2023~) 3회 · 관련: 가스설비·도시가스, 주방 환기, 보일러실 급배기, 실내공기질(CO), 에너지절약(공기비 관리)</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 연료의 인화점, 연소점, 발화점(착화점)을 비교하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 보일러 등 연소기기의 완전연소 조건과 공기비를 설명하고, 연돌(연도)의 통기력 산정 및 설계·시공 시 고려사항과 가스보일러 배기가스 누출에 의한 일산화탄소(CO) 중독사고 방지대책에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>연소란 가연물이 산소와 급격히 반응하여 열과 빛을 내는 <b>산화반응</b>이다. 건축기계설비에서 연소기기(보일러·온수기·흡수식 직화기)는 <b>완전연소</b>와 <b>배기가스의 안전한 옥외 배출</b>이 함께 확보되어야 하며, 공기비 관리는 효율과, 연도·배기통 시공은 CO 중독사고와 직결된다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 연소의 원리</b></p>
+<ul><li><b>연소 3요소</b>: 가연물 + 산소공급원 + 점화원(에너지) → 연쇄반응을 더해 <b>연소 4요소</b>. 소화는 이 중 하나를 제거(제거·질식·냉각·억제소화).</li>
+<li><b>완전연소 조건(3T)</b>: 충분한 온도(Temperature), 체류시간(Time), 공기와의 혼합(Turbulence) + 적정 공기비.</li>
+<li><b>이론공기량</b>(메탄): CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O → A<sub>0</sub> = 2/0.21 ≈ <b>9.52 Nm³/Nm³</b>.</li>
+<li><b>공기비 m = A/A<sub>0</sub></b> ≈ 21/(21 − O<sub>2</sub>%) (완전연소, CO 무시 근사). 대표값: 기체 1.1~1.3, 액체 1.2~1.4, 고체 1.4~2.0.</li></ul>
+<div class="fig"><img src="055/fig1.png"><div class="cap">그림 1 — 메탄 완전연소 계산값. 공기비 1.0에서 건배기 CO<sub>2</sub> 11.7%(CO<sub>2</sub>max), 공기비가 커질수록 O<sub>2</sub>↑·배기열손실↑. m &lt; 1이면 CO·그을음 발생.</div></div>
+<table><tr><th style="width:18%">공기비</th><th>현상</th><th>영향</th></tr>
+<tr><td>과소 (m&lt;1)</td><td>불완전연소, CO·매연 발생</td><td>CO 중독 위험, 전열면 오염, 효율 저하</td></tr>
+<tr><td>적정</td><td>완전연소, 최소 과잉공기</td><td>최고 효율, 배기 O<sub>2</sub> 약 2~4%(가스)</td></tr>
+<tr><td>과대</td><td>과잉공기 가열·배출</td><td>배기열손실 증가, 노내온도 저하, NOx 증가 가능</td></tr></table>
+
+<p><b>2. 인화점·연소점·발화점</b></p>
+<table><tr><th style="width:16%">구분</th><th>정의</th><th>특징·대표값(문헌별 차이 있음)</th></tr>
+<tr><td>인화점</td><td>점화원을 가까이 했을 때 불이 붙는 최저온도(증기가 연소하한계 농도 형성)</td><td>액체연료 위험도 지표. 가솔린 약 −43℃, 등유 약 40~70℃, 경유 약 50~70℃, 중유 약 60~150℃</td></tr>
+<tr><td>연소점</td><td>점화 후 연소가 <b>지속</b>되는 최저온도</td><td>보통 인화점보다 약 5~10℃ 높음</td></tr>
+<tr><td>발화점(착화점)</td><td>점화원 <b>없이</b> 가열만으로 스스로 발화하는 최저온도</td><td>메탄 약 540℃, 프로판 약 450~470℃. 압력↑·산소농도↑·발열량↑이면 낮아짐</td></tr></table>
+<p class="small">위험물안전관리법상 인화성액체는 인화점으로 분류: 제1석유류 21℃ 미만, 제2석유류 21~70℃ 미만, 제3석유류 70~200℃ 미만, 제4석유류 200~250℃ 미만 (최신 고시 확인). 연소범위: 메탄 약 5~15%, 프로판 약 2.1~9.5%.</p>
+
+<p><b>3. 연돌(연도)의 통기력</b></p>
+<ul><li>이론 통기력 <b>Z = H(γ<sub>a</sub> − γ<sub>g</sub>)</b> [mmAq, γ: kgf/m³] = gH(ρ<sub>a</sub> − ρ<sub>g</sub>) [Pa], ρ = 1.293×273/(273+t).</li>
+<li>예: H 30 m, 외기 0℃, 배기 200℃ → Z ≈ 161 Pa(16.4 mmAq). 실제 통기력 = 이론값 − (마찰·국부·출구 손실), 통상 이론값의 약 80% 내외로 본다.</li>
+<li>통기력 증가 요인: 연돌 높이↑, 배기온도↑(단열), 외기온도↓, 굴곡 최소화. 하절기·저온 콘덴싱 배기는 통기력이 작아 <b>강제통풍</b>(압입·흡입·평형) 필요.</li></ul>
+<div class="fig"><img src="055/fig2.png"><div class="cap">그림 2 — 굴뚝효과에 의한 자연통풍. 외기 0℃ 기준 높이·배기온도별 이론 통기력, 점선은 하절기(외기 30℃).</div></div>
+
+<p><b>4. 가스보일러 급배기방식</b></p>
+<div class="fig"><img src="055/fig3.png"><div class="cap">그림 3 — 개방식 → 반밀폐식(CF·FE) → 밀폐식(FF) 순으로 실내공기와 연소계가 분리되어 CO 사고 위험이 낮아진다.</div></div>
+<table><tr><th style="width:18%">방식</th><th>급기 / 배기</th><th>유의사항</th></tr>
+<tr><td>개방식</td><td>실내 / 실내</td><td>소형 순간온수기 등, 환기 필수, 주거용 사용 지양</td></tr>
+<tr><td>반밀폐 CF</td><td>실내 / 자연통기 연돌</td><td>역풍·통기력 부족 시 역류, 급기구 확보</td></tr>
+<tr><td>반밀폐 FE</td><td>실내 / 배기팬</td><td>배기통 이탈·팬 정지 시 실내 유입 → 정전·과열 안전장치</td></tr>
+<tr><td>밀폐 FF(BF)</td><td>옥외 / 옥외(이중관)</td><td>가장 안전, 급배기 단말 이격거리·막힘 관리</td></tr></table>
+
+<p><b>5. 연도·배기통 설계·시공 고려사항</b></p>
+<table><tr><th style="width:18%">구분</th><th>내용</th></tr>
+<tr><td>재료·구조</td><td>내열·내식재(STS, 콘덴싱은 응축수 내식재), 연도 단열로 배기온도 유지, 청소구·점검구 설치</td></tr>
+<tr><td>관경</td><td>보일러 배기구경 이상, <b>도중 축소 금지</b>, 굴곡 최소화(굴곡수·수평길이 제한, 최신 KGS 확인)</td></tr>
+<tr><td>접속</td><td>이음부 삽입 길이 확보 + 나사·리벳 고정 + 내열 실링, <b>이탈방지</b>, 벽 관통부 슬리브·기밀</td></tr>
+<tr><td>기울기</td><td>일반 배기통은 응축수·빗물이 실내로 들지 않게 <b>옥외로 하향</b>, 콘덴싱은 제조사 기준에 따라 응축수 회수·배출 처리</td></tr>
+<tr><td>단말</td><td>외벽 돌출, 개구부·급기구와 이격, 바람막이·역풍방지, 공동배기구는 단면적 산정식(A = Q×0.6×K×F + P) 적용 (최신 고시 확인)</td></tr></table>
+
+<p><b>6. CO 중독사고 원인과 대책</b></p>
+<ul><li><b>원인</b>: 배기통 이탈·부식·접속불량, 역풍·통기력 부족, 급기 부족에 의한 불완전연소, 무자격 시공·임의 개조.</li>
+<li><b>위험성</b>: CO는 무색·무취, 헤모글로빈 결합력이 산소의 약 200~250배.</li>
+<li><b>대책</b>: ① 밀폐식(FF) 보일러 사용 ② <b>일산화탄소 경보기</b> 설치(가스보일러 신규 설치 시 의무화, 최신 고시 확인) ③ 배기통 이탈방지 이음 + 정기점검 ④ 시공자 자격·시공표지판 ⑤ 실내 CO 감시(다중이용시설 유지기준 10 ppm 이하, 최신 고시 확인) ⑥ 가스 누출은 <b>부취제</b>(공기 중 1/1000 농도에서 감지 수준)로 조기 인지.</li></ul>
+
+<h3>Ⅲ. 결론</h3>
+<p>연소설비의 성능과 안전은 <b>적정 공기비(효율)</b>와 <b>확실한 배기(안전)</b> 두 축으로 관리해야 한다. 설계단계에서 밀폐식 채택·통기력 검토·급기구 산정을, 시공단계에서 배기통 이음부 고정과 기울기를, 운영단계에서 배기가스 분석(O<sub>2</sub>·CO)과 CO 경보기 작동 점검을 연계하는 것이 기술사적 대안이다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 시 보일러 배기가스 분석기로 <b>O<sub>2</sub>·CO·배기온도</b>를 측정해 공기비를 역산하면 효율 저하 원인을 정량적으로 제시할 수 있다(예: O<sub>2</sub> 8% → m ≈ 1.6, 과잉공기로 배기손실 증가 → 버너 공기댐퍼 재조정 권고). 기계실 연도는 이음부 그을음·응축수 흔적·단열재 탈락을 확인하고, 급기 루버 막힘(보일러실 창고화)이 불완전연소의 흔한 원인임을 지적한다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>공기비–배기가스 선도</b>(그림 1): 공기비 축에 CO<sub>2</sub>↓·O<sub>2</sub>↑ 곡선, 적정영역 음영, 좌측 불완전연소·우측 배기손실 구간.</li>
+<li><b>연돌 단면·통기력</b>(그림 2): 보일러–연도–연돌, 내외 밀도차 표기 → Z = H(γa−γg).</li>
+<li><b>급배기방식 비교도</b>(그림 3): 개방·CF·FE·FF 4칸, 급기 청색·배기 적색 화살표.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>연소 3요소(4요소)</span><span>완전연소 3T</span><span>이론공기량 A<sub>0</sub>(CH<sub>4</sub> 9.52)</span><span>공기비 m = 21/(21−O<sub>2</sub>)</span><span>인화점·연소점·발화점</span><span>연소범위(폭발한계)</span><span>통기력 Z = H(γa−γg)</span><span>자연·강제통풍(압입·흡입·평형)</span><span>CF·FE·FF 급배기방식</span><span>배기통 이탈방지·하향 기울기</span><span>CO 경보기·CO 중독</span><span>부취제</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>인화점: 점화원 접근 시 증기가 연소하한계에 도달해 불이 붙는 최저온도 → 액체연료 위험도 지표.</li>
+<li>연소점: 점화 후 연소가 지속되는 최저온도, 인화점보다 약 5~10℃ 높다.</li>
+<li>발화점(착화점): 점화원 없이 가열만으로 자연발화하는 최저온도, 메탄 약 540℃.</li>
+<li>크기 순서: 인화점 &lt; 연소점 &lt; 발화점(일반 액체연료).</li>
+<li>발화점 저하 요인: 압력·산소농도·발열량 증가, 열전도율·활성화에너지 감소.</li>
+<li>의견: 위험물 분류(제1~4석유류)와 저장·취급 기준이 인화점에 근거하므로, 유류 저장탱크·보일러실 설계 시 인화점 기준 이격·환기·방폭을 검토해야 한다.</li></ol>
+
+<p class="small">※ 그림 1: 메탄(저위발열량 35.88 MJ/Nm³) 완전연소, 가스 평균비열 CO<sub>2</sub> 1.72·H<sub>2</sub>O 1.50·N<sub>2</sub> 1.30·O<sub>2</sub> 1.33 kJ/Nm³K, 기준온도 20℃의 현열손실 계산값. 그림 2: ρ = 1.293×273/(273+t), 배기가스 밀도를 공기로 근사한 이론 통기력(손실 미반영). 그림 3은 개념도. 법령·KGS 기준값은 시험 전 최신 고시로 확인하세요.<br>내일 주제: [56/98] 설계 일반·공간계획</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

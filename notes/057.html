@@ -1,0 +1,126 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[57/98] TAB</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/057.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 57 / 98 · A등급</span>
+<h1>TAB (Testing · Adjusting · Balancing, 시험·조정·평가)</h1>
+<div class="meta">출제 12회(101~140회) · 최근 4년(2023~) 3회 · 관련: 커미셔닝(42), 덕트 정압·동압·전압 측정(34), 송풍기 상사법칙(9), 펌프 상사법칙(81), 역환수·밸런싱(91), 차압유량조절밸브(88), 기계설비 성능점검(4)</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 공기조화설비의 TAB(Testing, Adjusting and Balancing)에서 비례 밸런싱법(Proportional Balancing Method)의 절차를 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 건축물 공기조화설비의 TAB에 대하여 정의와 필요성, 수행절차(준비·예비점검·시험조정·보고), 공기분배계통과 물분배계통의 측정항목 및 조정방법을 설명하고, TAB와 커미셔닝의 관계를 기술하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>TAB는 준공된 공조·위생 설비를 <b>시험(Testing: 정량 측정)</b>하고, 댐퍼·밸브·회전수를 <b>조정(Adjusting)</b>하여 각 단말의 풍량·수량을 설계값에 맞게 <b>평형(Balancing)</b>시키는 작업이다. 설계 여유·시공 오차·장비 편차로 생기는 <b>과다·과소 유량, 실별 온도 불균형, 반송동력 낭비</b>를 바로잡아 설계 성능을 실제로 구현하고, 그 결과를 <b>TAB 보고서</b>로 남겨 이후 유지관리·성능점검의 <b>기준값(Baseline)</b>이 되게 한다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 필요성과 적용범위</b></p>
+<table><tr><th style="width:22%">구분</th><th>내용</th></tr>
+<tr><td>필요성</td><td>① 설계 성능 확보(실내 온습도·환기량) ② 에너지 절감(과다 풍량·양정 제거 → 반송동력↓) ③ 장비 수명·소음 개선 ④ 설계·시공 결함 조기 발견 ⑤ 유지관리 기준 데이터 확보</td></tr>
+<tr><td>공기분배계통</td><td>공조기·송풍기·덕트·VAV·취출구/흡입구, 외기·배기·환기 풍량, 실간 차압(클린룸·병원)</td></tr>
+<tr><td>물분배계통</td><td>냉동기·보일러·열교환기, 냉온수·냉각수 펌프, 코일·FCU 수량, 평형밸브·차압밸브</td></tr>
+<tr><td>기타</td><td>자동제어 동작 확인(설정치·응답), 소음·진동, 열원장비 성능(입출구 온도·전력)</td></tr></table>
+
+<p><b>2. 수행 절차</b></p>
+<table><tr><th style="width:17%">단계</th><th>주요 내용</th></tr>
+<tr><td>① 준비(설계검토)</td><td>설계도서·장비 승인도·성능곡선 검토, <b>측정점 위치·측정구(테스트 홀) 반영</b>, 평형밸브·풍량댐퍼 위치 확인, 계측기 교정 확인</td></tr>
+<tr><td>② 예비점검</td><td>시운전 가능 상태 확인: 필터 청결, 댐퍼 개방, 덕트 누기, 배관 공기빼기·스트레이너 청소, 회전방향, 전동기 전류</td></tr>
+<tr><td>③ 시험·조정</td><td>장비 → 주관 → 분기 → 단말 순으로 측정·조정(아래 3·4항), 최종적으로 송풍기·펌프 회전수로 총량 맞춤</td></tr>
+<tr><td>④ 평가·보고</td><td>설계값 대비 측정값·편차, 조정 후 댐퍼·밸브 <b>개도 표시(마킹)</b>, 문제점·개선 권고, TAB 보고서 제출</td></tr></table>
+<p class="small">허용 편차는 시방서마다 다르나 실무에서는 풍량·수량 <b>설계값 ±10%</b> 이내를 흔히 쓴다(국내 건축기계설비공사 표준시방서 KCS 31 계열·발주처 시방서 기준, 최신 고시 확인).</p>
+
+<p><b>3. 공기분배계통 측정·조정</b></p>
+<table><tr><th style="width:20%">항목</th><th>측정 방법</th><th style="width:30%">조정 수단</th></tr>
+<tr><td>덕트 풍량</td><td>피토관 <b>트래버스</b>(로그-체비셰프·등면적법), V = √(2Pv/ρ) ≈ 1.29√Pv</td><td>풍량조절댐퍼(VD)</td></tr>
+<tr><td>취출구 풍량</td><td>후드형 풍량계(Capture hood), 열선풍속계 × 유효면적(Ak)</td><td>취출구 댐퍼, 분기 VD</td></tr>
+<tr><td>송풍기 성능</td><td>정압·전압, 회전수(타코미터), 전류·전력</td><td>풀리 교체, 인버터 주파수</td></tr>
+<tr><td>외기/환기 비율</td><td>혼합 공기 온도법 또는 풍량 직접 측정</td><td>OA·RA·EA 댐퍼</td></tr></table>
+<div class="fig"><img src="057/fig3.png"><div class="cap">그림 1 — 피토관 트래버스 측정점 배치(실치수 mm). 로그-체비셰프 점 위치 비율 0.074·0.288·0.5·0.712·0.926(각형) / 0.032·0.135·0.321·0.679·0.865·0.968(원형, 직경 기준). 속도분포는 1/7승 법칙 가정 계산값.</div></div>
+
+<p><b>4. 비례 밸런싱법(Proportional Balancing)</b> — 공기·물 계통 공통 원리</p>
+<ol><li>모든 댐퍼(밸브) 전개, 송풍기 운전 → 각 단말 측정, <b>비율(실측/설계)</b> 계산</li>
+<li>비율이 가장 낮은 단말(통상 최원단)을 <b>기준 단말(Index)</b>로 정하고 그 댐퍼는 전개 유지</li>
+<li>기준 단말에 가장 가까운 단말부터 거꾸로 올라가며 비율을 기준 단말과 <b>같게</b> 조정(조정 시 기준 단말도 함께 변하므로 동시 측정)</li>
+<li>분기 간에도 같은 방식으로 비율 균등 → 마지막에 <b>송풍기(펌프) 회전수</b>로 전체를 100%에 맞춤</li></ol>
+<p>병렬 회로의 유량 분배는 저항비로 정해지므로, 비율을 균등하게 맞춘 뒤 총량만 바꾸면 모든 단말이 같은 비율로 함께 움직인다는 원리다. 이 방법은 <b>댐퍼 조임을 최소화</b>해 정압 손실·소음을 줄인다.</p>
+<div class="fig"><img src="057/fig2.png"><div class="cap">그림 2 — 비례 밸런싱 수치모의: 5분기 덕트망(분기저항 60~110 Pa, 주덕트 구간 10~25 Pa @설계유량)을 송풍기 곡선과 연립해 계산. 조정 전 82~201% → 단말 비율 균등(104%) → 회전수 ×0.963로 전 단말 100%.</div></div>
+
+<p><b>5. 물분배계통 측정·조정</b></p>
+<table><tr><th style="width:20%">항목</th><th>측정·조정</th></tr>
+<tr><td>유량</td><td><b>평형밸브(정유량 측정형)</b> 차압 측정 → Kv값으로 유량 환산, 초음파 유량계(관외부 부착)</td></tr>
+<tr><td>펌프</td><td>흡입·토출 압력차 → 성능곡선상 유량 추정, 전류, 회전수. 과유량 시 <b>임펠러 트리밍·인버터</b>로 조정(토출밸브 조임은 최후 수단)</td></tr>
+<tr><td>열원·코일</td><td>입출구 수온·풍온 → 열량 Q = m·c·Δt로 성능 검증</td></tr>
+<tr><td>변유량 계통</td><td>차압유량조절밸브(PICV)·차압밸브 설정값 확인, 차압 센서 위치·설정 검증</td></tr></table>
+<div class="fig"><img src="057/fig1.png"><div class="cap">그림 3 — 송풍기 운전점 조정(상사법칙 계산). 설계 20,000 m³/h·800 Pa, 실제 계통저항이 설계보다 20% 작아 112% 과풍량 → 회전수 0.896배로 낮추면 설계 풍량 복귀, 축동력 약 28% 감소(효율 65% 일정 가정, 동력 ∝ n³).</div></div>
+
+<p><b>6. TAB와 커미셔닝 비교</b></p>
+<table><tr><th style="width:16%">구분</th><th>TAB</th><th>커미셔닝(Cx)</th></tr>
+<tr><td>범위</td><td>준공 단계의 유량·성능 측정·조정</td><td>기획~운영 전 단계 품질보증 프로세스</td></tr>
+<tr><td>목적</td><td>설계값 구현(정량)</td><td>발주자 요구(OPR) 충족 검증</td></tr>
+<tr><td>관계</td><td colspan="2">TAB는 커미셔닝의 <b>기능성능시험(FPT)의 전제</b>이자 핵심 하위 업무 — TAB 결과를 Cx팀이 검증</td></tr></table>
+
+<p><b>7. 문제점 및 대책</b></p>
+<table><tr><th style="width:34%">문제점</th><th>대책</th></tr>
+<tr><td>측정구·직관부 부족(측정 불가·오차)</td><td>설계 단계 측정구 위치 반영, 직관부 상류 7.5D 이상 확보(권장), 불가 시 다점 측정·보정</td></tr>
+<tr><td>평형밸브·VD 누락 또는 점검구 없음</td><td>설계 검토 체크리스트, 점검구 설치 의무화</td></tr>
+<tr><td>공정 압박으로 TAB 약식 수행</td><td>공정표에 TAB 기간 확보, 시공사와 분리된 <b>독립 TAB 업체</b> 발주</td></tr>
+<tr><td>밸브 조임으로만 유량 조정(에너지 낭비)</td><td>인버터·임펠러 트리밍·풀리 교체 우선</td></tr>
+<tr><td>준공 후 개도 변경으로 불균형 재발</td><td>개도 마킹·보고서 보관, 정기 재TAB(리모델링·용도 변경 시)</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>TAB는 "설계도 위의 성능"을 "현장의 성능"으로 바꾸는 마지막 공정이다. 비례 밸런싱으로 저항을 최소화한 뒤 <b>회전수 제어로 총량을 맞추는 방식</b>이 에너지·소음 면에서 유리하며, 설계 단계에서 측정구·평형밸브를 계획해야 정확한 TAB가 가능하다. TAB 보고서는 준공 도서로 관리되어 성능점검·커미셔닝의 기준값으로 계속 활용되어야 한다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 시 공조기 풍량을 측정하면 <b>TAB 보고서 값보다 10~20% 낮은 경우</b>가 흔하다(필터 차압 상승·벨트 이완·댐퍼 개도 변경). 비교 기준이 되는 TAB 보고서가 없는 현장은 설계 풍량과 직접 비교할 수밖에 없어 원인 판정이 어렵다. 점검표에 측정점 위치(트래버스 단면)·피토관 동압·회전수를 함께 기록해 두면 다음 점검과 재TAB의 기준이 된다. 펌프는 토출밸브가 반쯤 닫힌 채 운전되는 사례가 많아, 인버터 감속으로 바꾸도록 개선을 제안하면 동력 절감 효과를 수치로 제시할 수 있다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>트래버스 측정점</b>(그림 1): 각형 5×5, 원형 2축×6점 위치를 덕트 단면에 표시, V = 1.29√Pv.</li>
+<li><b>비례 밸런싱 막대그래프</b>(그림 2): 조정 전 → 비율 균등 → 회전수 조정 3단계, ±10% 허용대.</li>
+<li><b>송풍기·계통 곡선</b>(그림 3): 과풍량 운전점 → 회전수 감소 후 운전점, 동력 감소 표기.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>Testing·Adjusting·Balancing</span><span>설계값 ±10%</span><span>예비점검</span><span>피토관 트래버스(로그-체비셰프)</span><span>후드형 풍량계</span><span>비례 밸런싱법</span><span>기준 단말(Index)</span><span>평형밸브·Kv 유량환산</span><span>회전수 제어(인버터·풀리)</span><span>개도 마킹·TAB 보고서</span><span>커미셔닝 FPT 전제</span><span>AABC·NEBB</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: 비례 밸런싱법은 각 단말의 실측/설계 풍량 비율을 같게 맞춘 뒤 송풍기 회전수로 총량을 조정하는 TAB 평형 방법.</li>
+<li>원리: 병렬 분기의 유량 분배는 저항비로 결정 → 비율이 같아지면 총량 변화 시 모든 단말이 같은 비율로 변화.</li>
+<li>절차①: 댐퍼 전개·송풍기 운전 → 전 단말 측정, 비율 계산 → 최저 비율 단말(최원단)을 기준 단말로 지정.</li>
+<li>절차②: 기준 단말 쪽부터 상류로 올라가며 각 단말 비율을 기준 단말과 동일하게 조정(동시 측정), 분기 간도 동일.</li>
+<li>절차③: 송풍기 풀리·인버터로 총량을 설계값에 맞춤 → 전 단말 ±10% 이내 확인, 댐퍼 개도 마킹·보고서.</li>
+<li>장점: 댐퍼 조임 최소 → 정압 손실·소음·동력 감소. 물 계통도 평형밸브로 동일 적용.</li></ol>
+
+<p class="small">※ 그림 1: 속도분포는 1/7승 법칙 가정의 계산값(실제 덕트는 엘보·분기 영향으로 비대칭), 점 위치는 ASHRAE 등에서 쓰는 로그-체비셰프 비율. 그림 2: 송풍기 곡선 P = 300·(n/n₀)² − 41·Q² [Pa, m³/s], 분기·주덕트 저항을 Q² 법칙으로 연립해 수치 계산한 예시. 그림 3: 송풍기 곡선 P = 1,150 − b·Q², 실제 계통저항 = 설계의 80%, 효율 65% 일정 가정. 허용 편차(±10% 등)와 측정 기준은 공사 시방서·발주처 기준에 따르며 최신 기준 확인.<br>내일 주제: [58/98] 엔탈피·엔탈피 제어</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

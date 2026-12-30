@@ -1,0 +1,112 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[2/98] 히트펌프 원리·4방밸브·제상</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/002.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 2 / 98 · A등급 · 최근 4년 최다</span>
+<h1>히트펌프 원리 · 4방밸브 · 제상</h1>
+<div class="meta">출제 19회(101~140회) · 최근 4년(2023~) 10회 · 관련: COP·EER·IPLV, 지열 히트펌프, 냉매·GWP, EHP·GHP, 탄소중립</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 공기열원 히트펌프의 제상(Defrost) 방식과 제상 개시 판단방법에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 히트펌프의 작동원리를 p-h선도로 설명하고, 4방밸브(Four-way valve)에 의한 냉·난방 전환원리, 열원별 분류와 특징, 동절기 착상에 따른 성능저하 원인 및 대책에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>히트펌프는 <b>역카르노 사이클</b>을 이용해 저온 열원(외기·지하수·지중)의 열을 흡수하여 고온측(실내·온수)으로 퍼올리는 장치로, 투입 전력보다 많은 열을 공급한다(COPh &gt; 1). 화석연료 연소 없이 난방이 가능해 <b>건물부문 탄소중립의 핵심 난방수단</b>이며, 공기열원은 동절기 <b>착상·능력저하</b>가 최대 약점이므로 제상과 보조열원 계획이 설계의 관건이다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 작동원리(p-h선도, 그림 1)</b></p>
+<ol><li>①→② 압축: 저온저압 가스를 고온고압으로(일 w 투입) / ②→③ 응축: 실내측에 응축열 q<sub>c</sub> 방출(<b>난방열</b>)</li>
+<li>③→④ 팽창(등엔탈피, EEV) / ④→① 증발: 외기 등 저온열원에서 q<sub>e</sub> 흡수</li>
+<li>에너지 평형 q<sub>c</sub> = q<sub>e</sub> + w → <b>COP<sub>h</sub> = q<sub>c</sub>/w = COP<sub>c</sub> + 1</b>. 이론 상한 COP<sub>h,carnot</sub> = T<sub>H</sub>/(T<sub>H</sub>−T<sub>L</sub>) → 온도차(리프트)가 작을수록 효율↑</li></ol>
+<div class="fig"><img src="002/fig1.png" style="width:86%"><div class="cap">그림 1 — R410A 실제 물성(CoolProp) 계산값. 증발 −5℃·응축 45℃에서 q<sub>e</sub> 159, w 57, q<sub>c</sub> 216 kJ/kg → COP<sub>c</sub> 2.79, COP<sub>h</sub> 3.79.</div></div>
+
+<p><b>2. 4방밸브에 의한 냉·난방 전환(그림 2)</b></p>
+<ul><li>구성: 파일럿 솔레노이드밸브 + 주밸브(슬라이드), 포트 4개 — D(압축기 토출), S(흡입), E(실내 코일측), C(실외 코일측).</li>
+<li>원리: 솔레노이드 통전 여부로 파일럿 압력 방향을 바꿔 슬라이드를 이동 → <b>D–C/E–S(냉방)</b> ↔ <b>D–E/C–S(난방)</b>. 압축기 흐름 방향은 그대로이고 실내·실외 코일의 응축기/증발기 역할만 바뀐다.</li>
+<li>전환조건: 고·저압 차압이 있어야 슬라이드가 동작(차압 부족 시 중간위치 고착 → 바이패스·능력저하). 전환 직후 액백·소음 방지를 위해 압축기 저속 운전 후 전환.</li></ul>
+<div class="fig"><img src="002/fig2.png"><div class="cap">그림 2 — 적색: 토출가스, 주황: 고압액, 청색: 팽창 후 저압. 솔레노이드 ON/OFF와 냉·난방의 대응은 제조사에 따라 반대일 수 있다.</div></div>
+
+<p><b>3. 열원별 분류·비교</b></p>
+<table><tr><th style="width:14%">구분</th><th>공기열원(ASHP·AWHP)</th><th>수열원(하천·해수·하수)</th><th>지열원(GSHP)</th></tr>
+<tr><td>열원 온도</td><td>외기 변동 큼(−15~35℃)</td><td>연중 비교적 안정</td><td>지중 약 15℃ 내외 항온</td></tr>
+<tr><td>효율(COP)</td><td>외기 저온 시 급감</td><td>높음</td><td>높고 안정</td></tr>
+<tr><td>착상</td><td><b>발생 → 제상 필요</b></td><td>없음(동결 주의)</td><td>없음</td></tr>
+<tr><td>초기비</td><td>낮음, 설치 간단</td><td>취·배수설비 필요</td><td>천공비 높음</td></tr>
+<tr><td>유의사항</td><td>한랭지 능력저하, 실외기 소음·배치</td><td>스케일·부식, 인허가</td><td>그라우팅·열평형·TRT</td></tr></table>
+<p class="small">※ 신재생에너지법 개정으로 <b>공기열</b>이 재생에너지로 인정되었으며, 인정기준(공기→물 방식, 55℃ 출수 SCOP 기준 3.3×지역계수, 냉매 ODP 0·GWP 750 이하 등)은 행정예고 단계로 보도됨 (최신 고시 확인).</p>
+
+<p><b>4. 착상과 제상</b></p>
+<ul><li><b>착상조건</b>: 실외 코일 표면온도 ≤ 0℃ 이고 외기 노점보다 낮을 때. 외기 약 −7~5℃·고습에서 가장 심하다(그 이하 저온은 절대습도가 낮아 착상량 감소).</li>
+<li><b>영향</b>: 핀 사이 막힘 → 풍량·열전달 저하 → 증발온도·압력 하강 → 능력·COP 저하, 악순환.</li></ul>
+<table><tr><th style="width:18%">제상방식</th><th>원리</th><th>장단점</th></tr>
+<tr><td>역사이클(Reverse)</td><td>4방밸브를 냉방측으로 전환, 실외 코일에 고온가스</td><td>제상 빠르고 일반적 / 제상 중 실내 난방 중단·냉풍(실내팬 정지 필요)</td></tr>
+<tr><td>핫가스 바이패스</td><td>토출가스 일부를 실외 코일로 바이패스</td><td>난방 연속성 일부 유지 / 제상시간 길고 열량 부족</td></tr>
+<tr><td>전기히터·온수(살수)</td><td>코일에 히터 또는 물 살수</td><td>제어 간단 / 전력소비·배수동결 우려</td></tr>
+<tr><td>축열식 제상</td><td>압축기 폐열·축열재 열로 제상</td><td>난방 중단 최소화 / 비용 증가</td></tr></table>
+<p><b>제상 개시 판단</b>: ① 타이머식(일정시간마다) ② 코일 온도식 ③ 외기–코일 온도차(ΔT)식 ④ 코일 전후 공기 차압식 ⑤ 조합 <b>디맨드 제상</b>(불필요 제상 최소화). 종료는 코일 온도(예: 약 10℃ 이상) 또는 최대시간 기준.</p>
+
+<p><b>5. 동절기 성능저하와 한랭지 대책(그림 3)</b></p>
+<div class="fig"><img src="002/fig3.png" style="width:86%"><div class="cap">그림 3 — 외기온도가 낮을수록 부하는 커지고 능력은 작아져 두 선이 만나는 <b>밸런스 포인트</b> 이하에서는 보조열원이 필요하다.</div></div>
+<table><tr><th style="width:18%">구분</th><th>대책</th></tr>
+<tr><td>기기</td><td>인버터 고속운전, <b>EVI(증기분사)</b>·2단 압축, 저GWP·CO<sub>2</sub>(R744) 냉매, 실외 코일 대형화·친수성 코팅</td></tr>
+<tr><td>시스템</td><td>보조열원(전기·보일러) 병용(바이밸런트), 축열조로 제상·피크 대응, 지열·폐열 하이브리드</td></tr>
+<tr><td>설치</td><td>실외기 바람막이·적설 대비 받침대, 제상수 배수 동결방지(히터), 재순환 방지 이격거리</td></tr>
+<tr><td>설계</td><td>밸런스 포인트 기준 용량 선정, 저온수(35~45℃) 바닥난방으로 응축온도↓ → COP↑</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>히트펌프는 <b>온도 리프트를 줄이는 설계</b>(저온 공급수·고온 열원)와 <b>착상·제상 관리</b>가 성능의 전부라 해도 과언이 아니다. 탄소중립 정책상 보급이 확대되는 만큼 밸런스 포인트 기반 용량 산정, 보조열원·축열 병용, 공기열 재생에너지 인정기준(SCOP) 충족 여부를 설계 단계부터 검토해야 한다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 시 시스템에어컨·AWHP 실외기의 <b>제상 주기·시간</b>이 비정상적으로 짧거나 길면 ① 실외기 재순환(벽면 이격 부족), ② 코일 오염, ③ 냉매 부족(증발압력 저하), ④ 4방밸브 내부 누설(토출–흡입 온도차 이상)을 의심한다. 운전 데이터(토출온도·고/저압·코일온도)와 점검표를 함께 제시하면 "원인–대책"형 결론이 된다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>p-h선도</b>(그림 1): 4개 상태점, q<sub>e</sub>·w·q<sub>c</sub> 길이 표시 → COP<sub>h</sub>=COP<sub>c</sub>+1.</li>
+<li><b>4방밸브 냉·난방 전환 계통도</b>(그림 2): 압축기·4방밸브(D·S·E·C)·실내/실외 코일·EEV, 화살표 방향만 바꿔 2개 그림.</li>
+<li><b>밸런스 포인트 선도</b>(그림 3): 외기온도–능력/부하 교점, 보조열원 영역 빗금, 착상 구간 표시.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>역카르노 사이클</span><span>COP<sub>h</sub> = COP<sub>c</sub> + 1</span><span>p-h선도</span><span>4방밸브(D·S·E·C, 파일럿 솔레노이드)</span><span>역사이클 제상</span><span>핫가스 바이패스 제상</span><span>디맨드 제상(ΔT·차압)</span><span>착상 −7~5℃ 고습</span><span>밸런스 포인트</span><span>보조열원·축열(바이밸런트)</span><span>EVI·2단 압축·CO<sub>2</sub>냉매</span><span>AWHP·공기열 재생에너지 인정(SCOP)</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: 제상이란 공기열원 히트펌프 난방 시 실외 코일(증발기)에 생긴 서리를 제거하는 운전.</li>
+<li>착상 원인: 코일 표면온도 ≤ 0℃·외기 노점 이하, 외기 −7~5℃ 고습 조건에서 심함 → 풍량·열교환 저하, 능력·COP 감소.</li>
+<li>제상방식: ① 역사이클(4방밸브 전환, 가장 일반적, 난방 일시 중단) ② 핫가스 바이패스 ③ 전기히터·살수 ④ 축열식.</li>
+<li>개시 판단: 타이머, 코일온도, 외기–코일 ΔT, 코일 차압, 이들을 조합한 디맨드 제상.</li>
+<li>종료: 코일 온도 회복 또는 최대 제상시간 도달.</li>
+<li>의견: 불필요 제상은 에너지 낭비, 제상 부족은 능력저하이므로 디맨드 제상 + 배수 동결방지 + 실외기 재순환 방지 설치가 필요.</li></ol>
+
+<p class="small">※ 그림 1: R410A, 증발 −5℃·과열 5K, 응축 45℃·과냉 5K, 단열효율 0.70 (CoolProp 실제 물성). 그림 3: 같은 냉매, 증발온도 = 외기 −8K, 응축 45℃ 고정, 정속 압축기 배제량 40cc/rev×60rps, 체적효율 0.95−0.04(압축비−1) 가정, 실내 18℃ 기준 부하선은 −5℃에서 능력과 같도록 UA 설정한 예시값. 법령 기준값은 시험 전 최신 고시로 확인하세요.<br>내일 주제: [3/98] 건설사업관리(CM)</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

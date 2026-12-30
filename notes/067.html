@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[67/98] 에너지절약 방안(설비 종합)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/067.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 67 / 98 · A등급 · 에너지·친환경</span>
+<h1>에너지절약 방안 (설비 종합)</h1>
+<div class="meta">출제 15회(101~140회) · 최근 4년(2023~) 2회 · 관련: 에너지절약설계기준(7), 송풍기 상사법칙(9), ZEB(13), VAV·CAV(32), 전열교환기(41), 커미셔닝(42), COP·IPLV(48), 엔탈피 제어(58), 펌프 상사법칙(81)</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 공조설비의 반송동력 절감 방안 중 펌프 변유량(VWV) 제어의 원리와 에너지 절감 효과를 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 업무용 건축물의 에너지 소비 구조를 설명하고, 기계설비 부문의 에너지절약 방안을 계획·설계·시공·운전 단계별 및 열원·공조·반송·위생·제어 설비별로 기술하시오. 또한 기존 건축물의 설비 개선(리트로핏) 방안에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>건물 부문은 국가 최종에너지와 온실가스 배출에서 큰 비중을 차지하며, 업무용 건물에서는 <b>냉난방·환기·급탕 등 기계설비가 전체 에너지의 절반 내외</b>를 소비한다(건물 용도·연도에 따라 차이). 에너지절약은 ① <b>부하 저감</b>(패시브) → ② <b>고효율 기기</b> → ③ <b>부분부하 대응 제어</b>(대수·변유량·변풍량) → ④ <b>폐열·자연에너지 이용</b> → ⑤ <b>운영 관리</b>(BEMS·성능점검·커미셔닝)의 순서로 접근하는 것이 원칙이다. 설비는 연간 운전시간의 대부분을 <b>부분부하</b>로 운전하므로 정격효율보다 <b>부분부하 효율(IPLV)과 제어</b>가 절감의 핵심이다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 건물 에너지 소비 구조와 절감 원리</b></p>
+<table><tr><th style="width:22%">구분</th><th>내용</th><th style="width:30%">절감 레버</th></tr>
+<tr><td>부하(Demand)</td><td>외피 관류·일사·침기, 내부발열(인체·조명·기기), 외기부하</td><td>단열·차양·기밀, 외기량 최적화(DCV)</td></tr>
+<tr><td>변환(열원)</td><td>냉동기·보일러·히트펌프 — 에너지 = 부하 ÷ 효율(COP)</td><td>고효율, 대수분할, 온도 리셋</td></tr>
+<tr><td>반송(펌프·팬)</td><td>동력 P = ρgQH/η, 상사법칙 P ∝ N³</td><td>변유량·변풍량(인버터), 대온도차</td></tr>
+<tr><td>운영</td><td>스케줄·설정값·고장/열화</td><td>BEMS, 성능점검, 재커미셔닝</td></tr></table>
+
+<p><b>2. 단계별 에너지절약 방안</b></p>
+<table><tr><th style="width:13%">단계</th><th>주요 방안</th></tr>
+<tr><td>계획</td><td>배치·향·외피 성능 확보로 부하 최소화, 조닝(내주부/외주부·용도·사용시간), 신재생(지열·태양열) 및 지역냉난방 검토, ZEB 등급 목표 설정</td></tr>
+<tr><td>설계</td><td>적정 용량(과대설계 방지, 설계용 외기조건 준수), 고효율 인증기기, 열원 대수분할, 변유량·변풍량, 폐열회수, 외기냉방, 대온도차, 축열(부하평준화), 보온 강화, 계량·BEMS 관제점 계획</td></tr>
+<tr><td>시공</td><td>보온·기밀 시공 품질, 덕트 누기 시험, 밸브·계측기 설치 위치, <b>TAB</b>로 설계 유량 확보, 시운전·<b>커미셔닝</b></td></tr>
+<tr><td>운전·유지</td><td>최적 기동/정지, 설정값 리셋, 열교환기 세관·필터 교체, 냉각수 수처리, <b>성능점검(연 1회)</b>·에너지 진단, 운전 데이터 분석</td></tr></table>
+
+<p><b>3. 설비별 에너지절약 방안 (그림 3의 ①~⑧)</b></p>
+<table><tr><th style="width:12%">설비</th><th>방안</th><th style="width:34%">원리·효과</th></tr>
+<tr><td rowspan="3">열원</td><td>① 고효율 열원 + <b>대수분할 운전</b></td><td>저부하에서 운전 대수 감소로 1대당 부하율↑ → COP 저하 방지(그림 2)</td></tr>
+<tr><td>③ 냉수 출구온도 리셋·냉각수 온도 하향</td><td>증발온도↑·응축온도↓ → 압축비 감소로 COP 상승</td></tr>
+<tr><td>축열(빙축열·수축열), 히트펌프 열회수, 지열</td><td>부하 평준화·요금 절감 / 폐열·자연열 이용</td></tr>
+<tr><td rowspan="3">반송</td><td>② <b>변유량(VWV)</b>: 2방밸브 + 펌프 인버터 + 차압제어</td><td>P ∝ N³, 60% 유량에서 축동력 약 34%(그림 1)</td></tr>
+<tr><td>③ <b>대온도차</b>(Δt 5→8 ℃ 등)</td><td>유량·관경·펌프동력 감소(코일 열수 증가 검토)</td></tr>
+<tr><td>⑦ <b>변풍량(VAV)</b> + 급기 정압 리셋</td><td>팬 동력 절감, 덕트 정압 최소화</td></tr>
+<tr><td rowspan="3">공조</td><td>④ <b>외기냉방</b>(엔탈피 제어)</td><td>외기 엔탈피 &lt; 환기 엔탈피일 때 외기 도입 증가 → 냉동기 정지/감소</td></tr>
+<tr><td>⑤ <b>전열교환기</b>(폐열회수)</td><td>배기의 현열·잠열 회수로 외기부하 저감</td></tr>
+<tr><td>CO₂ 기반 <b>DCV</b>, 예냉·예열 시 외기 차단</td><td>필요환기량만 도입</td></tr>
+<tr><td>냉각탑</td><td>⑥ 팬 인버터·대수제어, 프리쿨링</td><td>냉각수 온도 최적화, 중간기 냉동기 정지</td></tr>
+<tr><td>위생·급탕</td><td>절수기기, 급탕 순환 최적화·보온, 히트펌프 급탕, 부스터 인버터</td><td>수량·급탕 열손실·펌프동력 절감</td></tr>
+<tr><td>제어</td><td>⑧ <b>BEMS</b>·DDC: 최적 기동/정지, 스케줄, 피크 제어, FDD</td><td>운영 단계 낭비 제거, 성능 저하 조기 발견</td></tr></table>
+<div class="fig"><img src="067/fig1.png" style="width:100%"><div class="cap">그림 1 — 냉수펌프 1,000 L/min·30 m(η 80%, 설계 축동력 6.1 kW). 60% 유량에서 2방밸브 교축(정속) 87%, 인버터+차압제어(설정 9 m) 34%, 이상적 3승 법칙 22%. 차압 설정값이 높을수록 3승 법칙에서 멀어진다.</div></div>
+
+<p><b>4. 법·제도 연계</b></p>
+<ul><li><b>건축물의 에너지절약설계기준</b>(국토교통부 고시): 기계부문 의무사항(설계용 외기조건, 기기·배관 단열 등)과 권장사항(고효율 기기, 대수분할·비례제어, 폐열회수, 변유량·변풍량, 외기냉방, BEMS 등) — 에너지성능지표(EPI) 배점 반영. 2025년 일부개정 행정예고가 있었으므로 <b>최신 고시 확인</b>.</li>
+<li><b>제로에너지건축물 인증</b>(에너지자립률·1차에너지소요량), <b>녹색건축 인증</b>, 공공기관 에너지이용 합리화 규정(냉방설비 방식 등, 최신 고시 확인).</li>
+<li><b>기계설비법</b> 성능점검(연 1회)·유지관리 — 운영 단계 효율 유지의 제도적 장치.</li></ul>
+<div class="fig"><img src="067/fig2.png" style="width:100%"><div class="cap">그림 2 — 정격 COP 6.0, 부분부하 특성 EIR(PLR) = 0.171 + 0.585·PLR + 0.243·PLR²(DOE-2 원심식 기본곡선 근사). 부하 20%에서 단독 COP 4.0 → 대수제어 5.4. 가정한 연간 부하분포(2,000 h)에서 전력량 557 → 509 MWh(−8.6%).</div></div>
+
+<p><b>5. 기존 건축물 개선(리트로핏) 및 문제점·대책</b></p>
+<table><tr><th style="width:22%">문제점</th><th>원인</th><th>대책</th></tr>
+<tr><td>열원 과대용량·저부하 운전</td><td>안전율 중첩, 부하 변화</td><td>실측 부하 분석 후 대수분할·소용량 기기 추가, IPLV 우수 기종 교체</td></tr>
+<tr><td>정유량 반송</td><td>3방밸브·정속 펌프</td><td>2방밸브 전환 + 인버터 + 차압제어(최저유량 바이패스 확보)</td></tr>
+<tr><td>Low ΔT 증후군</td><td>코일 오염·밸브 불량·바이패스 과다</td><td>코일 세정, 밸브 교체, 차압 설정 리셋, TAB 재실시</td></tr>
+<tr><td>외기냉방 미작동</td><td>댐퍼 고착·센서 오차·제어 로직 해제</td><td>댐퍼 구동 점검, 엔탈피 센서 교정, 재커미셔닝</td></tr>
+<tr><td>절감효과 검증 곤란</td><td>계량 미비</td><td>설비별 서브미터링, M&amp;V(전·후 비교), ESCO 활용</td></tr></table>
+<div class="fig"><img src="067/fig3.png" style="width:100%"><div class="cap">그림 3 — 중앙식 공조 계통의 에너지절약 요소: ① 열원 대수제어 ② 2방밸브 변유량 ③ 냉수 대온도차·온도 리셋 ④ 외기냉방(엔탈피 제어) ⑤ 전열교환기 ⑥ 냉각탑 팬 인버터 ⑦ 급기팬 VAV 인버터 ⑧ BEMS 통합 관리. 온도는 대표 설계값 예시.</div></div>
+
+<h3>Ⅲ. 결론</h3>
+<p>설비 에너지절약은 <b>부하 저감 → 고효율 → 부분부하 제어 → 폐열·자연에너지 → 운영 관리</b>의 위계로 계획해야 하며, 설계 단계의 절감 아이디어가 실제 절감으로 이어지려면 <b>TAB·커미셔닝으로 성능을 확인</b>하고 <b>BEMS·성능점검으로 지속 관리</b>해야 한다. 특히 반송동력과 부분부하 열원 효율은 운전 중 열화가 크므로, 설비별 계량과 M&amp;V 기반의 운영 개선이 ZEB·탄소중립 달성의 실질적 수단이 된다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검에서 냉수 공급·환수 온도차가 설계(예: 5 ℃)보다 크게 작으면(Low ΔT) 과유량·바이패스 과다를 의심하고, 인버터 펌프의 <b>운전 주파수와 차압 설정값</b>을 기록한다. 냉동기는 운전 대수·부하율·냉수 출구온도 설정을, AHU는 외기 댐퍼 개도와 외기·환기 엔탈피 비교(외기냉방 조건에서 실제 개방 여부)를 확인한다. 전열교환기 로터 정지·벨트 이완, 냉각탑 팬 인버터 바이패스 운전 등 <b>절감 설비가 꺼져 있는 사례</b>가 흔하므로, 개선 권고에 "설정값 리셋·재가동"을 우선 기재하면 투자 없이 효과를 낼 수 있다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>펌프 성능곡선 + 시스템곡선</b>(그림 1a): 교축 시 운전점 B, 회전수 제어 시 C 이동.</li>
+<li><b>유량–동력 곡선</b>(그림 1b): 3방 바이패스·교축·인버터·3승 법칙 비교.</li>
+<li><b>중앙공조 계통도</b>(그림 3): 냉동기–냉각탑–펌프–헤더–AHU(전열교환기·외기냉방 댐퍼·VAV 팬)–BEMS에 절감 요소 번호 표기.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>부하 저감 우선(패시브)</span><span>고효율 인증기기</span><span>대수제어</span><span>부분부하 효율(IPLV)</span><span>변유량(VWV)·차압제어</span><span>변풍량(VAV)·정압 리셋</span><span>상사법칙 P ∝ N³</span><span>대온도차</span><span>외기냉방·엔탈피 제어</span><span>폐열회수(전열교환기)</span><span>축열·부하평준화</span><span>BEMS·성능점검·커미셔닝</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: 변유량(VWV)은 부하에 따라 2방밸브로 코일 유량을 줄이고 펌프 회전수를 인버터로 낮춰 반송동력을 절감하는 방식.</li>
+<li>원리: 상사법칙 Q ∝ N, H ∝ N², P ∝ N³ — 유량 감소 시 동력은 3승에 비례하여 감소.</li>
+<li>제어: 말단(또는 헤더) 차압을 설정값으로 유지하도록 회전수 제어, 최저유량 확보용 바이패스 밸브 설치.</li>
+<li>효과(그림 1 조건): 60% 유량에서 정속 교축 87% → 인버터+차압제어 34%(이상 22%).</li>
+<li>고려사항: 냉동기 최소 유량, 차압센서 위치(말단 2/3 지점), 대온도차 병행, 차압 설정 리셋.</li>
+<li>의견: 차압 설정값이 높으면 절감이 줄어드므로 TAB·커미셔닝으로 설정 최적화 후 BEMS로 지속 관리 필요.</li></ol>
+
+<p class="small">※ 그림 1: 펌프곡선 H = 40n² − 10q² [m](q = Q/1,000 L/min, n = 회전수비), 시스템곡선 H = 9 + 21q², 효율 η = 0.8(2x − x²), x = q/n(BEP 이동은 상사법칙). 그림 2: 1,000 RT(3,517 kW), 정격 COP 6.0, DOE-2 원심식 EIR-fPLR 기본계수 근사, 2호기는 동력 최소 조건으로 기동, 연간 부하분포는 업무시설 가정값(10~100% 구간 150/300/350/350/300/250/150/100/40/10 h), 냉각수 온도 변화 효과 미반영. 그림 3: 대표 계통 예시(공급 7 ℃·환수 12~15 ℃, 냉각수 32/37 ℃). 법령 기준값은 시험 전 최신 고시로 확인하세요.<br>내일 주제: [68/98] 용도별 공조계획(호텔·학교·초고층·대공간)</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

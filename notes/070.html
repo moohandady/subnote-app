@@ -1,0 +1,113 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[70/98] BEMS·EMS·FMS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/070.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 70 / 98 · A등급 · 자동제어·TAB·유지관리</span>
+<h1>BEMS · EMS · FMS</h1>
+<div class="meta">출제 12회(101~140회) · 최근 4년(2023~) 2회 · 관련: 자동제어 계통도·DDC·관제점(30), 제로에너지건축물(13), 커미셔닝(42), 에너지절약 방안(67)</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 건물에너지관리시스템(BEMS)의 정의와 KS F 1800-1에 따른 주요 기능에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> BEMS, EMS, FMS의 개념을 비교하고, BEMS의 계층별 구성, 설치 의무 대상, 열원·공조·전력 부문의 에너지 절감 제어기법, 운영상 문제점 및 활성화 방안에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>BEMS(Building Energy Management System)는 건물에 설치된 <b>센서·계측장비와 통신망</b>으로 에너지 사용량과 설비 운전 데이터를 실시간 수집하고, 이를 <b>분석·예측해 최적 제어로 되먹임</b>하는 건물 에너지 관리 통합시스템이다. 기존 자동제어(BAS)가 "설정값대로 운전"하는 시스템이라면 BEMS는 "데이터로 판단해 덜 쓰게 하는" 시스템이며, 제로에너지건축물(ZEB) 인증과 공공건축물 의무화로 설비의 필수 요소가 되었다. 대상 범위에 따라 EMS(에너지관리 일반)·FEMS(공장)·HEMS(주택)로 나뉘고, FMS는 에너지보다 <b>시설 자산·유지보수</b> 관리에 초점을 둔다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. BEMS·EMS·FMS·BAS 비교</b></p>
+<table><tr><th style="width:12%">구분</th><th>BAS(자동제어)</th><th>BEMS</th><th>EMS(FEMS·HEMS·CEMS)</th><th>FMS(CMMS 포함)</th></tr>
+<tr><td>목적</td><td>설비 감시·제어</td><td>건물 에너지 최적화</td><td>대상(공장·주택·지역)별 에너지 최적화</td><td>시설 자산·유지보수 관리</td></tr>
+<tr><td>핵심 데이터</td><td>관제점 상태값</td><td>에너지·환경·운전 시계열</td><td>공정·전력 수요·신재생·ESS</td><td>자산대장·점검이력·작업지시·자재</td></tr>
+<tr><td>주요 기능</td><td>On/Off, PID, 스케줄</td><td>분석·예측·최적제어·M&amp;V</td><td>수요반응(DR), 피크관리</td><td>예방·예지정비, 수명주기비용</td></tr>
+<tr><td>관련 기준</td><td>기계설비 기술기준(자동제어)</td><td>KS F 1800-1, 공공기관 규정</td><td>에너지이용 합리화법 관련 고시(최신 고시 확인)</td><td>기계설비법 유지관리기준·성능점검</td></tr>
+<tr><td>관계</td><td colspan="4">BAS가 데이터를 만들고 → BEMS가 분석·최적화 → FMS가 이상·성능저하를 정비 작업으로 연결(통합 플랫폼화 추세)</td></tr></table>
+
+<p><b>2. BEMS 계층 구성(그림 1)</b></p>
+<ul><li><b>① 현장 계층</b>: 온도·습도·CO<sub>2</sub>·차압 센서, 유량계·전력량계·열량계, 제어밸브·댐퍼·인버터(VFD) — AI/DI 입력, AO/DO 출력.</li>
+<li><b>② 제어 계층</b>: 열원·공조·반송·전력·조명 DDC/PLC, 현장 단독 운전 가능(통신 장애 시 Fail-safe).</li>
+<li><b>③ 통합·네트워크 계층</b>: BACnet/IP·Modbus·LonWorks 등 개방형 프로토콜, 게이트웨이, <b>관제점 태그 표준화</b>·DB.</li>
+<li><b>④ 응용 계층</b>: KS F 1800-1의 9개 기능 — 데이터 수집·표시, 정보감시, 데이터 조회, 에너지소비 현황 분석, 설비 성능·효율 분석, 실내외 환경정보 제공, 에너지소비 예측, 에너지비용 조회·분석, 제어 최적화 연동.</li></ul>
+<div class="fig"><img src="070/fig1.png"><div class="cap">그림 1 — BEMS 4계층 구성. 현장 기기 기호(센서·계량기·제어밸브·댐퍼·펌프+VFD), 계층 간 양방향 데이터 흐름. 응용 계층은 KS F 1800-1 기능 요구사항 9개.</div></div>
+
+<p><b>3. 설치 의무·제도</b></p>
+<table><tr><th style="width:22%">제도</th><th>내용</th></tr>
+<tr><td>공공기관 에너지이용 합리화 추진에 관한 규정</td><td>에너지절약계획서 제출 대상 중 <b>연면적 10,000㎡ 이상 공공기관 신·증축(별동) 건축물</b>은 BEMS 구축·운영(2017.1.1 건축허가분부터), 한국에너지공단 <b>설치확인</b> — 9개 기능 항목 평가(최신 고시 확인).</td></tr>
+<tr><td>제로에너지건축물 인증</td><td>인증 요건에 <b>BEMS 또는 원격검침 전자식 계량기</b> 설치 포함(2025 인증체계 개편 내용 최신 고시 확인).</td></tr>
+<tr><td>건축물 에너지절약설계기준</td><td>에너지성능지표(EPI)에서 BEMS·원격검침·자동제어 항목 배점(배점·적용 부문 최신 고시 확인).</td></tr>
+<tr><td>인센티브</td><td>설치확인서 → 에너지진단 관련 혜택, 투자 세액공제 등 증빙(요건 최신 고시 확인).</td></tr></table>
+
+<p><b>4. 부문별 에너지 절감 제어기법</b></p>
+<table><tr><th style="width:12%">부문</th><th>제어기법</th><th>BEMS 데이터 활용 포인트</th></tr>
+<tr><td>열원</td><td>냉동기 대수제어(kW/RT 최적 조합), 냉수 출구온도 리셋, 냉각수 온도 최적화, 축열 운전 스케줄</td><td>부분부하 효율곡선·COP 추이, 외기 습구온도 연동</td></tr>
+<tr><td>공조</td><td><b>최적 기동/정지</b>(그림 3a), 외기냉방·엔탈피 제어, CO<sub>2</sub> 기반 외기량 제어(DCV), VAV 정압 리셋, 급기온도 리셋</td><td>실온 회복 시상수 학습, 재실 패턴, 외기 엔탈피</td></tr>
+<tr><td>반송</td><td>펌프·팬 인버터 변유량, 말단 차압 리셋, 대수제어</td><td>상사법칙(동력 ∝ N³) 기반 절감 산정</td></tr>
+<tr><td>전력</td><td><b>최대수요전력(피크) 제어</b>(그림 3b), 역률 관리, 조명 재실·조도 제어, 대기전력 차단</td><td>15분 수요전력 예측, 부하 우선순위 차단</td></tr>
+<tr><td>성과관리</td><td>IPMVP 기반 <b>기준선 대비 절감량 검증(M&amp;V)</b>(그림 2), 고장검출·진단(FDD)</td><td>기준선 모델 정확도 CV(RMSE)·NMBE 확인</td></tr></table>
+<div class="fig"><img src="070/fig2.png"><div class="cap">그림 2 — 5-파라미터 변화점 회귀(E=β₀+β<sub>c</sub>(T−T<sub>c</sub>)⁺+β<sub>h</sub>(T<sub>h</sub>−T)⁺) 기준선. 서울 월평균기온 근사 + 모의 데이터(편차 σ 3.5%), 도입 후 10% 절감 가정 → 회귀 결과 T<sub>h</sub> 12.2℃·T<sub>c</sub> 15.5℃, CV(RMSE) 3.1%. 판정기준은 ASHRAE Guideline 14 월별 CV(RMSE) ≤15%·NMBE ±5%.</div></div>
+<div class="fig"><img src="070/fig3.png"><div class="cap">그림 3 — (a) 1차 지연 모델: 정지 후 실온 자연냉각(시상수 22 h), 난방 가동 시 시상수 1.6 h·평형온도 26℃, 외기 −5℃, 09:00에 20℃ 도달하도록 역산 → 최적 기동 07:17. (b) 사무소 하계 15분 수요전력 모의 곡선, 목표전력 1,150 kW 제한 + 오전 예냉으로 일부 부하 이동.</div></div>
+
+<p><b>5. 운영상 문제점 및 대책</b></p>
+<table><tr><th style="width:24%">문제점</th><th>원인</th><th>대책</th></tr>
+<tr><td>"보기만 하는" BEMS(모니터링에 그침)</td><td>운영 전문인력 부재, 분석 결과의 제어 연동 미흡</td><td>BEMS 운영 전문인력·외부 원격관리(군관리) 활용, 월간 성과보고 의무화</td></tr>
+<tr><td>데이터 신뢰성 저하</td><td>센서 드리프트·미교정, 계량기 누락, 통신 결측</td><td>계측기 정기 교정, 결측·이상치 자동 검출, 커미셔닝 시 관제점 전수 검증</td></tr>
+<tr><td>시스템 간 호환성</td><td>제조사 독자 프로토콜, 태그 명명 불일치</td><td>BACnet 등 개방형 프로토콜, <b>태그정보체계 표준</b> 적용, 설계 단계 관제점 리스트 확정</td></tr>
+<tr><td>절감 효과 분쟁</td><td>기준선 미설정, 기상·재실 변화 미보정</td><td>IPMVP·Guideline 14 기반 M&amp;V 계획을 계약에 명시</td></tr>
+<tr><td>사이버 보안</td><td>원격접속·클라우드 연계</td><td>망분리·접근권한 관리·보안 패치</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>현장에서 보면 BEMS는 설치 의무를 채우는 "모니터링 화면"에 머무는 경우가 많으므로, <b>설계 단계의 관제점·계량 계획 → 커미셔닝으로 데이터 검증 → M&amp;V로 성과 확인 → FMS로 정비 연계</b>의 전 주기 운영체계를 갖춰야 한다. 앞으로는 AI 기반 부하 예측·최적 제어와 디지털트윈, 수요반응(DR) 연계로 고도화되어 ZEB·탄소중립 달성의 핵심 수단이 될 것이다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 시 BEMS가 있는 건물은 점검 데이터를 수기 측정에만 의존하지 말고 <b>BEMS 트렌드(냉동기 kW/RT, 냉수 ΔT, 펌프 인버터 주파수, 15분 피크)</b>를 내려받아 비교한다. 흔한 지적사항은 ① 냉수 ΔT가 설계(5℃) 대비 2~3℃에 머무는 저ΔT 증후군, ② 최적기동 기능이 꺼져 있고 고정 스케줄 운전, ③ 유량계·열량계 교정 기한 경과로 효율 계산값 신뢰 불가 등이다. 점검표에 "BEMS 데이터 – 현장 측정값 편차"를 넣으면 개선 권고의 근거가 된다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>BEMS 4계층 구성도</b>(그림 1): 현장–제어–통합–응용 계층, 기기 기호와 양방향 화살표, 9개 기능 블록.</li>
+<li><b>기준선–절감량 그래프</b>(그림 2): 외기온도–에너지 변화점 회귀선, 도입 전·후 점, 회피 에너지 막대.</li>
+<li><b>최적 기동·피크 제어 곡선</b>(그림 3): 실온 회복 곡선의 기동 시각 비교, 목표전력선 위 부하 절삭.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>KS F 1800-1 9개 기능</span><span>공공 연면적 1만㎡ 이상 의무</span><span>BEMS 설치확인(에너지공단)</span><span>ZEB 인증요건(BEMS·원격검침)</span><span>관제점 AI·AO·DI·DO</span><span>개방형 프로토콜 BACnet</span><span>태그정보체계 표준</span><span>최적 기동/정지</span><span>최대수요전력(피크) 제어</span><span>M&amp;V·IPMVP·CV(RMSE)</span><span>FDD·예지정비(FMS)</span><span>AI·디지털트윈</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: 센서·계측기·통신망으로 건물 에너지·설비 데이터를 실시간 수집·분석·예측하고 최적 제어로 연계하는 건물에너지관리시스템.</li>
+<li>구성: 현장(센서·계량기·구동기) – 제어(DDC·PLC) – 통합(개방형 프로토콜·DB) – 응용(BEMS 서버) 4계층.</li>
+<li>기능①: 데이터 수집·표시, 정보감시, 데이터 조회 (KS F 1800-1).</li>
+<li>기능②: 에너지소비 현황 분석, 설비 성능·효율 분석, 실내외 환경정보 제공.</li>
+<li>기능③: 에너지소비 예측, 에너지비용 조회·분석, 제어 최적화 연동 — 총 9개.</li>
+<li>제도·효과: 공공 1만㎡ 이상 신축 의무·설치확인, ZEB 인증요건, 최적기동·피크제어·M&amp;V로 지속 절감.</li></ol>
+
+<p class="small">※ 그림 1: 개념 구성도(기능 명칭은 KS F 1800-1 기준). 그림 2: 서울 월평균기온 근사값에 모의 사용량(5-P 변화점 모델 β₀ 210 MWh/월, 냉방 22, 난방 9 MWh/℃·월, 편차 σ 3.5%) 24개월 + 도입 후 10% 절감 가정 12개월, 격자탐색 최소제곱 회귀. 그림 3(a): 1차 지연 열응답 모델(정지 시상수 22 h, 가동 시상수 1.6 h, 평형 26℃, 서모스탯 20℃ 상한), (b): 모의 수요전력 곡선. 의무 대상·인증요건·배점 등 기준값은 시험 전 최신 고시로 확인하세요.<br>내일 주제: [71/98] 병원 공조·감염제어</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

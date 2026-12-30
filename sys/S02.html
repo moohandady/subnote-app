@@ -1,0 +1,126 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[계통도 S02/20] AHU 공기 계통(외기·환기·배기·VAV)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/S02.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">계통도 노트 S02 / 20 · 서술형 대비</span>
+<h1>AHU 공기 계통 (외기 · 환기 · 배기 · VAV)</h1>
+<div class="meta">관련 서브노트: 송풍기 상사법칙·풍량제어(9), 습공기선도(12), 실내공기질 관리법(16), BF·ADP(28), 자동제어 계통도·DDC(30), VAV·CAV(32), 덕트 정압·동압(34), 전열교환기(41), 가습(47), 필요환기량(54), TAB(57), 엔탈피 제어(58)</div></div>
+
+<h2>이 계통이 나오는 서술형 문제</h2>
+<div class="q"><b>[2~4교시·25점]</b> 단일덕트 변풍량(VAV) 공조기의 공기 계통(외기·환기·배기·급기)을 계통도로 나타내고, 구성기기의 역할, 자동제어 방법(급기온도·덕트 정압·외기량·실온 제어) 및 설계·운전 시 고려사항을 설명하시오.</div>
+<div class="q"><b>응용 문제</b> 외기냉방(이코노마이저)·엔탈피 제어 / CO₂ 기반 외기량 제어(DCV) / 급기·환기팬 풍량 트래킹과 건물 정압 / 덕트 정압 리셋 제어 / VAV 최소풍량과 환기량 확보 / 공조기 동결 방지 — 모두 아래 계통도 1장으로 답안 뼈대가 나온다.</div>
+
+<h2>① 전체 계통도</h2>
+<div class="fig"><img src="S02/fig1.png"><div class="cap">그림 1 — 단일덕트 VAV 공조기 계통도(급기팬·환기팬 2팬 방식). 외기 32℃DB/26℃WB, 환기 26℃ 50%, 급기 14℃, 덕트 정압 설정 250 Pa은 하절기 설계 대표값(프로젝트별 상이). 동그라미 번호는 ② 흐름 설명 순서.</div></div>
+
+<h2>② 흐름 설명 (답안에 그대로 쓰는 문장)</h2>
+<table><tr><th style="width:6%">No</th><th style="width:20%">구간</th><th>흐름과 역할</th></tr>
+<tr><td>1</td><td>외기 인입</td><td>외기(OA)가 외기 갤러리·<b>외기댐퍼(OAD)</b>를 지나 혼합실로 들어온다. 외기 온·습도(T/H) 센서로 외기 엔탈피를 계산해 외기냉방 가능 여부를 판단한다.</td></tr>
+<tr><td>2</td><td>혼합실</td><td>실에서 돌아온 환기(RA)가 <b>환기댐퍼(RAD)</b>를 통해 외기와 섞인다. 최소 외기 25%일 때 하절기 혼합공기 ≈ 27.5℃(=0.25×32+0.75×26). OAD·RAD·EAD는 연동(OAD↑ → RAD↓ → EAD↑)한다.</td></tr>
+<tr><td>3</td><td>필터</td><td>프리필터 → 중성능필터로 분진을 제거. 필터 전후 <b>차압(ΔP)</b>으로 교체 시기를 판단한다.</td></tr>
+<tr><td>4</td><td>냉각·가열코일, 가습기</td><td>냉각코일(냉수 7/12℃)이 냉각·제습해 급기를 14℃로 만들고, 동절기에는 가열코일(온수)과 가습기가 가열·가습한다. 각 코일의 <b>2방 제어밸브</b>가 급기온도 설정에 맞춰 수량을 조절한다.</td></tr>
+<tr><td>5</td><td>급기팬(SF)</td><td>인버터 급기팬이 공기를 덕트로 밀어낸다. 급기팬 회전수는 <b>덕트 정압(SP)</b> 설정값을 유지하도록 제어된다.</td></tr>
+<tr><td>6</td><td>급기 덕트 → VAV → 실</td><td>각 존의 <b>VAV 유닛</b>이 실온 센서 신호로 필요한 풍량을 계산하고 풍량센서+댐퍼로 그 풍량만 보낸다(가압독립형). 부하가 줄면 풍량이 줄고 덕트 정압이 올라가 급기팬이 감속한다.</td></tr>
+<tr><td>7</td><td>환기 덕트 → 환기팬(RF)</td><td>실 공기가 환기구로 빠져 환기팬으로 돌아온다. 환기 덕트의 CO₂·온도 센서로 재실 상태와 실내 평균 온도를 감시한다. 환기팬은 급기−환기 풍량차를 일정하게 유지(<b>풍량 트래킹</b>)해 건물을 약간 양압으로 둔다.</td></tr>
+<tr><td>8</td><td>배기·재순환 분기</td><td>환기 중 일부는 <b>배기댐퍼(EAD)</b>로 옥외 배출, 나머지는 RAD로 재순환. 배기량 ≈ 외기량 − 건물 양압 유지분.</td></tr></table>
+
+<h2>③ 주요 기기 역할과 설계 대표값</h2>
+<table><tr><th style="width:18%">기기</th><th>역할</th><th style="width:36%">설계 대표값(대표치, 프로젝트별 상이)</th></tr>
+<tr><td>외기·환기·배기 댐퍼</td><td>외기량·재순환량·배기량 조절</td><td>최소 외기량 = 필요환기량 기준. 업무시설 기계환기 필요환기량 29 m³/인·h(건축물의 설비기준 등에 관한 규칙 별표 1의6 — 최신 고시 확인)</td></tr>
+<tr><td>필터</td><td>분진 제거·코일 보호</td><td>초기 차압 약 50~100 Pa, 최종 차압(교체) 약 2배 전후(제조사 사양)</td></tr>
+<tr><td>냉각코일</td><td>냉각·감습</td><td>통과 풍속 약 2.5 m/s 이하(비산 방지), 냉수 7/12℃, 급기 13~15℃</td></tr>
+<tr><td>가열코일·가습기</td><td>가열·가습</td><td>온수 60/50℃ 또는 증기, 가습은 증기·기화식(서브노트 47)</td></tr>
+<tr><td>급기팬</td><td>급기 공급, VAV 풍량 대응</td><td>풍량 Q = q<sub>s</sub>/(ρ·c<sub>p</sub>·Δt), 전압 약 800~1,200 Pa, 인버터</td></tr>
+<tr><td>환기팬</td><td>환기 회수·배기, 건물 압력 유지</td><td>급기 대비 풍량 약 85~90%(양압 유지)</td></tr>
+<tr><td>VAV 유닛</td><td>존별 풍량 조절</td><td>최소풍량은 환기량·기류 확보 위해 최대의 약 30~40%(대표값), 입구 정압 기준값 이상 확보</td></tr></table>
+<div class="fig"><img src="S02/fig3.png"><div class="cap">그림 2 — 계산 예. (a) 현열부하 100 kW, Δt 12℃(26→14℃) → Q = 100/(1.2×1.005×12) ≈ 6.91 m³/s(약 24,900 m³/h). 전압 1,000 Pa, 팬효율 0.65 → 축동력 10.6 kW. 풍량 50%에서 정압 일정(250 Pa) 제어 2.3 kW, 정압 리셋(3승 근사) 1.3 kW. 토출댐퍼 선은 경향을 보이기 위한 개략값. (b) 혼합온도 = x·T<sub>OA</sub> + (1−x)·T<sub>RA</sub>, 환기 26℃ 가정.</div></div>
+
+<h2>④ 제어 포인트 (센서 → 제어 대상)</h2>
+<table><tr><th style="width:26%">센서·신호</th><th style="width:28%">제어 대상</th><th>목적·방법</th></tr>
+<tr><td>급기온도(T, SA)</td><td>냉각·가열코일 2방밸브</td><td>PID로 급기온도 14℃(냉방) 유지, 냉·난방 밸브 순차(시퀀스) 제어. 부하·외기에 따라 급기온도 리셋</td></tr>
+<tr><td>덕트 정압(SP)</td><td>급기팬 인버터</td><td>최원단 2/3 지점 정압 일정 → VAV 댐퍼 개도 기반 <b>정압 리셋</b>(가장 열린 댐퍼 약 90%가 되도록 설정값 감소)</td></tr>
+<tr><td>급기·환기 풍량(또는 건물 정압)</td><td>환기팬 인버터</td><td>풍량 트래킹: 환기 = 급기 − 일정 차이 → 건물 미세 양압, 문 열림·외풍 방지</td></tr>
+<tr><td>외기·환기 엔탈피(T/H), CO₂</td><td>OAD·RAD·EAD</td><td>외기 엔탈피 &lt; 환기 엔탈피 → 외기냉방(댐퍼 100%), CO₂ 높으면 외기 증가(DCV, 실내 CO₂ 1,000 ppm 이하 유지 — 실내공기질 관리법 유지기준)</td></tr>
+<tr><td>실온(T, 존)</td><td>VAV 댐퍼</td><td>실온 편차 → 풍량 설정 → 풍량센서 피드백(캐스케이드)</td></tr>
+<tr><td>필터 차압, 동결 감지(저온 T)</td><td>경보 / 팬 정지·OAD 폐쇄</td><td>필터 교체 경보, 코일 전면 약 3~5℃ 이하 시 동파 방지 인터록</td></tr>
+<tr><td>연동 순서</td><td colspan="2">기동: 댐퍼 개방 확인(OAD·EAD) → 급기팬 → 환기팬(지연) → 코일 밸브·가습 제어 개시 / 정지: 가습·밸브 차단 → 팬 정지 → OAD·EAD 폐쇄(동결·결로 방지). 가습기는 급기팬 운전·풍량 확인 인터록.</td></tr></table>
+
+<h2>⑤ 설계·시공 고려사항</h2>
+<table><tr><th style="width:20%">구분</th><th>고려사항</th></tr>
+<tr><td>외기·배기구</td><td>외기 흡입구와 배기구 이격(단락 방지), 냉각탑·주차장 배기 등 오염원 회피, 우수 유입 방지 갤러리</td></tr>
+<tr><td>혼합·필터</td><td>혼합 불량 시 성층 → 코일 동파·센서 오차 → 블렌더·혼합 길이 확보, 필터 교체 공간</td></tr>
+<tr><td>코일·드레인</td><td>코일 통과 풍속 제한, 드레인팬 경사·트랩 봉수(음압부 트랩 높이 확보), 코일 세척 공간</td></tr>
+<tr><td>VAV</td><td>최소풍량에서 환기량·기류분포 확인, 외주부 재열 또는 FCU 병용, 소음(댐퍼 차압)</td></tr>
+<tr><td>덕트·정압</td><td>정압 센서 위치(최원단 2/3), 저압손 덕트, 방화댐퍼·점검구, TAB로 풍량 밸런싱</td></tr>
+<tr><td>에너지</td><td>외기냉방·전열교환기, 정압·급기온도 리셋, 고효율 팬(EC·플러그팬), 야간 퍼지</td></tr></table>
+
+<h2>⑥ 자주 생기는 문제와 대책</h2>
+<table><tr><th style="width:30%">문제</th><th style="width:32%">원인</th><th>대책</th></tr>
+<tr><td>실내 CO₂ 상승·환기 부족</td><td>VAV 저풍량 시 외기량 동반 감소, OAD 고착</td><td>외기 풍량 측정소 설치, 최소 외기 별도 댐퍼, DCV</td></tr>
+<tr><td>문이 안 닫힘·외풍(건물 부압/과양압)</td><td>급기·환기 풍량 불균형</td><td>풍량 트래킹 재설정, 건물 정압 센서 추가</td></tr>
+<tr><td>급기팬 동력 과다</td><td>정압 설정 과다, 필터 막힘</td><td>정압 리셋, 필터 차압 관리, TAB 재측정</td></tr>
+<tr><td>동절기 코일 동파</td><td>혼합 불량, 정지 시 OAD 미폐쇄</td><td>동결 감지 인터록, 예열코일, 정지 시 댐퍼 폐쇄 확인</td></tr>
+<tr><td>드레인팬 넘침·악취</td><td>트랩 봉수 높이 부족(음압 흡인)</td><td>음압 대응 트랩 높이 확보, 정기 청소</td></tr></table>
+
+<h2>⑦ 손그림용 간략도 — 시험장에서 이렇게 그린다</h2>
+<div class="fig"><img src="S02/fig2.png"><div class="cap">그림 3 — 답안지용 간략도. AHU 박스 안을 "혼합–F–CC–HC–가습–SF" 순으로 칸 나누기만 해도 구성 설명이 끝난다.</div></div>
+<ol><li>답안지 아래쪽에 긴 AHU 박스를 그리고 내부를 <b>혼합–필터–냉각코일–가열코일–가습–급기팬</b> 6칸으로 나눈다.</li>
+<li>왼쪽 아래에서 외기(OA) 화살표를 혼합실로 넣는다.</li>
+<li>오른쪽으로 급기(SA) 덕트를 빼고 온도(14℃)를 적는다.</li>
+<li>급기 덕트에서 위로 분기해 실과 VAV 박스를 그린다.</li>
+<li>실에서 위쪽 환기 덕트를 왼쪽으로 돌려 RF를 넣고, 혼합실 위에서 RA(아래로)와 EA(왼쪽 옥외)로 나눈다.</li>
+<li>마지막에 센서 3개(T-급기, SP-덕트, CO₂-환기)와 제어 대상(밸브·SF 인버터·댐퍼)을 점선 신호로 잇는다.</li></ol>
+
+<h2>⑧ 성능점검 현장 연결</h2>
+<table><tr><th style="width:22%">점검 부위</th><th style="width:32%">측정·확인값</th><th>판단 포인트</th></tr>
+<tr><td>외기·혼합부</td><td>외기·환기·혼합 온도, 댐퍼 개도·구동기 동작</td><td>혼합온도로 실제 외기비 역산: x = (T<sub>MA</sub>−T<sub>RA</sub>)/(T<sub>OA</sub>−T<sub>RA</sub>). 설정과 크게 다르면 댐퍼 고착·링키지 이탈</td></tr>
+<tr><td>필터</td><td>전후 차압</td><td>최종 차압 도달 여부, 필터 틈새 누설</td></tr>
+<tr><td>코일</td><td>입출구 공기온도·수온, 밸브 개도, 드레인</td><td>밸브 100%인데 급기온도 미달 → 코일 오염·냉수 유량 부족. 드레인팬 녹·물 고임</td></tr>
+<tr><td>급기·환기팬</td><td>풍량(피토관), 정압, 전류, 인버터 Hz</td><td>설계 풍량 대비 편차, 벨트 장력·베어링 소음, 정압 설정값 과다 여부</td></tr>
+<tr><td>VAV·실</td><td>실온·CO₂, VAV 풍량·댐퍼 개도</td><td>댐퍼 대부분 50% 미만 → 정압 과다(리셋 여지), 100% 고정 존 → 풍량 부족 존</td></tr></table>
+<div class="box"><b>현장 팁</b> — 성능점검 때 "외기·환기·혼합 온도 3개"만 같은 시각에 재면 외기 도입률을 바로 계산할 수 있다(온도차가 5℃ 이상인 날 측정해야 오차가 작다). 이 외기비가 설계 최소 외기와 맞는지가 공조기 점검의 첫 판단 근거이고, 답안 "운전 관리" 항목의 실무 사례로 그대로 쓸 수 있다.</div>
+
+<h2>⑨ 25점 답안 뼈대</h2>
+<ol><li><b>Ⅰ. 개요</b>: AHU 공기 계통 = 외기·환기를 혼합·여과·냉각(가열)·가습한 뒤 VAV로 존별 필요 풍량만 공급하고, 남는 공기를 배기하는 계통. 실내공기질과 반송동력을 동시에 결정.</li>
+<li><b>Ⅱ-1. 계통도</b>(그림 3 수준) + 흐름 설명 4~5줄(OA→혼합→F→코일→SF→VAV→실→RF→RA/EA)</li>
+<li><b>Ⅱ-2. 구성기기 역할</b> 표(댐퍼 3종·필터·코일·가습기·SF·RF·VAV)</li>
+<li><b>Ⅱ-3. 자동제어</b>: 급기온도→밸브, 덕트 정압→SF 인버터(정압 리셋), 풍량 트래킹→RF, 엔탈피·CO₂→댐퍼, 실온→VAV, 기동·정지 연동</li>
+<li><b>Ⅱ-4. 설계·운전 고려사항</b> 및 <b>문제점·대책</b> 표(외기량 부족, 건물압, 동파, 드레인)</li>
+<li><b>Ⅲ. 결론</b>: 정압·급기온도 리셋, 외기냉방·DCV로 에너지 절감과 실내공기질 확보를 동시에 달성 — TAB·성능점검으로 외기량과 풍량을 주기적으로 검증.</li></ol>
+
+<p class="small">※ 그림 1은 대표적 단일덕트 VAV(2팬) 구성을 그린 개념 계통도이며, 실제는 1팬+릴리프댐퍼, 전열교환기, 예열코일 유무 등에 따라 달라짐. 그림 2는 가정값(현열부하 100 kW, 전압 1,000 Pa, 팬효율 0.65, 정압 설정 250 Pa)으로 계산한 예시이며 실제 팬 동력은 팬 성능곡선·효율 변화에 따라 다름. 필요환기량 29 m³/인·h는 건축물의 설비기준 등에 관한 규칙 별표 1의6 기준값(최신 고시 확인), CO₂ 1,000 ppm은 실내공기질 관리법 유지기준(최신 고시 확인). 그 외 수치는 설계 관용 대표값.<br>다음 계통도 노트: [S03] 온수 난방 열원 계통(보일러·팽창탱크·헤더)</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

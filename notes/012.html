@@ -1,0 +1,119 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[12/98] 습공기선도 상태변화</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/012.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 12 / 98 · A등급 · 공조·환기</span>
+<h1>습공기선도 상태변화</h1>
+<div class="meta">출제 23회(101~140회) · 최근 4년(2023~) 6회 · 관련: BF·ADP·CF, 엔탈피 제어, 가습장치, 잠열부하, 결로</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 습공기선도상에서 현열비(SHF)와 열수분비(u)의 정의 및 공조설계에서의 활용에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 습공기선도의 구성요소를 설명하고, 공기조화기에서의 가열·냉각·가습·감습·혼합 과정을 선도상에 작도하여 각 과정의 열량 산정식을 제시하시오. 또한 하절기 냉각 후 재열 과정의 문제점과 에너지 절감 대책에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>습공기선도는 건조공기와 수증기의 혼합물인 <b>습공기의 상태량(건구·습구·노점온도, 절대·상대습도, 비엔탈피, 비체적)</b>을 하나의 도표에 나타낸 것으로, 두 상태량만 알면 나머지를 모두 구할 수 있다. 공조설계에서는 취출온도·풍량·코일 및 가습기 용량 산정, 결로 판정, 운전 진단의 기본 도구이며, <b>재열·혼합 손실을 줄이는 과정 설계</b>가 에너지 절약의 핵심이다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 선도의 구성요소(h-x 선도 기준, 표준대기압 101.325 kPa)</b></p>
+<table><tr><th style="width:20%">상태량</th><th>정의·선도상 표현</th><th style="width:30%">관계식·비고</th></tr>
+<tr><td>건구온도 t [℃]</td><td>보통 온도계 지시값, 가로축(수직선)</td><td>현열 변화의 척도</td></tr>
+<tr><td>절대습도 x [kg/kg(DA)]</td><td>건조공기 1 kg당 수증기량, 세로축(수평선)</td><td>x = 0.622·p<sub>w</sub>/(P−p<sub>w</sub>)</td></tr>
+<tr><td>상대습도 φ [%]</td><td>p<sub>w</sub>/p<sub>ws</sub>, 곡선군(100% = 포화곡선)</td><td>온도 상승 시 x 일정해도 φ↓</td></tr>
+<tr><td>비엔탈피 h [kJ/kg(DA)]</td><td>사선(습구온도선과 거의 평행)</td><td>h = 1.006t + x(2,501 + 1.805t)</td></tr>
+<tr><td>습구온도 t′</td><td>단열포화온도, 사선</td><td>단열가습 시 일정</td></tr>
+<tr><td>노점온도 t″</td><td>x 일정하게 냉각 시 포화되는 온도</td><td>결로 판정 기준</td></tr>
+<tr><td>비체적 v [m³/kg(DA)]</td><td>급경사 사선</td><td>풍량↔질량유량 환산</td></tr>
+<tr><td>SHF·열수분비 u</td><td>선도 테두리의 분도기(프로트랙터)</td><td>SHF = q<sub>s</sub>/(q<sub>s</sub>+q<sub>L</sub>), u = Δh/Δx</td></tr></table>
+
+<p><b>2. 기본 상태변화와 열량식(그림 1)</b> — G[kg/h] = ρQ, ρ ≈ 1.2 kg/m³</p>
+<table><tr><th style="width:20%">과정</th><th>선도상 이동</th><th style="width:38%">열량·수분량</th></tr>
+<tr><td>① 현열가열</td><td>x 일정, 우측 수평이동(φ↓)</td><td>q<sub>s</sub> = G·C<sub>p</sub>·Δt ≈ 0.34·Q·Δt [W] (Q: m³/h)</td></tr>
+<tr><td>② 현열냉각</td><td>x 일정, 좌측 수평이동(노점 이상까지)</td><td>q<sub>s</sub> = G·C<sub>p</sub>·Δt</td></tr>
+<tr><td>③ 냉각감습</td><td>코일표면온도 &lt; 노점 → 좌하향, ADP를 향함</td><td>q = G·Δh, 제습량 L = G·Δx</td></tr>
+<tr><td>④ 증기가습</td><td>거의 수직 상향(u ≈ 2,680 kJ/kg, 약간 온도↑)</td><td>L = G·Δx, q<sub>L</sub> ≈ 834·Q·Δx [W]</td></tr>
+<tr><td>⑤ 수분무·기화식 가습</td><td>등엔탈피(습구온도선) 따라 좌상향 → 온도↓</td><td>Δh ≈ 0, 가습 후 온도 강하 → 가열량 추가 필요</td></tr>
+<tr><td>⑥ 가열가습</td><td>우상향, SHF 분도기 방향</td><td>q = G·Δh</td></tr>
+<tr><td>⑦ 화학적 감습</td><td>흡착열로 등엔탈피 따라 우하향(온도↑)</td><td>데시칸트 → 재생열 필요</td></tr>
+<tr><td>혼합</td><td>두 상태점을 잇는 직선 위, 유량 역비 내분점</td><td>x<sub>M</sub> = (G<sub>1</sub>x<sub>1</sub>+G<sub>2</sub>x<sub>2</sub>)/(G<sub>1</sub>+G<sub>2</sub>), h도 동일</td></tr></table>
+<div class="fig"><img src="012/fig1.png" style="width:70%"><div class="cap">그림 1 — 상태점 O(24℃, 50%, x = 0.0093, h = 47.7 kJ/kg, 노점 12.9℃, 습구 16.9℃)에서의 7가지 기본 과정. ⑤는 등엔탈피선, ④는 거의 수직.</div></div>
+
+<p><b>3. 하계 냉방 과정: 혼합 → 냉각감습 → 재열(그림 2)</b></p>
+<ul><li>외기(OA)와 환기(RA)를 혼합(M) → 냉각코일에서 장치노점(ADP) 방향으로 냉각감습(C) → 실 SHF선 위의 취출점(S)까지 재열 → 실내(R)에서 부하 처리.</li>
+<li>바이패스 팩터 <b>BF = (t<sub>C</sub>−t<sub>ADP</sub>)/(t<sub>M</sub>−t<sub>ADP</sub>)</b>, 콘택트 팩터 CF = 1−BF. 코일 열수↑·풍속↓ → BF↓.</li>
+<li><b>실 SHF가 낮을수록</b>(잠열비 큼: 회의실·식당·다습 외기) SHF선과 포화곡선의 교점이 낮아져 코일 출구를 매우 낮게 냉각 후 재열해야 함 → <b>냉각+재열의 이중 에너지 손실</b>.</li></ul>
+<div class="fig"><img src="012/fig2.png" style="width:70%"><div class="cap">그림 2 — 계산 예: 코일부하 84 kW 중 재열 12 kW가 다시 투입되어 실내부하 46 kW(SHF 0.70)를 처리. 재열분만큼 냉동기·보일러가 동시에 일한다.</div></div>
+
+<p><b>4. 동계 난방 과정: 혼합 → 가열 → 가습(그림 3)</b></p>
+<table><tr><th style="width:18%">구분</th><th>증기 가습</th><th>수분무·기화식 가습</th></tr>
+<tr><td>선도 경로</td><td>가열(M→H1) 후 거의 수직 상승</td><td>더 높게 가열(M→H2) 후 등엔탈피 하강</td></tr>
+<tr><td>가열코일 용량</td><td>작음(예: 65 kW)</td><td>큼(예: 86 kW) — 증발잠열을 공기가 공급</td></tr>
+<tr><td>가습 효율·위생</td><td>높음, 무균, 응답 빠름</td><td>포화효율 제한, 스케일·레지오넬라 관리</td></tr>
+<tr><td>유의사항</td><td>증기 공급원·응축수 처리, 운전비</td><td>가습 후 온도 강하, 백화(백분) 현상</td></tr></table>
+<div class="fig"><img src="012/fig3.png" style="width:70%"><div class="cap">그림 3 — 같은 급기점 S를 얻는 두 경로. 수분무식은 가습 시 온도가 떨어지므로 가열코일을 더 크게(또는 재가열) 계획해야 한다.</div></div>
+
+<p><b>5. 설계·운전 고려사항 및 문제점·대책</b></p>
+<table><tr><th style="width:22%">문제점</th><th>원인</th><th>대책</th></tr>
+<tr><td>재열 손실</td><td>저 SHF 실, 과냉각 후 재가열</td><td>외기 전용 처리(DOAS)·데시칸트 병용, 히트파이프·응축열 재열, 코일 출구온도 리셋, 바이패스형 공조기</td></tr>
+<tr><td>혼합 손실</td><td>냉·온풍 혼합(이중덕트·멀티존), 동시 냉난방</td><td>VAV 전환, 데드밴드 설정, 존별 가열·냉각 중복 제어 금지</td></tr>
+<tr><td>혼합 시 안개(포화역)</td><td>동절기 고습 환기 + 저온 외기 혼합점이 포화곡선 밖</td><td>외기 예열, 혼합 전 열회수(전열교환기)</td></tr>
+<tr><td>코일 동결</td><td>영하 외기 직접 유입</td><td>예열코일, 외기댐퍼 인터록, 부동액·펌프 상시순환</td></tr>
+<tr><td>가습 부족·결로</td><td>수분무식 가습 후 온도 강하·포화효율 저하, 덕트 내 미증발수</td><td>가습 흡수거리 확보, 가습기 후단 엘리미네이터, 증기식 검토</td></tr>
+<tr><td>외기 이용 판단 오류</td><td>건구온도만으로 외기냉방 판단</td><td><b>엔탈피 제어</b>(h<sub>OA</sub> &lt; h<sub>RA</sub>일 때 외기량 증대)</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>습공기선도는 공조 계획의 "설계도"이자 운전 진단의 "청진기"이다. 설계 시에는 실 SHF·외기조건에 맞는 과정(ADP·BF·취출온도)을 선도로 검증해 <b>재열·혼합 손실을 구조적으로 배제</b>하고, 운영 시에는 실측 상태점을 선도에 찍어 코일·가습기 성능 저하를 정량적으로 판단해야 한다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 공조기 성능점검 시 혼합부·코일 전후·급기의 건구온도와 상대습도를 실측해 선도에 플롯하면 ① 코일 처리열량 q = G·Δh로 <b>냉각능력 저하(오염·유량 부족)</b>, ② BF 증가 여부, ③ 하절기 <b>냉각·재열(전기히터·온수) 동시 운전</b>, ④ 동절기 가습기 미작동(실내 RH 20%대)을 정량 확인할 수 있다. BAS 트렌드와 함께 "실측 상태점 → 원인 → 개선(재열 차단·코일 세척·가습기 정비)"으로 보고서를 쓰면 답안 결론으로도 그대로 쓸 수 있다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>기본 상태변화 선도</b>(그림 1): 한 점에서 ①~⑦ 방향 화살표, 노점·습구 표시.</li>
+<li><b>하계 냉방 선도</b>(그림 2): OA–RA 혼합 직선 → M → C(ADP 연장선) → S(SHF선) → R, 열량식 병기.</li>
+<li><b>동계 난방 선도</b>(그림 3): 증기식(수직)과 수분무식(등엔탈피) 경로 비교.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>건구·습구·노점온도</span><span>절대습도 x·상대습도 φ</span><span>비엔탈피 h = 1.006t + x(2,501+1.805t)</span><span>현열비 SHF = q<sub>s</sub>/q<sub>t</sub></span><span>열수분비 u = Δh/Δx</span><span>q = G·Δh, L = G·Δx</span><span>0.34QΔt / 834QΔx</span><span>혼합 = 유량 역비 내분점</span><span>ADP·BF·CF</span><span>냉각 후 재열 손실</span><span>증기 vs 수분무 가습</span><span>엔탈피 제어</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: SHF = 현열/(현열+잠열) = q<sub>s</sub>/q<sub>t</sub>, 열수분비 u = 엔탈피 변화/절대습도 변화 = Δh/Δx [kJ/kg].</li>
+<li>선도 표시: 선도 테두리 분도기에서 값을 찾아 상태점을 지나는 평행선으로 작도 → 상태변화 방향을 결정.</li>
+<li>SHF 활용: 실내점을 지나는 SHF선 위에서 취출온도를 정하면 풍량 Q = q<sub>s</sub>/(0.34Δt) 산정, 포화곡선 교점으로 ADP 결정.</li>
+<li>u 활용: 가습 방식 판별 — 증기 u ≈ 2,680(거의 수직), 수분무 u ≈ 4.19t<sub>w</sub> ≈ 0(등엔탈피, 온도 강하).</li>
+<li>저 SHF 실(잠열 큼): ADP가 낮아져 과냉각·재열 필요 → 에너지 손실.</li>
+<li>의견: 저 SHF 실은 DOAS·데시칸트·히트파이프 재열로 잠열을 분리 처리해 재열 손실을 줄여야 한다.</li></ol>
+
+<p class="small">※ 그림 계산조건: 표준대기압 101.325 kPa, 포화수증기압 Magnus식(물 위), h = 1.006t + x(2,501+1.805t). 그림 2: OA 32℃·60%, RA 26℃·50%, 외기비 30%, 풍량 10,000 m³/h(ρ 1.2), 코일출구 13℃·95%, 실 SHF 0.70 → 급기 16.5℃, ADP는 M–C 연장선과 포화곡선 교점. 그림 3: OA −10℃·50%, RA 22℃·40%, 외기비 30%, 급기 32℃·x<sub>S</sub> = x<sub>R</sub>+0.0006. 설계 외기조건은 예시값이며 실제 설계 시 지역별 설계외기조건(최신 기준 확인)을 적용하세요.<br>내일 주제: [13/98] 제로에너지건축물(ZEB)</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

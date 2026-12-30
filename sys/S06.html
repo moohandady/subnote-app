@@ -1,0 +1,125 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[계통도 S06/20] 지열 히트펌프 계통</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/S06.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">계통도 노트 S06 / 20 · 서술형 대비</span>
+<h1>지열 히트펌프 계통 (수직밀폐형 지중열교환기 · 물-물 히트펌프 · 버퍼탱크)</h1>
+<div class="meta">관련 서브노트: 히트펌프 원리·4방밸브(2), 성능점검(4), 신재생에너지 정의·종류(6), 제로에너지건축물(13), 마찰손실(22), 스케일·수처리(36), COP·EER·IPLV(48), 에너지소요량·요구량(51), TAB(57), 지열 히트펌프·지중열교환기(69)</div></div>
+
+<h2>이 계통이 나오는 서술형 문제</h2>
+<div class="q"><b>[2~4교시·25점]</b> 수직밀폐형 지열 히트펌프 시스템의 계통도를 그리고, 냉방·난방 모드별 열 흐름, 구성기기(지중열교환기·히트펌프·순환펌프·버퍼탱크)의 역할, 지중열교환기 용량 산정 방법, 자동제어 및 설계·시공·유지관리 시 고려사항을 설명하시오.</div>
+<div class="q"><b>응용 문제</b> 지중열교환기 형식 비교(수직밀폐형 / 개방형 SCW·양정형 / 수평형) / 열응답시험(TRT)과 지중 유효열전도도 / 냉난방 부하 불균형에 따른 지중온도 변화와 하이브리드(보조 냉각탑·보일러) 대책 / 지열 vs 공기열 히트펌프 비교 / 공공건축물 재생에너지 설치의무화와 지열 / 그라우팅 재료와 지하수 오염 방지 — 모두 아래 계통도 1장으로 답안 뼈대가 나온다.</div>
+
+<h2>① 전체 계통도</h2>
+<div class="fig"><img src="S06/fig1.png"><div class="cap">그림 1 — 지열 히트펌프 계통도(수직밀폐형, 냉매측 4방밸브 냉난방 전환, 부하측 버퍼탱크 1·2차 분리). 지중 순환수 냉방 27℃ 입구/32℃ 출구, 난방 10℃ 입구/6℃ 출구, 부하측 냉수 7/12℃, 온수 45/40℃. 온도는 설명용 대표값(지역·지반·설계 조건별 상이). 동그라미 번호는 ② 흐름 설명 순서.</div></div>
+
+<h2>② 흐름 설명 (답안에 그대로 쓰는 문장)</h2>
+<table><tr><th style="width:6%">No</th><th style="width:20%">구간</th><th>흐름과 역할</th></tr>
+<tr><td>1</td><td>지중열교환기(보어홀)</td><td>지하 150~200 m 깊이로 천공한 <b>보어홀</b> 안의 <b>U-tube(HDPE)</b>로 순환수가 흐르며, 연중 약 15℃로 거의 일정한 지중과 열을 주고받는다. 냉방 시에는 땅에 열을 버리고(방열), 난방 시에는 땅에서 열을 얻는다(채열). 관 주위는 그라우트로 채워 열전달과 지하수 오염 차단을 동시에 한다.</td></tr>
+<tr><td>2</td><td>헤더 → 지중순환펌프 → HP</td><td>각 보어홀 출구수는 <b>지열 헤더</b>에서 합쳐지고(공별 밸런싱 밸브로 유량 균등), <b>지중순환펌프(GP, 인버터)</b>가 히트펌프 <b>열원측 열교환기</b>로 보낸다. 입구온도(EWT)는 냉방 약 27℃, 난방 약 10℃.</td></tr>
+<tr><td>3</td><td>히트펌프 냉매 사이클</td><td><b>압축기 → 4방밸브 → 열교환기 → 전자팽창밸브(EEV)</b> 순의 증기압축 사이클. 냉방 시 열원측 HX가 응축기, 부하측 HX가 증발기가 되고, 난방 시 <b>4방밸브</b>가 냉매 흐름을 바꿔 역할이 반대가 된다. 열원 온도가 공기보다 안정적이어서 COP가 높고 제상이 필요 없다.</td></tr>
+<tr><td>4</td><td>부하측 HX → 버퍼탱크</td><td>부하측 열교환기에서 만든 냉수 7℃(난방 시 온수 45℃)를 1차 펌프(PP)로 <b>버퍼(축열)탱크</b>에 저장한다. 탱크는 1·2차 계통을 분리하고 계통 수량을 늘려 압축기 잦은 기동·정지(단속 운전)를 막는다.</td></tr>
+<tr><td>5</td><td>2차 펌프 → AHU·FCU</td><td><b>2차 펌프(LP, 인버터)</b>가 탱크의 냉·온수를 공조기·FCU 코일로 보내고, 코일의 <b>2방밸브</b>가 실내 부하에 맞춰 유량을 조절한다(변유량, 차압 일정 제어).</td></tr>
+<tr><td>6</td><td>부하측 환수</td><td>코일을 지나 12℃(난방 40℃)가 된 환수는 탱크 하부로 들어가고, 1차 펌프가 다시 HP 부하측 HX로 보내 ④를 반복한다.</td></tr>
+<tr><td>7</td><td>지중 환수</td><td>열원측 HX를 나온 순환수(냉방 32℃ / 난방 6℃)는 분배 헤더를 거쳐 각 보어홀로 돌아가 지중에서 다시 열교환한다(①). 계통은 밀폐형이므로 <b>팽창탱크</b>로 체적 변화를 흡수하고, 난방 시 EWT가 낮아지는 지역은 부동액을 혼합한다.</td></tr></table>
+
+<h2>③ 주요 기기 역할과 설계 대표값</h2>
+<table><tr><th style="width:18%">기기</th><th>역할</th><th style="width:44%">설계 대표값(대표치, 프로젝트별 상이)</th></tr>
+<tr><td>지중열교환기</td><td>지중과 열교환(방열·채열)</td><td>수직밀폐형 천공 약 150~200 m, 천공경 약 150 mm 내외, U-tube HDPE 32~40A, 공 간격 약 5~6 m 이상(열간섭 방지), 단위길이 열교환량 약 30~60 W/m(지반 열전도도에 따라 크게 다름 → TRT로 확인)</td></tr>
+<tr><td>그라우트</td><td>보어홀 충전·열전달·오염 차단</td><td>벤토나이트·시멘트 계열 + 규사 등 열전도 향상재. 열전도도가 낮으면 보어홀 열저항↑(재료 기준은 최신 지침 확인)</td></tr>
+<tr><td>물-물 히트펌프</td><td>지중열을 승온·강온해 냉·온수 생산</td><td>냉방 EER 약 4~6, 난방 COP 약 3.5~4.5(EWT·출수온도에 따라 변동, KS 인증 성능 확인). 온수 45~50℃ 이하가 효율적</td></tr>
+<tr><td>지중순환펌프(GP)</td><td>지중 루프 순환</td><td>ΔT 약 5℃ 설계, 보어홀·헤더 배관 길이가 길어 양정이 큼 → 인버터 변유량으로 반송동력 절감. 부동액 사용 시 점도·비열 보정</td></tr>
+<tr><td>버퍼탱크</td><td>1·2차 분리, 단속 운전 방지</td><td>대표적으로 HP 용량 기준 수 분 운전분 수량(제조사 권장값 확인), 상하 온도 성층 고려</td></tr>
+<tr><td>팽창탱크·보충수</td><td>밀폐 루프 체적 변화 흡수</td><td>지중 루프 전체 수량 기준 산정, 압력 유지, 공기 배출(자동 에어벤트)</td></tr></table>
+<div class="fig"><img src="S06/fig3.png"><div class="cap">그림 2 — 열평형과 보어홀 수 산정 예. 냉방부하 350 kW(EER 5.0, 동력 70 kW) → 지중 방열 420 kW, 난방부하 280 kW(COP 4.0, 동력 70 kW) → 지중 채열 210 kW. 깊이 150 m, 단위 열교환량 냉방 50 W/m·난방 40 W/m 가정 → 냉방 8,400 m(56공) vs 난방 5,250 m(35공) → 큰 쪽인 냉방이 결정. 지중 유량 = 420 ÷ (4.0 kJ/kg·K × 5 K) ≈ 21 kg/s. 실제 설계는 TRT 결과와 장기(예: 20년) 지중온도 시뮬레이션으로 확정.</div></div>
+
+<h2>④ 제어 포인트 (센서 → 제어 대상)</h2>
+<table><tr><th style="width:26%">센서·신호</th><th style="width:28%">제어 대상</th><th>목적·방법</th></tr>
+<tr><td>버퍼탱크 온도(T)</td><td>히트펌프 대수·용량(인버터 압축기)</td><td>냉방 7℃ / 난방 45℃ 설정 + 디퍼렌셜로 단계 기동·정지, 최소 운전·정지 시간으로 단속 운전 방지</td></tr>
+<tr><td>열원측 입구온도(EWT)</td><td>HP 보호·보조열원</td><td>냉방 시 EWT 상한(예: 약 35℃) 초과 → 경보·용량 제한, 난방 시 하한(동결 우려) → 정지. 하이브리드면 EWT 상승 시 보조 냉각탑, 저하 시 보조 보일러 기동</td></tr>
+<tr><td>지중 루프 유량(FS)·차압</td><td>지중순환펌프 인버터·인터록</td><td>HP 운전 대수에 맞춰 변유량, 유량 미확인 시 압축기 기동 금지(동결·고압 보호)</td></tr>
+<tr><td>2차 공급·환수 차압(ΔP)</td><td>2차 펌프(LP) 인버터</td><td>코일 2방밸브 동작에 따른 변유량·차압 일정</td></tr>
+<tr><td>계절·외기 / 운전 모드</td><td>4방밸브(냉난방 전환)·설정값 전환</td><td>냉방↔난방 전환 시 설정값·보호값 자동 변경, 동시 냉난방은 열회수형 HP 검토</td></tr>
+<tr><td>연동 순서</td><td colspan="2">기동: 2차 펌프 → 1차 펌프 → 지중순환펌프 → 유량스위치 확인 → (지연) 히트펌프 압축기 기동 / 정지: 압축기 정지 → (지연 운전 후) 지중순환펌프 → 1차 펌프 순 정지. 정지 후 일정 시간 재기동 금지(압축기 보호).</td></tr></table>
+
+<h2>⑤ 설계·시공 고려사항</h2>
+<table><tr><th style="width:20%">구분</th><th>고려사항</th></tr>
+<tr><td>법규·제도</td><td>공공기관 신·증·개축 연면적 1,000 m² 이상 건축물은 예상에너지사용량의 일정 비율 이상을 재생에너지로 공급(2026년 36%, 한국에너지공단 공공건축물 설치의무화 제도). 지열 설계·시공·TRT 기준은 「신·재생에너지 설비의 지원 등에 관한 지침」(2026.12 일부개정) 등 최신 지침 확인. 법령 체계가 '재생에너지' 중심으로 개편 중이므로(연료전지 제외 등) 최신 고시 확인. ZEB 인증 자립률 확보 수단(서브노트 13)</td></tr>
+<tr><td>지반 조사</td><td>열응답시험(TRT)으로 지중 유효열전도도·초기 지중온도·보어홀 열저항 확인 → 보어홀 길이 산정의 근거. 지하수위·암반 깊이 확인</td></tr>
+<tr><td>지중열교환기</td><td>공 간격 확보(열간섭), 부지 내 배치(건물 하부·주차장), 역환수 또는 헤더 밸런싱으로 공별 균등 유량, 천공 후 공별 압력·유량 시험</td></tr>
+<tr><td>열 불균형</td><td>사무소처럼 냉방 우위 건물은 매년 지중에 열이 쌓여 EWT 상승·COP 저하 → 장기 시뮬레이션, 하이브리드(보조 냉각탑), 급탕 열회수로 균형</td></tr>
+<tr><td>환경·시공</td><td>그라우팅 불량 시 지하수 오염 경로 → 전 구간 충전 확인, 천공 슬라임·이수 처리, 개방형은 지하수 이용 관련 인허가(최신 기준 확인)</td></tr>
+<tr><td>부하측</td><td>온수 45℃ 내외 저온 난방에 맞게 바닥복사·코일 면적 확대, 버퍼탱크로 단속 운전 방지, 반송동력 관리(서브노트 22)</td></tr></table>
+
+<h2>⑥ 자주 생기는 문제와 대책</h2>
+<table><tr><th style="width:26%">문제</th><th style="width:36%">원인</th><th>대책</th></tr>
+<tr><td>여름 EWT 상승·고압 트립</td><td>냉방 우위 열 불균형 누적, 보어홀 과소 설계</td><td>보조 냉각탑 하이브리드, 운전 패턴 조정, 중간기 지중 회복 운전 제한</td></tr>
+<tr><td>겨울 EWT 저하·동결 정지</td><td>채열 과다, 부동액 농도 저하, 유량 부족</td><td>농도 측정·보충, 유량 확인, 보조 열원</td></tr>
+<tr><td>일부 보어홀 열교환 저하</td><td>헤더 밸런싱 불량, 공기 혼입, 관로 막힘</td><td>공별 유량 측정·밸런싱(서브노트 57), 에어벤트, 플러싱</td></tr>
+<tr><td>COP 설계 대비 저하</td><td>열교환기 스케일·오염, 냉매량 부족, 출수온도 과도 설정</td><td>판형 HX 세정, 냉매 점검, 설정온도 최적화(서브노트 36, 48)</td></tr>
+<tr><td>압축기 잦은 기동·정지</td><td>버퍼탱크 용량 부족, 디퍼렌셜 과소</td><td>탱크 증설·디퍼렌셜·최소 운전 시간 설정</td></tr>
+<tr><td>루프 압력 저하</td><td>누설, 팽창탱크 예압 부족</td><td>압력 추이 기록, 누설 위치 확인, 예압 재설정</td></tr></table>
+
+<h2>⑦ 손그림용 간략도 — 시험장에서 이렇게 그린다</h2>
+<div class="fig"><img src="S06/fig2.png"><div class="cap">그림 3 — 답안지용 간략도. "땅속 U-tube → 헤더 → HP → 버퍼탱크 → 코일" 한 줄과 환수 점선만 그리면 된다.</div></div>
+<ol><li>왼쪽 아래에 지표면(GL) 선을 긋고 <b>U-tube 보어홀</b> 3~4개를 땅속으로 그린다(깊이 150~200 m 표기).</li>
+<li>지표면 위에 <b>헤더</b> 박스를 그려 U-tube와 잇는다.</li>
+<li>가운데에 <b>히트펌프</b> 박스(열원측 HX·압축기·4방밸브·부하측 HX)를 그리고 헤더와 공급·환수관(GP 표기)으로 잇는다 — 채점 포인트.</li>
+<li>오른쪽에 <b>버퍼탱크</b>를 그리고 HP와 1차 루프로 잇는다.</li>
+<li>오른쪽 위에 <b>AHU/FCU</b>를 그리고 2차 공급·<b>환수(점선)</b>을 잇는다.</li>
+<li>온도(지중 15℃, 냉방 27→32℃ / 난방 10→6℃, 냉수 7·12℃, 온수 45·40℃)와 "냉방=방열, 난방=채열"을 적는다.</li></ol>
+
+<h2>⑧ 성능점검 현장 연결</h2>
+<table><tr><th style="width:22%">점검 부위</th><th style="width:34%">측정·확인값</th><th>판단 포인트</th></tr>
+<tr><td>지중 루프</td><td>HP 열원측 입·출구 온도(EWT·LWT), 유량, 압력</td><td>같은 계절 대비 EWT가 해마다 오르면(냉방) 열 불균형 누적 → 장기 추이 기록이 핵심</td></tr>
+<tr><td>히트펌프 성능</td><td>부하측 입·출구 온도·유량 + 소비전력 → 실측 COP</td><td>정격 대비 큰 저하 시 HX 오염·냉매량·설정값 점검(서브노트 48)</td></tr>
+<tr><td>헤더·밸런싱</td><td>공별 밸브 개도·유량(가능 시), 헤더 온도</td><td>특정 공 온도차 이상 → 막힘·공기 혼입</td></tr>
+<tr><td>부동액·수질</td><td>농도(굴절계), pH, 보충수량</td><td>보충수 과다 → 누설 의심, 농도 저하 → 동결 위험</td></tr>
+<tr><td>버퍼탱크·제어</td><td>압축기 기동 횟수, 탱크 온도 추이</td><td>시간당 기동 과다 → 디퍼렌셜·탱크 용량 문제</td></tr>
+<tr><td>펌프</td><td>GP·LP 전류·인버터 주파수, 차압</td><td>정속 고정 운전이면 변유량 미적용 → 반송동력 낭비</td></tr></table>
+<div class="box"><b>현장 팁</b> — 지열 현장은 "EWT 연도별 추이" 한 장이면 상태가 보인다. 매년 7~8월 같은 시기의 히트펌프 열원측 입구온도를 기록해 두면, 해마다 1~2℃씩 오르는 현장은 냉방 우위 열 불균형이 쌓이는 중이고 COP도 함께 떨어진다. 이런 현장은 보조 냉각탑 운전 기준이나 중간기 운전 제한을 제안할 수 있고, 이 내용은 답안 "유지관리·문제점 대책" 항목의 실무 사례로 그대로 쓸 수 있다. 지중 루프 보충수량이 늘면 부동액 농도도 같이 떨어지므로 굴절계 측정을 함께 기록하자.</div>
+
+<h2>⑨ 25점 답안 뼈대</h2>
+<ol><li><b>Ⅰ. 개요</b>: 지열 히트펌프 = 연중 약 15℃로 일정한 지중을 열원(난방)·열침(냉방)으로 쓰는 히트펌프 시스템. 공기열원 대비 COP가 높고 제상이 없으며 외부 실외기가 없다. 공공건축물 재생에너지 설치의무화·ZEB의 대표 수단.</li>
+<li><b>Ⅱ-1. 계통도</b>(그림 3 수준) + 모드별 흐름 4~5줄(냉방: 실내열 → HP → 지중 방열 / 난방: 지중 채열 → HP 승온 → 실내)</li>
+<li><b>Ⅱ-2. 구성기기 역할</b> 표(지중열교환기·그라우트·히트펌프·4방밸브·순환펌프·버퍼탱크·팽창탱크) + 산정식 Q<sub>지중</sub> = Q<sub>냉</sub>(1+1/EER), Q<sub>지중</sub> = Q<sub>난</sub>(1−1/COP), 보어홀 길이 = Q<sub>지중</sub> ÷ q, TRT</li>
+<li><b>Ⅱ-3. 자동제어</b>: 탱크 온도 → HP 대수·용량, EWT 보호·하이브리드 보조열원, 지중 루프 변유량·유량 인터록, 기동·정지 연동</li>
+<li><b>Ⅱ-4. 설계·시공·유지관리 고려사항</b>(TRT, 공 간격, 밸런싱, 열 불균형, 그라우팅·지하수 오염 방지) 및 <b>문제점·대책</b> 표</li>
+<li><b>Ⅲ. 결론</b>: 장기 열 불균형을 설계 단계에서 시뮬레이션하고 하이브리드·열회수로 균형을 잡아야 수명 동안 높은 COP가 유지된다. 운영 중에는 EWT 추이·실측 COP·부동액 농도를 성능점검 지표로 관리.</li></ol>
+
+<p class="small">※ 그림 1은 수직밀폐형 지중열교환기 + 물-물 히트펌프(냉매측 4방밸브 전환) + 버퍼탱크 1·2차 분리 방식을 단순화한 개념 계통도이며, 실제는 개방형(SCW·양정형), 수측 밸브 전환식, 하이브리드(보조 냉각탑·보일러) 등 방식에 따라 달라짐. 그림 2는 가정값(냉방부하 350 kW·EER 5.0, 난방부하 280 kW·COP 4.0, 깊이 150 m, 단위 열교환량 50/40 W/m, 지중 ΔT 5℃)으로 계산한 예시. 공공건축물 재생에너지 공급의무비율(2026년 36%)은 한국에너지공단 안내 기준이며, 지열 설계·시공 기준 등 법령·고시는 최신 고시 확인. 그 외 온도·효율·간격 값은 설계 관용 대표값.<br>다음 계통도 노트: [S07] 급수 계통(저수조–부스터펌프)</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

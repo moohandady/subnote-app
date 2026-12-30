@@ -1,0 +1,119 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[63/98] 급수량·급수관경 산정</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/063.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 63 / 98 · A등급 · 위생·급배수·가스</span>
+<h1>급수량 · 급수관경 산정</h1>
+<div class="meta">출제 9회(101~140회) · 최근 4년(2023~) 3회 · 관련: 급수방식(61), 저수조 설치기준(59), 마찰손실(22), 역류방지·토수구(64), 절수설비(66)</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 급수설비 설계 시 기구급수부하단위(FU)와 동시사용유량에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 업무시설의 급수설비 설계 시 급수량 산정방법(인원·면적·기구수 기준)과 시간평균·시간최대·순간최대 예상급수량의 관계를 설명하고, 급수관경 결정방법(관균등표, 기구급수부하단위법·마찰손실선도) 및 관경 결정 시 고려사항에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>급수설계는 <b>급수량 산정 → 설계유량(시간최대·순간최대) → 관경 → 펌프·수조 용량</b>의 순서로 이어지는 설계의 출발점이다. 급수량을 크게 잡으면 관경·수조가 커져 <b>체류시간 증가(수질 저하)</b>와 초기비 증가를, 작게 잡으면 <b>최상층 수압 부족·출수 불량</b>을 초래한다. 따라서 용도별 사용 패턴과 동시사용률을 반영해 산정하고, <b>허용마찰손실·유속(2 m/s 이하)</b>을 함께 만족하는 관경을 선정해야 한다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 급수량 산정방법</b></p>
+<table><tr><th style="width:16%">구분</th><th>산식</th><th>적용·특징</th></tr>
+<tr><td>인원 기준</td><td>Q<sub>d</sub> = N × q</td><td>거주·상주 인원이 명확한 주택·사무소. q: 1인 1일 급수량</td></tr>
+<tr><td>면적 기준</td><td>Q<sub>d</sub> = A × k × n × q</td><td>인원 미정 시. k: 유효면적비(사무소 약 0.55~0.6), n: 인원밀도(사무소 약 0.1~0.2인/m²)</td></tr>
+<tr><td>기구수 기준</td><td>Q<sub>d</sub> = Σ(기구 1회 사용량 × 시간당 사용횟수 × 기구수) × T</td><td>기구 배치가 확정된 실시설계. 동시사용률 적용</td></tr></table>
+<p class="small">※ 1인 1일 급수량(교재 범위값): 주택·아파트 약 160~300 L, 사무소 약 60~120 L(사용시간 8~10 h), 호텔 객실 약 250~500 L, 병원 병상당 약 1,000 L 이상. 지자체·발주처 설계기준이 있으면 그 값을 우선한다 (최신 기준 확인).</p>
+
+<p><b>2. 설계유량의 관계(그림 1)</b></p>
+<ul><li><b>시간평균 예상급수량</b> Q<sub>h</sub> = Q<sub>d</sub>/T [m³/h] (T: 1일 사용시간)</li>
+<li><b>시간최대 예상급수량</b> Q<sub>m</sub> = (1.5~2.0)·Q<sub>h</sub> → <b>양수펌프·고가수조·부스터 용량</b>의 기준</li>
+<li><b>순간최대 예상급수량</b> Q<sub>p</sub> = (3~4)·Q<sub>h</sub>/60 [m³/min] → <b>급수관경·부스터 펌프 토출량</b>의 기준</li>
+<li>저수조 유효용량은 대략 1일 사용량의 1/2 전후(수도사업자 조례·기준 확인), 고가수조는 Q<sub>m</sub>의 약 0.5~1 h분.</li></ul>
+<div class="fig"><img src="063/fig1.png" style="width:90%"><div class="cap">그림 1 — 사무소 1,200인 × 100 L/인·d = 120 m³/d, T = 8 h → Q<sub>h</sub> 15 m³/h, Q<sub>m</sub> = 2.0Q<sub>h</sub> = 30 m³/h, Q<sub>p</sub> = 3.0Q<sub>h</sub>/60 = 750 L/min. 시간별 막대는 출근·점심 피크를 가정한 예시 패턴.</div></div>
+
+<p><b>3. 급수관경 결정방법</b></p>
+<table><tr><th style="width:18%">방법</th><th>원리</th><th>적용</th></tr>
+<tr><td>관균등표</td><td>기준관(15A) 몇 개분의 유량에 해당하는지로 환산 + 동시사용률 곱함</td><td>소규모 건물, 지관·분기관. 간편하나 마찰손실 미검토</td></tr>
+<tr><td><b>기구급수부하단위법</b></td><td>기구별 FU 합산 → 헌터 곡선으로 순간최대유량 → <b>마찰손실선도</b>에서 허용 R·유속으로 관경</td><td>중·대규모 건물 주관·입상관. 가장 일반적</td></tr>
+<tr><td>법정 최소관경</td><td>「건축물의 설비기준 등에 관한 규칙」 별표 3: 주거용은 가구(세대)수별 최소 관경</td><td>주거용 건축물(아래 표) — 계산 관경과 비교해 큰 값</td></tr></table>
+<table><tr><th>가구·세대수</th><td>1</td><td>2~3</td><td>4~5</td><td>6~8</td><td>9~16</td><td>17 이상</td></tr>
+<tr><th>최소 관경(mm)</th><td>15</td><td>20</td><td>25</td><td>32</td><td>40</td><td>50</td></tr></table>
+<p class="small">※ 주거용 외 건축물은 바닥면적에 따라 가구수로 환산(85 m² 이하 1가구, 85~150 m² 3가구, 150~300 m² 5가구, 300~500 m² 16가구, 500 m² 초과 17가구로 본다)하는 규정으로 알려져 있음 (최신 고시 확인).</p>
+
+<p><b>4. 기구급수부하단위와 헌터 곡선(그림 2)</b></p>
+<table><tr><th>기구</th><th>공중용 FU</th><th>사설용 FU</th><th>기구</th><th>공중용 FU</th><th>사설용 FU</th></tr>
+<tr><td>대변기(세정밸브)</td><td>10</td><td>6</td><td>세면기</td><td>2</td><td>1</td></tr>
+<tr><td>대변기(세정탱크)</td><td>5</td><td>3</td><td>주방싱크</td><td>4</td><td>2</td></tr>
+<tr><td>소변기(세정밸브)</td><td>5</td><td>—</td><td>샤워·욕조</td><td>4</td><td>2</td></tr></table>
+<ul><li>FU: 세면기(공중용) 급수량을 기준으로 각 기구의 유량·사용빈도·사용시간을 가중한 <b>무차원 지수</b>. 유량(L/min)이 아니므로 단순 합산 후 반드시 곡선으로 환산.</li>
+<li>ΣFU가 커질수록 동시사용확률이 낮아져 유량이 <b>비선형</b>으로 증가. 세정밸브 계통은 1개 사용만으로도 큰 순간유량(약 100 L/min 이상)이 필요해 소규모 구간에서 곡선이 높다.</li></ul>
+<div class="fig"><img src="063/fig2.png" style="width:88%"><div class="cap">그림 2 — 헌터 곡선(IPC/ASPE 표 값을 gpm→L/min 환산한 근사). 예) 대변기 FV 12개(120) + 소변기 8개(40) + 세면기 10개(20) + 청소싱크 2개(8) = 188 FU → 약 330 L/min.</div></div>
+
+<p><b>5. 허용마찰손실과 관경 선정(그림 3)</b></p>
+<ul><li><b>R = (P<sub>s</sub> − P<sub>f</sub> − ρgh) / (L·(1+k))</b> [kPa/m] — P<sub>s</sub>: 기점 압력(고가수조 수두·부스터 토출압), P<sub>f</sub>: 최원·최고 기구 최소 필요압, h: 높이차, L: 직관 길이, k: 국부저항 상당 비율(계통별 산정).</li>
+<li>기구 최소 필요압(교재값): 일반 수전 약 30 kPa, <b>세정밸브·샤워 약 70 kPa</b>, 순간온수기 등은 제조사 사양 (설계기준 확인).</li>
+<li>유량 Q와 R의 교점이 두 관경 사이면 <b>큰 관경</b>, 동시에 <b>유속 ≤ 2.0 m/s</b>(통상 1.0~2.0) 확인.</li></ul>
+<div class="fig"><img src="063/fig3.png" style="width:88%"><div class="cap">그림 3 — Q = 330 L/min: 50A는 R 1.59 kPa/m·v 2.5 m/s로 불가, <b>65A</b>는 R 0.47 kPa/m(≤ 0.50)·v 1.5 m/s로 적합.</div></div>
+
+<p><b>6. 관경 결정 시 고려사항·문제점과 대책</b></p>
+<table><tr><th style="width:20%">문제점</th><th>원인</th><th>대책</th></tr>
+<tr><td>수격·소음·침식</td><td>과소 관경 → 유속 과대</td><td>유속 2 m/s 이하, 급폐쇄 밸브 주변 수격방지기</td></tr>
+<tr><td>최상층 수압 부족</td><td>R 과대, 고가수조 높이 부족</td><td>허용 R 검토, 부스터·중계 방식, 상층부 관경 상향</td></tr>
+<tr><td>하층부 과압</td><td>고층 정수두 누적</td><td>급수 조닝(주거 약 300~400 kPa, 사무소 약 400~500 kPa 이하), 감압밸브</td></tr>
+<tr><td>수질 저하·적수</td><td>과대 관경·수조 → 체류시간↑, 강관 부식</td><td>적정 산정, 스테인리스·동관 등 내식재, 정체구간 최소화</td></tr>
+<tr><td>장래 증설 불가</td><td>여유 없는 산정</td><td>입상 주관 1단계 여유, 분기 밸브·플러그 확보</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>급수량은 <b>Q<sub>d</sub> → Q<sub>h</sub> → Q<sub>m</sub>(펌프·수조) → Q<sub>p</sub>(관경)</b>로 이어지는 설계의 뼈대이며, 관경은 <b>FU–헌터 곡선–마찰손실선도</b>로 정하고 허용 R·유속·법정 최소관경을 모두 만족시켜야 한다. 최근 절수기구 의무화로 실제 사용량이 감소한 만큼, 과대 설계에 따른 체류시간 증가·에너지 낭비를 막기 위해 <b>절수기구 반영 FU 보정, 인버터 부스터의 실측 유량 기반 운전</b>이 필요하다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 시 급수 부스터의 <b>토출압·운전대수·기동빈도</b>와 최상층 말단 수압(세정밸브 70 kPa 확보 여부)을 함께 확인한다. 말단 수압이 부족한데 펌프 토출압이 정상이면 <b>입상관 과소·스케일·감압밸브 설정 오류</b>를, 하층 수전 소음·워터해머 민원이 있으면 <b>조닝·감압밸브 고장</b>을 의심한다. 수조 수위 변동 기록으로 실제 Q<sub>d</sub>를 역산해 설계값과 비교하면 과대 설계(체류시간) 개선안을 제시할 수 있다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>1일 급수 패턴</b>(그림 1): 시간별 막대 + Q<sub>h</sub>·Q<sub>m</sub> 수평선, 피크에 Q<sub>p</sub> 표시 → 어느 유량이 어느 기기 용량 기준인지 연결.</li>
+<li><b>헌터 곡선</b>(그림 2): 세정밸브/세정탱크 2개 곡선, ΣFU → 유량 읽는 점선.</li>
+<li><b>마찰손실선도</b>(그림 3): 양대수, 관경별 직선 + 유속 2 m/s선 + 허용 R선, 교점에서 관경 선택.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>1인 1일 급수량</span><span>Q<sub>h</sub> = Q<sub>d</sub>/T</span><span>시간최대 (1.5~2.0)Q<sub>h</sub></span><span>순간최대 (3~4)Q<sub>h</sub>/60</span><span>관균등표·동시사용률</span><span>기구급수부하단위(FU)</span><span>헌터 곡선</span><span>마찰손실선도(Hazen-Williams)</span><span>허용마찰손실 R</span><span>유속 2 m/s 이하</span><span>기구 최소 필요압(세정밸브 70 kPa)</span><span>설비규칙 별표 3 최소관경</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: FU는 공중용 세면기를 기준으로 각 위생기구의 유량·사용빈도·사용시간을 가중한 무차원 급수부하 지수.</li>
+<li>값: 대변기 세정밸브 공중 10/사설 6, 세정탱크 5/3, 소변기 세정밸브 5, 세면기 2/1, 싱크 4/2.</li>
+<li>동시사용유량: ΣFU를 헌터 곡선에 대입해 순간최대유량(L/min) 산출 — FU는 유량이 아니므로 단순 합산 유량과 다름.</li>
+<li>특징: ΣFU↑ → 동시사용확률↓ → 유량은 비선형 증가, 세정밸브 계통이 세정탱크 계통보다 큼.</li>
+<li>활용: 순간최대유량 + 허용마찰손실 R + 유속 ≤ 2 m/s로 마찰손실선도에서 관경 결정.</li>
+<li>의견: 절수기구 보급으로 실사용 유량이 줄어 기존 곡선은 과대 산정 경향 → 절수기구 반영 보정이 필요.</li></ol>
+
+<p class="small">※ 그림 1: 사무소 1,200인, 100 L/인·d, 사용 8 h, Q<sub>m</sub> 계수 2.0, Q<sub>p</sub> 계수 3.0 가정, 시간별 분포는 예시. 그림 2: Hunter 곡선 표(IPC/ASPE) 값을 3.785 L/gal로 환산한 근사. 그림 3: Hazen-Williams 식 h<sub>f</sub> = 10.67·Q<sup>1.852</sup>/(C<sup>1.852</sup>·D<sup>4.87</sup>), C = 120, 배관용 탄소강관(SPP) 내경(15A 16.1 ~ 80A 80.7 mm), 허용 R 0.50 kPa/m는 예시값. 법령 기준값은 시험 전 최신 고시로 확인하세요.<br>내일 주제: [64/98] 역류방지·크로스커넥션·토수구</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

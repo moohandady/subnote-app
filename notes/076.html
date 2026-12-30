@@ -1,0 +1,117 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[76/98] 내진설계</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/076.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 76 / 98 · A등급</span>
+<h1>내진설계 (기계설비 비구조요소)</h1>
+<div class="meta">출제 11회(101~140회) · 최근 4년(2023~) 2회 · 관련: 기계설비 기술기준, 방진(소음·진동), 신축이음·플렉시블, 저수조(슬로싱), 소방시설 내진</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 건축 기계설비의 내진설계에서 내진스토퍼(Seismic Stopper)와 흔들림방지 버팀대(Sway Brace)의 역할 및 설치 기준에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 지진 시 건축물 기계설비(비구조요소)의 피해 유형을 기술하고, 「건축물 내진설계기준(KDS 41 17 00)」에 따른 비구조요소 설계지진력 산정 방법과 장비·배관·덕트·수조의 내진 설계 및 시공 시 고려사항, 문제점과 대책에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>2016년 경주(M5.8)·2017년 포항(M5.4) 지진에서 구조체 손상보다 <b>천장·배관·덕트·장비 등 비구조요소 피해</b>가 크게 나타나 기능 마비·2차 피해(누수·화재·소화설비 무력화)가 문제가 되었다. 이에 「건축물의 구조기준 등에 관한 규칙」 개정(2018)과 <b>KDS 41 17 00 건축물 내진설계기준(2019 제정, 2022 개정)</b>으로 비구조요소 내진설계가 의무화되었고, 「기계설비 기술기준」도 기계설비의 내진설계를 요구한다. 기계설비 내진의 목표는 <b>① 인명안전(낙하·전도 방지) ② 2차 재해 방지(누수·가스누출·화재) ③ 지진 후 기능 유지(소화·비상전원·의료·통신)</b>이다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 지진 시 기계설비 피해 유형</b></p>
+<table><tr><th style="width:18%">대상</th><th>피해 형태</th><th style="width:34%">원인</th></tr>
+<tr><td>장비(냉동기·보일러·펌프·AHU)</td><td>이동·전도, 앵커 인발·파단, 방진스프링 이탈</td><td>방진가대 위 공진 증폭, 스토퍼 미설치</td></tr>
+<tr><td>배관</td><td>접합부 파단·누수, 지지철물 탈락, 관통부 전단</td><td>흔들림방지 버팀대 부재, 건물 간·층간 상대변위</td></tr>
+<tr><td>덕트·천장 내 기기</td><td>행거 탈락, 디퓨저·FCU 낙하</td><td>전산볼트 단독 지지, 천장과 상이한 진동</td></tr>
+<tr><td>수조(저수조·옥상수조)</td><td>슬로싱(수면 동요)에 의한 상판·측판 파손, 월류</td><td>장주기 수면 진동, 방파판 부재</td></tr>
+<tr><td>가스·연료 배관</td><td>누출·화재</td><td>긴급차단장치 부재, 유연이음 부재</td></tr></table>
+
+<p><b>2. 내진 · 면진 · 제진 비교</b></p>
+<table><tr><th style="width:14%">구분</th><th>내진(耐震)</th><th>면진(免震)</th><th>제진(制震)</th></tr>
+<tr><td>개념</td><td>강성·강도로 지진력에 저항</td><td>지반과 분리해 진동 전달 차단(장주기화)</td><td>감쇠장치로 진동에너지 흡수</td></tr>
+<tr><td>설비 적용</td><td>앵커·스토퍼·버팀대·보강가대</td><td>면진장치 위 장비·면진 건물(경계부 대변위 이음 필수)</td><td>댐퍼 내장 방진마운트, 점성댐퍼</td></tr>
+<tr><td>특징</td><td>경제적, 응답가속도 증가 가능</td><td>가속도 대폭 저감, 고가·대변위 처리 필요</td><td>공진 응답 저감, 방진과 병행 가능</td></tr></table>
+
+<p><b>3. 비구조요소 설계지진력(KDS 41 17 00 18장, 등가정적법)(그림 1)</b></p>
+<ul><li><b>F<sub>p</sub> = 0.4·a<sub>p</sub>·S<sub>DS</sub>·W<sub>p</sub> / (R<sub>p</sub>/I<sub>p</sub>) × (1 + 2z/h)</b>, 단 <b>0.3·S<sub>DS</sub>·I<sub>p</sub>·W<sub>p</sub> ≤ F<sub>p</sub> ≤ 1.6·S<sub>DS</sub>·I<sub>p</sub>·W<sub>p</sub></b></li>
+<li>a<sub>p</sub>: 증폭계수(1.0~2.5, 방진지지 2.5), R<sub>p</sub>: 반응수정계수(정착부 설계 시 R<sub>p</sub> ≤ 6), I<sub>p</sub>: 중요도계수(1.0 또는 1.5), z/h: 설치 높이 비 → <b>상층·옥상일수록, 방진지지일수록 지진력 증가</b></li>
+<li>상대변위 D<sub>p</sub>(층간변위)도 검토: 층간·건물 간을 지나는 배관·덕트는 변위 흡수 이음 필요</li>
+<li>동적해석 시 층가속도로 대체 가능, 계수 표(표 18.4-1)는 최신 고시 확인</li></ul>
+<table><tr><th style="width:26%">항목</th><th>기준(KDS 41 17 00 18.1, 최신 고시 확인)</th></tr>
+<tr><td>내진설계 적용</td><td>I<sub>p</sub> = 1.5인 비구조요소(필수), 그 외는 아래 제외 조건 해당 없으면 설계(건축주 협의 포함)</td></tr>
+<tr><td>I<sub>p</sub> = 1.5</td><td>생명안전 위해 지진 후 기능이 필요한 요소(소화설비 등), 위험물질 저장·이송 요소, 내진특등급 건물의 기능 유지에 필요한 요소</td></tr>
+<tr><td>설계 제외(I<sub>p</sub> 1.0)</td><td>바닥에서 1.2 m 이하·중량 1,800 N 이하이며 배관·덕트 연결이 유연한 경우 / 중량 100 N 이하 또는 분산계통 70 N/m 이하</td></tr></table>
+
+<p><b>4. 설계·시공 고려사항</b></p>
+<table><tr><th style="width:15%">대상</th><th>고려사항</th></tr>
+<tr><td>장비(그림 2)</td><td>콘크리트 기초패드와 구조체 철근 연결, 후설치 앵커 인발·전단 검토(콘크리트 앵커 설계기준), 방진장비는 <b>내진스토퍼(전후좌우·상하 구속, 완충재)</b> 설치 — 소방 가압송수장치 기준은 스토퍼 이격 6 mm 초과 시 하중 증가 적용(최신 고시 확인), 무게중심 높은 장비는 전도 검토</td></tr>
+<tr><td>배관(그림 3)</td><td><b>흔들림방지 버팀대</b>: 횡방향(관축 직각)·종방향(관축 방향), 소방시설 내진설계기준상 횡방향 간격 ≤ 12 m, 종방향 ≤ 24 m, 수직직관 상부 4방향 버팀대(최신 고시 확인). 건물 익스팬션조인트·면진층 통과부 <b>플렉시블 조인트·변위흡수 이음</b>, 벽·바닥 관통부 이격(슬리브 여유) 확보, 장비 접속부 유연 연결</td></tr>
+<tr><td>덕트</td><td>대형 덕트 행거에 대각 브레이싱(케이블 또는 앵글), 천장 내 기기(FCU·VAV) 독립 지지, 덕트·디퓨저 낙하 방지</td></tr>
+<tr><td>수조</td><td>앵커 고정 + <b>슬로싱 대책</b>: 방파판(baffle)·여유고·상판 보강. 예) 길이 4 m·수심 2.5 m 수조의 1차 슬로싱 주기 약 2.3 s → 장주기 지진동과 공진 가능</td></tr>
+<tr><td>가스·위험물</td><td>감진(지진)형 긴급차단밸브, 인입부 유연이음, 연료탱크 고정</td></tr></table>
+
+<div class="fig"><img src="076/fig1.png"><div class="cap">그림 1 — S<sub>DS</sub> 0.50 가정 시 F<sub>p</sub>/W<sub>p</sub>의 높이별 분포. 옥상 방진장비는 0.75 W<sub>p</sub>(I<sub>p</sub> 1.5면 1.13 W<sub>p</sub>), 강결 냉동기는 z/h 0.44 이하에서 하한식(0.15 W<sub>p</sub>)이 지배. 계수는 ASCE 7-16 준용값 예시.</div></div>
+<div class="fig"><img src="076/fig2.png" style="width:92%"><div class="cap">그림 2 — 옥상 방진장비(W<sub>p</sub> 30 kN, h<sub>cg</sub> 1.2 m, 앵커 간격 2.0 m) 지진력 작용도. F<sub>p</sub> 22.5 kN, 저항 자중 (0.9−0.2S<sub>DS</sub>)W<sub>p</sub> = 24 kN → 한쪽 인발 1.5 kN, 앵커 1본당 전단 약 5.6 kN.</div></div>
+
+<p><b>5. 문제점과 대책</b></p>
+<table><tr><th style="width:30%">문제점</th><th>대책</th></tr>
+<tr><td>설계도서에 내진 상세·계산서 누락, 시공사 위임</td><td>설계 단계 내진 계산서·상세도 작성, 착공 전 확인·감리 검토 항목화</td></tr>
+<tr><td>방진과 내진의 상충(방진 시 지진력 증폭)</td><td>내진스토퍼·내진형 방진마운트 일체 설계, 공진 회피</td></tr>
+<tr><td>천장 내 타 공종 간섭으로 버팀대 누락</td><td>BIM 간섭 검토, 공용 랙(공동 지지) 내진 설계</td></tr>
+<tr><td>인증 제품·시험 자료 부족</td><td>성능 시험(진동대) 인증 제품 사용, 내진지지대 방식 외 신공법은 비구조요소 설계절차 적용(KDS 31·32 개정 동향 확인)</td></tr>
+<tr><td>기존 건물 내진 미흡</td><td>내진성능평가(비구조요소) 후 단계적 보강, 성능점검·유지관리 연계</td></tr></table>
+<div class="fig"><img src="076/fig3.png" style="width:96%"><div class="cap">그림 3 — 배관 흔들림방지 버팀대 배치 평면 예시. 횡방향 ≤ 12 m, 종방향 ≤ 24 m, 입상관 상단 4방향, 익스팬션조인트 통과부 플렉시블 조인트. 일반 기계배관은 설계 산정값·KDS 기준 우선.</div></div>
+
+<h3>Ⅲ. 결론</h3>
+<p>기계설비 내진은 <b>"설비가 넘어지지 않고, 떨어지지 않고, 새지 않으며, 지진 후에도 작동하는 것"</b>이 목표다. 설계 단계에서 KDS 41 17 00에 따른 F<sub>p</sub>·상대변위 산정과 상세도를 확정하고, 시공 단계에서 앵커·스토퍼·버팀대·유연이음의 <b>설치 확인(감리 검측)</b>, 준공 후 성능점검·유지관리로 성능을 지속 확인하는 <b>전 생애 관리</b>가 필요하다. 특히 소화·비상발전·의료 등 I<sub>p</sub> 1.5 설비는 기능 유지 수준으로 설계해야 한다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 시 기계실·옥상 장비를 돌며 ① 방진가대 장비의 <b>내진스토퍼 유무·간격(완충재 손상)</b>, ② 앵커볼트 풀림·부식·누락(너트 마킹 확인), ③ 펌프·냉동기 접속부 <b>플렉시블 조인트 과신장·편심</b>, ④ 입상관·주관 버팀대 탈락, ⑤ 옥상수조 고정 상태를 사진과 함께 기록한다. 특히 방진스프링만 있고 스토퍼가 없는 옥상 장비는 F<sub>p</sub>가 가장 큰 위치(그림 1)이므로 개선 권고 1순위로 점검표에 남긴다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>F<sub>p</sub> 높이 분포</b>(그림 1): 1+2z/h 증가, 상·하한, 방진 a<sub>p</sub> 2.5 증폭.</li>
+<li><b>방진장비 내진스토퍼 단면</b>(그림 2): 기초패드–스프링–스토퍼–앵커, F<sub>p</sub>·자중·인발 반력.</li>
+<li><b>배관 버팀대 배치 평면</b>(그림 3): 횡·종·4방향, 익스팬션조인트 플렉시블.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>비구조요소</span><span>KDS 41 17 00 (18장)</span><span>F<sub>p</sub> = 0.4a<sub>p</sub>S<sub>DS</sub>W<sub>p</sub>(1+2z/h)/(R<sub>p</sub>/I<sub>p</sub>)</span><span>중요도계수 I<sub>p</sub> 1.5</span><span>증폭계수 a<sub>p</sub>·반응수정계수 R<sub>p</sub></span><span>내진스토퍼</span><span>흔들림방지 버팀대(횡 12 m·종 24 m)</span><span>4방향 버팀대</span><span>플렉시블 조인트·상대변위</span><span>슬로싱·방파판</span><span>내진·면진·제진</span><span>기계설비 기술기준 내진</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>목적: 지진 시 장비 이동·전도, 배관 탈락·누수 방지 및 소화설비 등 기능 유지(KDS 41 17 00 비구조요소).</li>
+<li>내진스토퍼: 방진장비가 지진 시 과대 변위·이탈하지 않도록 수평·수직 구속, 완충재 포함, 이격 최소화(소방 기준 6 mm 초과 시 하중 증가).</li>
+<li>흔들림방지 버팀대: 배관의 횡방향(관축 직각)·종방향(관축) 지진력 지지, 소방 기준 횡 ≤ 12 m·종 ≤ 24 m, 입상관 상부 4방향.</li>
+<li>설계력: F<sub>p</sub> = 0.4a<sub>p</sub>S<sub>DS</sub>W<sub>p</sub>(1+2z/h)/(R<sub>p</sub>/I<sub>p</sub>), 0.3~1.6 S<sub>DS</sub>I<sub>p</sub>W<sub>p</sub> 범위, 정착부 R<sub>p</sub> ≤ 6.</li>
+<li>시공: 앵커 인발·전단 검토, 익스팬션조인트·장비 접속부 플렉시블 조인트, 관통부 이격.</li>
+<li>의견: 설계도서 상세 명기와 감리 검측, 성능점검 시 스토퍼·앵커·버팀대 상태 확인이 실효성의 핵심.</li></ol>
+
+<p class="small">※ 그림 1: S<sub>DS</sub> 0.50 가정(실제 값은 지역·지반에 따라 산정), 계수 a<sub>p</sub>/R<sub>p</sub>는 ASCE 7-16 준용 예시 — 방진지지 2.5/2.0, 습식 HVAC 장비 1.0/2.5, 고변형 용접강관 2.5/9.0(KDS 41 17 00 표 18.4-1 최신 고시 확인). 그림 2: 강도설계 하중조합의 연직지진 효과 0.2S<sub>DS</sub>D 반영, (0.9−0.2×0.5)W<sub>p</sub> = 0.8W<sub>p</sub>, 장비 대칭·강체 가정, 앵커 인장·전단 상호작용 및 콘크리트 파괴 검토는 별도. 그림 3: 간격은 「소방시설의 내진설계 기준」(소방청 고시) 값 준용 예시(최신 고시 확인). 슬로싱 주기: 직사각형 수조 1차 모드 ω² = (πg/L)·tanh(πH/L), L 4 m·H 2.5 m → T ≈ 2.3 s. 건축물 전기·기계설비 내진설계기준(KDS 32 17 10 등)은 2026년 개정 예고 동향이 있어 최신 고시 확인.<br>내일 주제: [77/98] 열역학 기초(임계점·톰슨효과·물성)</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

@@ -1,0 +1,108 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[14/98] 펌프 공동현상·NPSH</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/014.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 14 / 98 · A등급 · 꾸준한 출제</span>
+<h1>펌프 공동현상(Cavitation) · NPSH</h1>
+<div class="meta">출제 14회(101~140회) · 최근 4년(2023~) 6회 · 관련: 펌프 상사법칙·운전점, 수격작용, 서징, 팽창탱크·압력계획, 급탕 순환</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 펌프의 유효흡입수두(NPSHav)와 필요흡입수두(NPSHre)를 설명하고, 공동현상이 발생하지 않기 위한 조건을 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 펌프에서 발생하는 공동현상(Cavitation)의 발생원리와 피해를 설명하고, NPSH에 의한 판정방법과 계획·설계·운전 단계별 방지대책에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>공동현상이란 펌프 흡입측(임펠러 입구) 액체의 <b>정압이 그 수온의 포화증기압 이하</b>로 떨어져 증기 기포가 생기고, 이 기포가 고압부로 이동해 <b>급격히 붕괴</b>하면서 소음·진동·침식·양정 저하를 일으키는 현상이다. 판정은 시스템이 주는 <b>NPSHav</b>와 펌프가 요구하는 <b>NPSHre</b>를 비교하며, 흡입조건(높이·손실)과 <b>수온(증기압)</b> 관리가 핵심이다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 발생원리와 피해</b></p>
+<ol><li>흡입관 마찰·흡상 높이·임펠러 입구 유속 증가로 압력 강하 → P ≤ P<sub>v</sub>(T) 에서 국부 비등(기포 발생).</li>
+<li>기포가 임펠러 날개 내부 고압부로 이동 → 순간 붕괴(내파)하며 국부적으로 매우 큰 충격압 발생.</li>
+<li>피해: ① 소음(자갈 굴러가는 소리)·진동 ② 날개 입구 이면 <b>침식(Pitting)</b> ③ 기포가 유로를 막아 <b>양정·유량·효율 급강하</b>(H–Q 곡선 꺾임) ④ 심하면 양수 불능, 축·베어링·씰 손상.</li></ol>
+
+<p><b>2. NPSH에 의한 판정</b></p>
+<table><tr><th style="width:18%">구분</th><th>NPSHav (유효, Available)</th><th>NPSHre (필요, Required)</th></tr>
+<tr><td>의미</td><td>시스템이 펌프 입구에 공급하는 증기압 초과 여유 수두</td><td>펌프가 공동현상 없이 운전하는 데 필요한 최소 수두</td></tr>
+<tr><td>결정 주체</td><td>설계자(설치높이·배관·수온)</td><td>제조사 시험 — 통상 <b>양정 3% 저하점(NPSH3)</b></td></tr>
+<tr><td>식</td><td><b>NPSHav = P<sub>a</sub>/ρg − P<sub>v</sub>/ρg ± H<sub>s</sub> − H<sub>fs</sub></b><br>(압입 +, 흡상 −)</td><td>σ(토마 캐비테이션 계수) = NPSHre / H<br>흡입비속도 S = N√Q / NPSHre<sup>3/4</sup></td></tr>
+<tr><td>유량 증가 시</td><td>흡입손실 ∝ Q² → <b>감소</b></td><td>입구 유속 증가 → <b>증가</b></td></tr></table>
+<p>판정: <b>NPSHav ≥ 1.3 × NPSHre</b>(국내 실무·수험 관용값). ANSI/HI 9.6.1은 용도·흡입에너지에 따라 여유비 약 1.1~2.5를 권장한다(최신 규격 확인). 두 곡선의 교점 이상 유량에서는 공동현상이 발생한다(그림 2).</p>
+
+<div class="fig"><img src="014/fig1.png"><div class="cap">그림 1 — 흡상 4 m는 20℃에서도 NPSHav 5.11 m로 NPSHre(5.5 m)에 미달, 80℃에서는 증기압 수두 4.98 m 때문에 0.66 m로 급감 → 같은 80℃라도 3 m 압입으로 바꾸면 7.66 m 확보.</div></div>
+
+<p><b>3. 흡상 vs 압입 및 유사현상 비교</b></p>
+<table><tr><th style="width:16%">구분</th><th>흡상(Suction lift)</th><th>압입(Flooded suction)</th></tr>
+<tr><td>H<sub>s</sub> 부호</td><td>− (수면이 펌프보다 낮음)</td><td>+ (수면이 펌프보다 높음)</td></tr>
+<tr><td>이론 한계</td><td>상온 물 대기압 수두 약 10.33 m(수주평형) − 증기압·손실 → 실제 흡상은 약 6~7 m 이하</td><td>제한 거의 없음</td></tr>
+<tr><td>부속</td><td>풋밸브·마중물(프라이밍) 필요</td><td>흡입측 게이트밸브(전개 사용)</td></tr>
+<tr><td>적용</td><td>지하 저수조→소규모 급수(지양)</td><td>냉온수·급탕·고온수 펌프는 <b>원칙적으로 압입</b></td></tr></table>
+<table><tr><th style="width:16%">구분</th><th>공동현상</th><th>수격작용</th><th>서징(Surging)</th></tr>
+<tr><td>원인</td><td>흡입측 P ≤ P<sub>v</sub></td><td>유속 급변(밸브 급폐·펌프 급정지)</td><td>H–Q 우상향 구간 운전 + 공기·수조 용량</td></tr>
+<tr><td>현상</td><td>소음·침식·양정저하</td><td>압력파 충격·배관 파손</td><td>주기적 압력·유량 맥동</td></tr>
+<tr><td>대책</td><td>NPSHav 확보</td><td>완폐 체크밸브·수격흡수기·서지탱크</td><td>우하향 특성 펌프·바이패스</td></tr></table>
+
+<div class="fig"><img src="014/fig2.png" style="width:88%"><div class="cap">그림 2 — 저항 감소로 운전점이 A(100)→B(118 m³/h)로 이동하면 NPSHre는 커지고 NPSHav는 작아져 여유비 1.05로 붕괴 직전. 수온 60℃에서는 104 m³/h에서 이미 NPSHav = NPSHre.</div></div>
+
+<p><b>4. 단계별 방지대책</b></p>
+<table><tr><th style="width:12%">단계</th><th>대책 (NPSHav↑ 또는 NPSHre↓)</th></tr>
+<tr><td>계획</td><td>펌프를 수조 수면보다 <b>낮게(압입)</b> 배치, 흡입 실양정 최소화 / 고온수는 냉각 후 흡입 또는 가압 / 밀폐계는 <b>팽창탱크 접속점을 펌프 흡입측</b>에 두어 흡입측 압력 유지 / 고지대·대기압 저하 고려</td></tr>
+<tr><td>설계</td><td>흡입관 <b>관경 확대·단축</b>, 굴곡·밸브 최소, 흡입유속 약 1~1.5 m/s 이하(설계 관례), <b>편심 리듀서(상면 수평)</b>, 스트레이너 여과면적 충분 / 저속(저회전수)·<b>양흡입</b> 펌프, 인듀서 부착, 입형·수중펌프 / 유량 과대 여유선정 금지(운전점 우측 이동 방지)</td></tr>
+<tr><td>운전</td><td>토출밸브 과개방 금지(과대유량), <b>흡입측 밸브로 유량조절 금지</b>, 스트레이너 정기 청소, 인버터로 운전점 유지, 수온·수위 감시, 병렬펌프 단독운전 시 과유량 검토</td></tr></table>
+<div class="fig"><img src="014/fig3.png" style="width:86%"><div class="cap">그림 3 — 수온 60℃를 넘으면 증기압이 급증해 NPSHav가 급락한다. 80℃ 이상 고온수는 압입 2~5 m 이상과 가압(밀폐계)이 사실상 필수.</div></div>
+
+<h3>Ⅲ. 결론</h3>
+<p>공동현상은 펌프 자체보다 <b>흡입 계통 설계와 운전점</b>의 문제인 경우가 대부분이다. 설계 시 최대 유량·최고 수온 조건에서 NPSHav ≥ 1.3 NPSHre를 검증하고, 감압밸브·오리피스 후단, 고온수·급탕 환수측처럼 <b>펌프 외 부위에서도 국부 공동현상</b>이 생길 수 있으므로 압력계획(팽창탱크 위치, 정압 유지)과 함께 검토해야 한다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 냉온수·급탕 순환펌프에서 자갈 소리와 토출압 헌팅이 있으면 <b>흡입측 압력계</b>로 NPSHav를 역산한다. 예) 흡입 게이지압 −30 kPa(절대 71.3 kPa), 수온 60℃(P<sub>v</sub> 19.9 kPa, ρ 983), 흡입유속 2 m/s → NPSHav ≈ (71.3−19.9)/(983×9.81)×1000 + 0.20 ≈ <b>5.5 m</b> → 제조사 NPSHre와 비교. 원인은 ① 스트레이너 막힘 ② 팽창탱크가 토출측에 접속 ③ 토출밸브 과개방에 의한 과유량 순으로 확인하고, 청소·접속점 변경·인버터 운전점 조정을 개선안으로 제시한다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>흡상·압입 계통도 + NPSHav 수지</b>(그림 1): 수면·펌프 중심선·H<sub>s</sub>·H<sub>fs</sub> 표기, 대기압 수두에서 증기압·흡상·손실을 빼는 막대.</li>
+<li><b>NPSHav–NPSHre 교점 선도</b>(그림 2): 유량 증가 시 두 곡선 교차 → 공동현상 영역 빗금, 1.3배 여유선.</li>
+<li><b>수온별 NPSHav 곡선</b>(그림 3): 고온수일수록 압입 필요함을 강조.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>P ≤ P<sub>v</sub>(포화증기압)</span><span>기포 붕괴·침식(Pitting)</span><span>NPSHav = P<sub>a</sub>/ρg − P<sub>v</sub>/ρg ± H<sub>s</sub> − H<sub>fs</sub></span><span>NPSHre(NPSH3, 양정 3% 저하)</span><span>NPSHav ≥ 1.3 NPSHre</span><span>토마 캐비테이션 계수 σ</span><span>흡입비속도 S</span><span>수주평형 10.33 m</span><span>흡입양정·흡입관 손실</span><span>압입 설치·양흡입·인듀서</span><span>과대유량(운전점 우측 이동)</span><span>팽창탱크 흡입측 접속</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: 공동현상은 흡입측 정압이 포화증기압 이하로 낮아져 기포가 생기고 고압부에서 붕괴하는 현상(소음·진동·침식·양정저하).</li>
+<li>NPSHav: 시스템이 주는 유효흡입수두 = P<sub>a</sub>/ρg − P<sub>v</sub>/ρg ± H<sub>s</sub> − H<sub>fs</sub>, 유량 증가 시 감소.</li>
+<li>NPSHre: 펌프 고유의 필요흡입수두(양정 3% 저하점), 유량 증가 시 증가, 제조사 제시.</li>
+<li>조건: NPSHav ≥ 1.3 NPSHre 이면 안전(두 곡선 교점 이상 유량에서 발생).</li>
+<li>대책: 압입 설치·흡입관 대구경 단축·수온 저하·저속/양흡입 펌프·과대유량 방지·흡입측 유량조절 금지.</li>
+<li>의견: 최대유량·최고수온 조건으로 검토하고, 고온수 계통은 팽창탱크 흡입측 접속으로 압력을 유지해야 한다.</li></ol>
+
+<p class="small">※ 그림 1·3: 대기압 101.325 kPa 개방 수조, 물의 포화증기압·밀도는 CoolProp(IAPWS) 실제 물성, 흡입관 손실 1.0 m. 그림 2: 펌프 H = 42 − 0.001Q², 시스템 H = 15 + 0.0017Q²(저항 감소 시 0.00095Q²), NPSHre = 2.0 + 0.00035Q², 흡상 1.5 m·흡입손실 1.0 m @100 m³/h(∝Q²)의 예시 곡선. 여유비 기준은 시험 전 최신 규격(ANSI/HI 9.6.1 등)으로 확인하세요.<br>내일 주제: [15/98] 건설공사 환경관리·환경관리비</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

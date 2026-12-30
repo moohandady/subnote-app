@@ -1,0 +1,107 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[69/98] 지열 히트펌프·지중열교환기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/069.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 69 / 98 · A등급 · 에너지·친환경</span>
+<h1>지열 히트펌프 · 지중열교환기</h1>
+<div class="meta">출제 13회(101~140회) · 최근 4년(2023~) 2회 · 관련: 히트펌프 원리·4방밸브(2), 신재생에너지(6), COP·EER(48), 에너지절약 방안(67)</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 지열 히트펌프 시스템의 열응답시험(TRT: Thermal Response Test)의 목적, 시험방법 및 산출 항목에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 지열 히트펌프 시스템에서 지중열교환기의 종류(밀폐형·개방형)별 특징을 비교하고, 설계·시공 시 고려사항(그라우팅, 열응답시험, 장기 열평형 포함)과 주요 하자 원인 및 대책에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>지열 히트펌프(GSHP)는 지하 약 10~15 m 이하에서 연중 거의 일정(약 15℃ 내외)한 <b>지중 항온성</b>을 이용해, 겨울에는 땅에서 열을 흡수(열원)하고 여름에는 땅으로 열을 방출(열침)하는 신재생에너지 냉난방 시스템이다. 공기열원 대비 열원 온도가 안정되어 <b>COP가 높고 착상·제상이 없으나</b>, 초기 천공비가 크고 땅속 설비는 사후 보수가 거의 불가능하므로 <b>시공 품질과 장기 열평형 관리</b>가 성패를 좌우한다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 원리 — 지중온도의 항온성(그림 1)</b></p>
+<ul><li>지표 온도의 연간 변동은 깊이에 따라 지수적으로 감쇠(감쇠깊이 d=√(αP/π))하고 위상이 지연된다 → 약 10 m 이하에서는 변동이 ±0.3℃ 이하로 사실상 항온.</li>
+<li>그 아래는 지온경사(약 2~3℃/100 m)로 완만히 상승 → 150~200 m 천공 시 평균 지중온도는 대략 15~18℃ 수준(지역·지질별 상이).</li>
+<li>시스템 구성: <b>지중열교환기(U-튜브·그라우트) → 헤더·순환펌프·팽창탱크 → 물-물(또는 물-공기) 히트펌프 → 축열조 → 부하측(FCU·바닥난방)</b>(그림 2).</li></ul>
+<div class="fig"><img src="069/fig1.png"><div class="cap">그림 1 — Kusuda–Achenbach 식 T(z,t)=T<sub>m</sub>−A<sub>s</sub>e<sup>−z/d</sup>cos[2π(t−t<sub>0</sub>)/365 − z/d], T<sub>m</sub> 14.5℃, A<sub>s</sub> 13℃, α 0.065 m²/day(→ d 2.75 m), 지온경사 2.5℃/100 m 가정의 계산값.</div></div>
+<div class="fig"><img src="069/fig2.png"><div class="cap">그림 2 — 수직밀폐형 지열 시스템(난방 운전). 주황: 지중에서 가열되어 HP로 가는 순환수(EWT), 청색: HP에서 열을 빼앗겨 지중으로 가는 순환수, 적색: 부하측 공급온수. 온도는 예시값.</div></div>
+
+<p><b>2. 지중열교환기 종류·비교</b></p>
+<table><tr><th style="width:13%">구분</th><th>수직밀폐형(U-튜브)</th><th>수평밀폐형·에너지파일</th><th>개방형(SCW·양수주입)</th></tr>
+<tr><td>구조</td><td>Ø150 mm 내외 보어홀 150~200 m 천공, PE U-튜브 삽입 후 그라우팅</td><td>깊이 1.2~2 m 트렌치에 관 매설 / 기초파일 내 열교환관 일체화</td><td>지하수를 직접 양수해 열교환 후 재주입(SCW: 300~500 m 단일공 순환, 일부 블리딩)</td></tr>
+<tr><td>순환유체</td><td>부동액 혼합수(폐회로)</td><td>부동액 혼합수</td><td>지하수(개회로)</td></tr>
+<tr><td>효율</td><td>안정·중간</td><td>지표 영향 받아 변동 큼</td><td><b>가장 높음</b>(대류 열전달)</td></tr>
+<tr><td>부지</td><td>좁은 부지 가능</td><td>넓은 부지 필요 / 기초와 겸용</td><td>공 수 적음</td></tr>
+<tr><td>유의사항</td><td>그라우팅 품질, 공간 열간섭, 사후 보수 불가</td><td>동결·건조, 구조 협의</td><td>수량·수질(스케일·철박테리아), 지하수 허가, 지반침하</td></tr></table>
+
+<p><b>3. 설계·시공 고려사항</b></p>
+<table><tr><th style="width:17%">항목</th><th>핵심 내용</th></tr>
+<tr><td>열응답시험(TRT, 그림 3a)</td><td>시험공에 일정 열량(예: 50 W/m)을 연속 투입하며 입·출구 평균 유체온도를 기록 → 선형열원 이론으로 <b>유효열전도도 k=q/(4π·기울기)</b>, 보어홀 열저항 R<sub>b</sub>, 초기 지중온도 T<sub>0</sub> 산정 → 천공 길이 결정. 시험시간은 통상 48시간 이상(최신 지침 확인). 설비 용량이 일정 규모 이상이면 시험 의무(최신 고시 확인).</td></tr>
+<tr><td>그라우팅</td><td>① <b>지하수 오염 방지(지표수 유입 차단)</b> ② U-튜브와 지반 사이 열전달 확보 ③ 공벽 붕괴 방지. 벤토나이트계에 규사 등 첨가해 열전도도 향상, 트레미관으로 하부부터 공극 없이 충전.</td></tr>
+<tr><td>천공·배치</td><td>공간 이격(통상 약 5~6 m 이상)으로 열간섭 방지, 지질주상도·지하수위 확인, 이수(泥水) 처리 등 환경관리.</td></tr>
+<tr><td>배관·헤더</td><td>PE관 열융착 접합, 매설 전 <b>압력시험·플러싱·공기빼기</b>, 역환수(리버스리턴) 또는 밸런싱밸브로 공별 유량 균등, 헤더 피트는 점검 가능하게.</td></tr>
+<tr><td>순환수</td><td>동결 방지용 부동액은 환경 무해 제품 사용(종류·농도 기준은 최신 지침 확인), 유량은 히트펌프 정격 유량 확보.</td></tr>
+<tr><td>장기 열평형</td><td>연간 냉방 방열량 ≫ 난방 채열량이면 지중온도가 해마다 상승(반대도 동일) → 효율 저하. 부하 불균형 시 <b>하이브리드(냉각탑·보조열원)</b>, 축열조 병용.</td></tr>
+<tr><td>히트펌프</td><td>KS B 8292(물-물)·8293(물-공기)·8294(물-공기 멀티) 인증 제품 적용, 용량 과대 선정 금지(단속운전↓).</td></tr></table>
+<div class="fig"><img src="069/fig3.png"><div class="cap">그림 3 — (a) 선형열원식 T<sub>f</sub>=T<sub>0</sub>+qR<sub>b</sub>+q/(4πk)·E<sub>1</sub>(r<sub>b</sub>²/4αt)로 만든 모의 TRT(q 50 W/m, k 2.4, α 1.0×10<sup>−6</sup> m²/s, r<sub>b</sub> 75 mm, R<sub>b</sub> 0.10 m·K/W, T<sub>0</sub> 15.5℃) → 기울기로 k 2.43 W/m·K 역산. (b) R410A CoolProp 물성, 응축 45℃·과열/과냉 5K·단열효율 0.70. 외기 −10℃에서 지열 4.24 vs 공기열 2.98.</div></div>
+
+<p><b>4. 주요 하자 원인 및 대책</b></p>
+<table><tr><th style="width:24%">하자 현상</th><th>원인</th><th>대책</th></tr>
+<tr><td>순환수 감소·부동액 누출</td><td>U-튜브 꺾임·파손, 융착 불량, 되메움 시 손상</td><td>삽입 전·후·매설 후 단계별 압력시험, 공별 차단밸브·유량계 설치</td></tr>
+<tr><td>설계 대비 성능 미달</td><td>그라우팅 공극·에어포켓, TRT 미실시로 천공 길이 부족</td><td>트레미 그라우팅, TRT 기반 설계, 시공 기록(천공 깊이·그라우트량) 관리</td></tr>
+<tr><td>해마다 EWT 상승/하강</td><td>냉·난방 부하 불균형, 열간섭</td><td>하이브리드 냉각탑·보조보일러, 공 간격 확보, 운전 데이터 모니터링</td></tr>
+<tr><td>공별 온도 편차</td><td>헤더 밸런싱 불량, 공기 정체</td><td>역환수·밸런싱, 자동 에어벤트, 플러싱</td></tr>
+<tr><td>개방형 수량 저하</td><td>스케일·철박테리아, 공벽 붕괴</td><td>수질 분석, 정기 세정, 블리딩 수 처리 계획</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>지열 히트펌프는 안정된 지중온도 덕분에 공기열원보다 효율이 높은 대표적 건물용 재생에너지 설비이나, 땅속 설비는 <b>한 번 묻으면 고칠 수 없다</b>. 따라서 TRT 기반의 정량 설계, 오염 방지·열전달을 위한 그라우팅 품질, 단계별 압력시험, 그리고 준공 후 EWT·유량 모니터링을 통한 <b>장기 열평형 관리</b>가 함께 이루어져야 한다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 시 지열설비는 히트펌프 운전 데이터만 보지 말고 <b>지열측 입·출구 온도차(EWT–LWT)와 순환유량</b>을 함께 확인한다. 냉방기 EWT가 해마다 상승하는 현장은 열평형 붕괴, 공별 헤더 온도가 크게 다르면 밸런싱 불량·공기 정체, 팽창탱크 압력이 계속 떨어지면 지중 누설을 의심한다. 점검표에 "연도별 동월 EWT 추이"를 넣으면 원인–대책형 결론이 된다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>깊이별 지중온도 분포</b>(그림 1): 계절별 곡선이 깊이 10 m 이하에서 한 점으로 수렴, 지온경사 표시.</li>
+<li><b>수직밀폐형 계통도 + 보어홀 단면</b>(그림 2): U-튜브·그라우트·헤더·순환펌프·팽창탱크·HP·축열조, 공급/환수 색 구분.</li>
+<li><b>TRT 해석 선도</b>(그림 3a): 평균유체온도–ln(t) 직선 기울기 → k 산정.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>지중 항온성(약 15℃)</span><span>수직밀폐형 U-튜브 150~200 m</span><span>개방형 SCW·블리딩</span><span>그라우팅(오염방지·열전달)</span><span>열응답시험 TRT</span><span>유효열전도도 k=q/4πm</span><span>보어홀 열저항 R<sub>b</sub></span><span>장기 열평형·하이브리드</span><span>열간섭·공간 이격</span><span>단계별 압력시험·플러싱</span><span>EWT·LWT 모니터링</span><span>KS B 8292~8294</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: TRT는 시험 보어홀에 일정 열량을 연속 투입해 순환수 온도 응답을 측정, 지반 열물성을 현장에서 구하는 시험.</li>
+<li>목적: 지중열교환기 천공 길이·공 수의 정량 설계(과소 → 성능 미달, 과대 → 공사비 증가 방지).</li>
+<li>방법: 시험공 시공·그라우트 양생 후 무가열 순환으로 초기 지중온도 측정 → 정열량(예: 50 W/m 내외) 가열, 통상 48시간 이상(최신 지침 확인) 입·출구 온도·유량 기록.</li>
+<li>해석: 선형열원 이론, 평균유체온도–ln(t) 직선 기울기 m → k = q/(4πm), 절편에서 R<sub>b</sub> 산정(초기 비정상 구간 제외).</li>
+<li>산출 항목: 초기 지중온도 T<sub>0</sub>, 유효열전도도 k, 보어홀 열저항 R<sub>b</sub>.</li>
+<li>유의: 열량 변동·외기 영향 최소화(배관 보온), 결과로 장기 열평형 시뮬레이션까지 검토.</li></ol>
+
+<p class="small">※ 그림 1: Kusuda–Achenbach 식, T<sub>m</sub> 14.5℃·A<sub>s</sub> 13℃·α 0.065 m²/day·지온경사 2.5℃/100 m 가정. 그림 2: 개념 계통도, 깊이 방향 축척 축소, 온도는 예시값. 그림 3(a): 선형열원식 모의 데이터(노이즈 σ 0.04 K), (b): R410A CoolProp 실제 물성, 지열 EWT는 외기 10℃→12℃, −15℃→6℃ 선형 가정. 법령·지침 기준값(TRT 대상·시간, 부동액, 공 간격 등)은 시험 전 「신·재생에너지 설비의 지원 등에 관한 지침」 최신본으로 확인하세요.<br>내일 주제: [70/98] BEMS·EMS·FMS</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

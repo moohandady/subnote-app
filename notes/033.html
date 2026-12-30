@@ -1,0 +1,115 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[33/98] 가스설비·도시가스</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/033.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 33 / 98 · A등급 · 위생·급배수·가스</span>
+<h1>가스설비 · 도시가스</h1>
+<div class="meta">출제 16회(101~140회) · 최근 4년(2023~) 4회 · 관련: 연도·연소·인화점, 기계설비 기술기준, 내진설계, 안전관리</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 고층건물 도시가스 입상배관에서 발생하는 압력변화의 원인과 대책에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 도시가스의 압력별 분류와 공급방식을 설명하고, 건축물 가스배관의 관경 산정방법(폴·콕스 공식), 고층건물 입상관 압력변화 대책, 가스계량기·배관의 설치기준 및 안전장치에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>도시가스는 LNG를 기화·부취하여 배관으로 공급하는 연료로, 주성분 메탄(CH<sub>4</sub>)이며 <b>공기보다 가벼워(비중 약 0.62) 누출 시 상부에 체류</b>한다. 건축물 가스설비는 「도시가스사업법」 및 KGS 코드(사용시설 FU551 등)에 따라 압력 단계·관경·이격거리·안전장치를 확보해야 하며, 특히 초고층에서는 <b>입상관 위치수두에 의한 압력상승</b>이 핵심 설계 쟁점이다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 압력별 분류(도시가스, 게이지압)</b></p>
+<table><tr><th style="width:16%">구분</th><th>압력 범위</th><th>용도·공급 형태</th></tr>
+<tr><td>고압</td><td>1 MPa 이상</td><td>공급정압기지 → 지구정압기 간 주배관</td></tr>
+<tr><td>중압</td><td>0.1 MPa 이상 ~ 1 MPa 미만</td><td>지역정압기 공급, 대규모 수요처(보일러·GHP·지역난방) 직공급</td></tr>
+<tr><td>저압</td><td>0.1 MPa 미만</td><td>일반 수요가(세대 연소기 사용압력 약 1.0~2.5 kPa, 최신 고시 확인)</td></tr></table>
+<p class="small">※ 액화석유가스(LPG)는 별도 법(액화석유가스법)으로 압력 구분 기준이 다르다(최신 고시 확인).</p>
+
+<p><b>2. 공급방식(그림 3)</b> — 공급정압기지 → (고압) → 지구정압기 → (중압) → 지역정압기 → (저압) → 공급관·차단밸브 → 입상관 → 계량기 → 중간밸브 → 퓨즈콕 → 연소기.</p>
+<table><tr><th style="width:18%">방식</th><th>특징</th><th>적용</th></tr>
+<tr><td>저압 공급</td><td>정압기 불필요, 관경 큼, 공급량 제한</td><td>단독·소규모</td></tr>
+<tr><td>중압 공급 + 단독정압기</td><td>관경 축소, 대용량·장거리 유리, 정압기실 필요</td><td>대단지·대형 업무시설·초고층</td></tr>
+<tr><td>고압 공급</td><td>대량 원거리 수송, 안전관리 엄격</td><td>공급사 주배관</td></tr></table>
+
+<p><b>3. 관경 산정</b></p>
+<ul><li><b>저압 – 폴(Pole)식</b>: Q = K√(D<sup>5</sup>H / SL), K = 0.707 [Q m³/h, D cm, H 허용압력손실 mmH<sub>2</sub>O, L m, S 가스비중]</li>
+<li><b>중·고압 – 콕스(Cox)식</b>: Q = K√{D<sup>5</sup>(P<sub>1</sub><sup>2</sup>−P<sub>2</sub><sup>2</sup>) / SL}, K = 52.31 [P 절대압 kgf/cm²]</li>
+<li>절차: 연소기 소비량 합산 → <b>동시사용률</b> 적용(세대 수 증가 시 감소) → 허용압력손실 배분(저압 약 0.3 kPa 내외 설계 관행) → 관경 선정 → 입상 압력변화 보정.</li></ul>
+<div class="fig"><img src="033/fig2.png" style="width:86%"><div class="cap">그림 2 — 같은 유량이라도 배관이 길수록 관경을 키워야 한다. D<sup>5</sup>에 비례하므로 한 단계 관경 상향 효과가 크다.</div></div>
+
+<p><b>4. 입상관 압력변화(그림 1)</b> — <b>ΔP = 1.293(1 − S)·H [mmH<sub>2</sub>O]</b> (1.293: 공기 밀도 kg/m³)</p>
+<ul><li>LNG(S≈0.62): 높이 1 m당 약 0.49 mmH<sub>2</sub>O(≈4.8 Pa) <b>상승</b> → 100 m에서 약 0.47 kPa 상승, 연소기 과압·불완전연소·역화(리프팅) 위험.</li>
+<li>LPG(S≈1.5): 반대로 <b>강하</b> → 고층부 공급압 부족.</li>
+<li>대책: 일정 높이마다 <b>승압방지장치(세대·층별 정압기)</b>, 중압 입상 후 층별 감압, 저층·고층 공급계통 분리(조닝), 관경 축소로 마찰손실과 상쇄, 압력 모니터링.</li></ul>
+<div class="fig"><img src="033/fig1.png" style="width:86%"><div class="cap">그림 1 — 지상 공급압 2.0 kPa 기준. LNG는 약 100 m 부근에서 연소기 적정압 상한(예 2.5 kPa)을 넘으므로 승압방지장치가 필요하다.</div></div>
+
+<p><b>5. 설치기준(사용시설, KGS FU551 요지 — 최신 고시 확인)</b></p>
+<table><tr><th style="width:22%">항목</th><th>기준(대표값)</th></tr>
+<tr><td>가스계량기</td><td>바닥에서 1.6~2 m 이내(격납상자·기계실 등 예외), 화기와 2 m 이상 우회거리, 환기 양호한 장소</td></tr>
+<tr><td>계량기·배관 이격</td><td>전기계량기·전기개폐기 60 cm 이상, 전기점멸기·접속기·단열조치 없는 굴뚝 30 cm 이상, 절연조치 없는 전선 15 cm 이상</td></tr>
+<tr><td>배관 고정</td><td>관경 13 mm 미만 1 m, 13~33 mm 2 m, 33 mm 이상 3 m마다 고정</td></tr>
+<tr><td>도색·표시</td><td>지상 노출 황색, 지하 저압 황색·중압 이상 적색, 사용가스명·압력·흐름방향 표시</td></tr>
+<tr><td>매설·관통</td><td>공동주택 부지 내 0.6 m 이상 매설, 건물 관통부 보호관·슬리브, 기초 밑 매설 금지</td></tr>
+<tr><td>가스누출경보기</td><td>LNG(공기보다 가벼움): 연소기 수평 8 m 이내·<b>천장 30 cm 이내</b> / LPG: 4 m 이내·바닥 30 cm 이내</td></tr>
+<tr><td>안전장치</td><td>퓨즈콕(과류차단), 마이콤미터(유량 이상·지진 감지 차단), 자동차단밸브 연동, 초고층·대형건물 긴급차단장치·내진 신축이음(최신 고시 확인)</td></tr></table>
+
+<p><b>6. 문제점 및 대책</b></p>
+<table><tr><th style="width:22%">문제점</th><th>대책</th></tr>
+<tr><td>고층 압력상승·연소불량</td><td>층별 정압기, 공급 조닝, 연소기 공급압 실측 관리</td></tr>
+<tr><td>지진·부등침하 배관 파손</td><td>건물 인입부 신축이음(플렉시블), 내진 지지, 감진 차단</td></tr>
+<tr><td>누출·체류</td><td>LNG 감지기 상부 설치, 환기구 상부 배치, 밀폐 PIT 금지·강제환기</td></tr>
+<tr><td>부식(매설·습윤부)</td><td>PE관(매설), 피복강관·전기방식, 노출부 도장 관리</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>가스설비는 <b>압력계획(공급압·입상 압력변화) → 관경(폴·콕스) → 이격·안전장치</b>가 하나의 체계로 맞물려야 한다. 초고층·대형 건축물이 늘어나는 만큼 승압방지·내진·긴급차단을 설계단계에서 반영하고, 운영단계에서는 가스사와의 정기검사와 연동해 누출·부식 관리를 지속해야 한다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 시 보일러실·기계실 가스배관에서 ① 도색 박리·부식, ② 전기 분전반과의 이격 부족, ③ 감지기가 바닥 가까이(LPG 기준) 잘못 설치된 사례를 자주 본다. LNG 감지기 위치(천장 30 cm 이내)와 차단밸브 연동 동작을 시험해 기록하고, 개선안을 사진·기준 조항과 함께 제시하면 실무형 결론이 된다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>입상관 압력변화도</b>(그림 1): 높이–압력 직선, LNG 상승/LPG 강하, 승압방지장치 위치.</li>
+<li><b>폴식 관경선도</b>(그림 2) 또는 공식만 정확히 기재.</li>
+<li><b>공급계통도</b>(그림 3): 고압·중압·저압 색 구분, 정압기·밸브·계량기·퓨즈콕·감지기 위치.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>저압 0.1 MPa 미만 / 중압 / 고압 1 MPa 이상</span><span>정압기(지구·지역·단독)</span><span>폴(Pole)식 K=0.707</span><span>콕스(Cox)식</span><span>ΔP = 1.293(1−S)H</span><span>승압방지장치</span><span>동시사용률</span><span>LNG 비중 0.62 → 감지기 천장측</span><span>부취제</span><span>도색 황색(저압)·적색(중압↑)</span><span>계량기 1.6~2 m·전기계량기 60 cm</span><span>퓨즈콕·마이콤미터·긴급차단</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>원인: 가스와 공기의 밀도차에 의한 위치수두, ΔP = 1.293(1−S)H [mmH<sub>2</sub>O].</li>
+<li>LNG(S≈0.62)는 높이 1 m당 약 0.49 mmH<sub>2</sub>O 상승, LPG(S≈1.5)는 강하.</li>
+<li>영향: 고층부 과압 → 불완전연소·리프팅·CO 발생, 기구 손상.</li>
+<li>대책①: 일정 높이마다 승압방지장치(층별·세대별 정압기) 설치.</li>
+<li>대책②: 중압 입상 후 감압, 저·고층 공급 조닝, 관경 조정으로 마찰손실 상쇄.</li>
+<li>의견: 설계 시 입상 압력계산서 작성, 운영 시 최상층 연소기 공급압 실측 확인.</li></ol>
+
+<p class="small">※ 그림 1: 지상 공급압 2.0 kPa, 공기 1.293 kg/m³, LNG S=0.62, 프로판 S=1.52, 마찰손실 무시한 정압 계산, 적정압 범위는 예시. 그림 2: 폴식 K=0.707, 허용압력손실 H=30 mmH<sub>2</sub>O, S=0.62. 그림 3은 개념 계통도. 법령·KGS 기준값은 시험 전 최신 고시로 확인하세요.<br>내일 주제: [34/98] 덕트 정압·동압·전압 측정</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

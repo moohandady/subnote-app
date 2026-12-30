@@ -1,0 +1,109 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[46/98] BIM</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/046.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 46 / 98 · A등급 · 시공·사업관리·법규</span>
+<h1>BIM (Building Information Modeling)</h1>
+<div class="meta">출제 9회(101~140회) · 최근 4년(2023~) 4회 · 관련: 설계 일반·공간계획, 유지관리를 고려한 설계, BEMS·FMS, 커미셔닝, 건설사업관리(CM)</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> BIM(Building Information Modeling)의 정의와 모델 상세수준(LOD)에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 건축기계설비 분야에서 BIM의 단계별(설계·시공·유지관리) 활용방안을 설명하고, 「건설산업 BIM 기본지침」에 따른 BIM 수행체계, 설비 간섭검토 절차 및 BIM 활성화를 위한 장애요인과 개선방안에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>BIM이란 건축물의 <b>3차원 형상정보에 재료·성능·용량·비용·일정 등 속성정보를 결합</b>한 디지털 모델을 기획부터 유지관리까지 <b>생애주기 전반에 걸쳐 작성·공유·활용</b>하는 프로세스다. 기계설비는 천장 내·샤프트·기계실에서 건축·구조·전기와 가장 많이 부딪히는 공종이므로 <b>간섭검토·물량산출·유지관리 정보 인계</b>에서 효과가 가장 크다. 정부는 「스마트 건설 활성화 방안」(2022)에서 공공공사 BIM 단계적 의무화(대형 공사부터 확대, 2030년 전면 도입 목표)를 발표했고, 「건설산업 BIM 기본지침」(2020)·시행지침으로 수행체계를 정했다(적용 대상·시기는 최신 고시 확인).</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. BIM의 원리 — 정보의 전단계 집중(그림 1)</b></p>
+<ul><li>설계변경의 <b>영향력은 초기에 크고 비용은 후기에 크다</b>(MacLeamy 곡선). 2D 업무는 실시설계·시공 단계에 노력이 몰리지만, BIM은 계획·기본설계로 노력을 앞당겨(Front-loading) 오류를 저비용 단계에서 해결한다.</li>
+<li>단일 모델(Single Source of Truth)에서 도면·물량·일정이 자동 연동 → 도면 간 불일치 감소.</li>
+<li>개방형 표준 <b>IFC</b>(ISO 16739)로 S/W 간 교환, 유지관리 인계는 <b>COBie</b> 형식 활용.</li></ul>
+<div class="fig"><img src="046/fig1.png" style="width:86%"><div class="cap">그림 1 — 개념 곡선(정량값 아님). BIM은 노력 정점을 설계 초기로 옮겨 변경비용이 낮은 시점에 의사결정을 끝낸다.</div></div>
+
+<p><b>2. 단계별 활용(설비 중심)</b></p>
+<table><tr><th style="width:13%">단계</th><th>주요 활용</th><th>기계설비 효과</th></tr>
+<tr><td>설계</td><td>3D 설계·간섭검토, 에너지·CFD 해석 연계, 물량산출(5D)</td><td>천장고·샤프트 크기 사전 확정, 부하·기류 해석, 장비 반입로 검토</td></tr>
+<tr><td>시공</td><td>시공상세(Shop) 모델, 4D 공정 시뮬레이션, 프리패브·모듈 제작, 현장 AR 검측</td><td>배관 프리패브(PIT·기계실), 슬리브·인서트 위치 사전 확정, 재시공 감소</td></tr>
+<tr><td>유지관리</td><td>As-Built 모델, 자산정보(제조사·용량·보증기간) 연계, FM·BEMS·디지털트윈</td><td>성능점검 이력·장비대장 연계, 고장 위치 즉시 파악, 교체주기 관리</td></tr></table>
+
+<p><b>3. BIM 수행체계(「건설산업 BIM 기본지침」 기반, 그림 3)</b></p>
+<table><tr><th style="width:22%">구분</th><th>내용</th></tr>
+<tr><td>BIM 과업지시서(EIR)</td><td>발주자가 적용 범위·목적·상세수준·납품물을 제시</td></tr>
+<tr><td>BIM 수행계획서(BEP)</td><td>수급인이 조직·역할, S/W·파일 규칙, 모델 분할, 협업·품질관리 방법을 작성 → 발주자 승인</td></tr>
+<tr><td>정보 상세수준</td><td>LOD 100(개략)→200→300(실시설계)→400(제작·설치)→500(준공 실측)으로 단계별 확대. 국내 지침은 '<b>BIM 상세수준(BIL)</b>' 체계를 사용하므로 시험에서는 LOD·BIL을 병기 (최신 지침 확인)</td></tr>
+<tr><td>품질관리</td><td>물리정보(형상·간섭) + 논리정보(속성·분류체계) + 데이터 품질 검토, 성과품은 IFC·원본 동시 납품</td></tr>
+<tr><td>협업환경</td><td>공통데이터환경(CDE)에서 모델·이슈(BCF) 공유, 정기 조정회의</td></tr></table>
+
+<p><b>4. 설비 간섭검토 절차(그림 2)</b></p>
+<ol><li>공종별 모델 통합(건축·구조·기계·전기·소방) → 간섭 규칙 설정(우선순위: <b>중력배수관·대형덕트 &gt; 소방·냉온수관 &gt; 전기 트레이</b>).</li>
+<li><b>Hard Clash</b>(물리적 겹침)와 <b>Soft Clash</b>(유지보수·보온·단열 두께·점검 이격 부족) 검출.</li>
+<li>조정회의에서 해결안 결정(덕트 편평화·경로 변경, 보 슬리브 구조검토, 천장고 조정) → 모델 수정 → 재검토, 이슈 대장 관리.</li>
+<li>확정 모델로 시공도·슬리브도 작성, 시공 중 레이저스캔으로 As-Built 검증.</li></ol>
+<div class="fig"><img src="046/fig2.png"><div class="cap">그림 2 — 1,000×450 덕트를 동일 단면적(0.45㎡)의 1,500×300으로 편평화해 보 하부로 통과(종횡비 5, 압력손실 증가분은 검토 필요). 덕트 보온 두께·행거·점검공간까지 포함해 Soft Clash를 판정해야 한다.</div></div>
+
+<p><b>5. 문제점과 개선방안</b></p>
+<table><tr><th style="width:24%">장애요인</th><th>개선방안</th></tr>
+<tr><td>BIM 대가·인력 부족, 2D 도면 병행(이중업무)</td><td>BIM 대가기준 현실화, BIM 성과품을 법정 설계도서로 인정 확대, 전문인력 양성</td></tr>
+<tr><td>S/W 호환·데이터 손실</td><td>IFC·KBIMS 분류체계 적용, 납품 전 데이터 품질 검증</td></tr>
+<tr><td>설비 모델 상세 부족(보온·지지대·밸브 조작공간 누락)</td><td>설비용 LOD 요구사항 명시, Soft Clash 규칙(보온두께·점검이격) 표준화</td></tr>
+<tr><td>준공 후 모델 미활용(As-Built 불일치)</td><td>준공 모델 검수 의무화, COBie 자산정보 인계, FM·BEMS·성능점검 시스템 연동</td></tr>
+<tr><td>지식재산권·책임 불명확</td><td>계약서에 모델 소유권·사용권·책임범위 명시</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>BIM은 도구가 아니라 <b>정보 중심의 업무 프로세스</b>이며, 기계설비는 간섭검토로 시공 리스크를 줄이고 준공 모델을 유지관리·성능점검과 연결할 때 가치가 극대화된다. 공공부문 단계적 의무화에 대응해 설계 단계부터 BEP에 <b>유지관리 정보 요구사항(장비 속성·점검공간)</b>을 포함하고, 준공 모델을 <b>디지털트윈·BEMS</b>로 이어가는 생애주기 관점의 적용이 필요하다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 시 준공도면과 실제 배관 경로·밸브 위치가 달라 점검 대상 장비를 찾는 데 시간이 드는 경우가 많다. 준공 BIM에 장비별 <b>제조사·정격용량·설치일·점검주기</b>를 속성으로 넣고 QR 태그와 연결하면, 성능점검 결과표와 장비대장을 모델 객체에 바로 연동해 노후도 평가·교체계획 수립 근거로 활용할 수 있다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>MacLeamy 곡선</b>(그림 1): 설계변경 영향력(↓)·비용(↑) 교차 + 2D/BIM 노력 분포 이동.</li>
+<li><b>천장 내 간섭 단면도</b>(그림 2): 보·덕트·배관·트레이, Hard/Soft Clash 표시와 조정 후 단면.</li>
+<li><b>BIM 수행 흐름도</b>(그림 3): EIR→BEP→LOD 단계 모델→간섭검토 루프→IFC 납품→FM.</li></ul>
+<div class="fig"><img src="046/fig3.png"><div class="cap">그림 3 — 간섭검토 결과는 조정회의를 거쳐 설계 모델로 되돌아가는 반복(Loop) 구조다. LOD 정의는 BIMForum 기준이며 국내 지침의 BIL 체계와 대응시켜 쓴다.</div></div>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>3D 형상 + 속성정보</span><span>생애주기 정보관리</span><span>LOD 100~500 / BIL</span><span>간섭검토(Hard·Soft Clash)</span><span>IFC(ISO 16739)·COBie</span><span>건설산업 BIM 기본지침</span><span>BIM 과업지시서·수행계획서(BEP)</span><span>4D 공정·5D 물량</span><span>MacLeamy 곡선(Front-loading)</span><span>공통데이터환경(CDE)</span><span>디지털트윈·FM·BEMS 연계</span><span>단계적 의무화(2030 전면)</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: 3D 형상에 재료·성능·비용·일정 등 속성정보를 결합한 모델을 생애주기 동안 작성·공유·활용하는 프로세스.</li>
+<li>특징: 단일 모델 기반 도면·물량 자동 연동, IFC 개방형 표준으로 공종 간 협업, 설계 초기 의사결정(Front-loading).</li>
+<li>LOD: 100(개략 매스) → 200(대략 크기·위치) → 300(정확한 형상·치수) → 400(제작·설치 상세) → 500(준공 실측·속성).</li>
+<li>설비 활용: 간섭검토(Hard·Soft Clash), 샤프트·천장고 확정, 프리패브, 물량산출, 장비정보 인계.</li>
+<li>수행체계: 발주자 과업지시서 → 수급인 BEP 승인 → 단계별 모델·품질검토 → IFC 성과품 납품.</li>
+<li>의견: 준공 모델을 FM·BEMS·성능점검과 연동해야 BIM 투자 효과가 유지관리 단계까지 이어진다.</li></ol>
+
+<p class="small">※ 그림 1은 MacLeamy 곡선의 개념도(로지스틱·정규분포 형태 예시)로 정량값이 아닙니다. 그림 2는 슬래브 t200, 보 400×700, 슬래브 하부~천장 1,200mm, 덕트 1,000×450 → 1,500×300(단면적 0.45㎡ 동일) 가정 단면입니다. 그림 3의 LOD는 BIMForum 정의 기준. BIM 의무화 대상·시기는 시험 전 국토교통부·조달청 최신 지침으로 확인하세요.<br>내일 주제: [47/98] 가습장치·가습방법</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

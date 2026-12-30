@@ -1,0 +1,126 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[계통도 S03/20] 온수 난방 열원 계통(보일러·팽창탱크·헤더)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/S03.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">계통도 노트 S03 / 20 · 서술형 대비</span>
+<h1>온수 난방 열원 계통 (보일러 · 팽창탱크 · 헤더)</h1>
+<div class="meta">관련 서브노트: 성능점검(4), 에너지절약설계기준(7), 부식(10), 펌프 NPSH(14), 마찰손실(22), 자동제어·DDC(30), 가스설비(33), 스케일·수처리(36), 급탕 관경·순환(39), 유지관리를 고려한 설계(40), 연도·연소(55), TAB(57)</div></div>
+
+<h2>이 계통이 나오는 서술형 문제</h2>
+<div class="q"><b>[2~4교시·25점]</b> 업무용 건물 온수 난방 열원 계통(보일러, 1차·2차 펌프, 공급·환수 헤더, 밀폐식 팽창탱크)을 계통도로 나타내고, 구성기기의 역할, 자동제어 방법(공급수온·대수·차압·압력 제어) 및 설계·운전 시 고려사항을 설명하시오.</div>
+<div class="q"><b>응용 문제</b> 밀폐식 팽창탱크 용량 산정과 설치 위치(무압점) / 개방식 vs 밀폐식 팽창탱크 / 온수 배관의 공기 정체·에어 바인딩 대책 / 콘덴싱 보일러 효율을 높이는 환수온도 조건 / 헤더 간 바이패스와 1차·2차 펌프 분리 / 외기보상 제어·보일러 대수제어 — 모두 아래 계통도 1장으로 답안 뼈대가 나온다.</div>
+
+<h2>① 전체 계통도</h2>
+<div class="fig"><img src="S03/fig1.png"><div class="cap">그림 1 — 온수 난방 열원 계통도(콘덴싱 보일러 500 kW×2, 1차 정유량 펌프 + 2차 변유량 펌프, 헤더 간 차압 바이패스, 격막식 밀폐 팽창탱크). 공급 60℃/환수 50℃, 충전압 0.30 MPa은 설명용 대표값(일반 보일러는 80/60℃ 관용, 프로젝트별 상이). 동그라미 번호는 ② 흐름 설명 순서.</div></div>
+
+<h2>② 흐름 설명 (답안에 그대로 쓰는 문장)</h2>
+<table><tr><th style="width:6%">No</th><th style="width:20%">구간</th><th>흐름과 역할</th></tr>
+<tr><td>1</td><td>보일러 가열</td><td>환수(50℃)가 <b>보일러</b>에서 연소열을 받아 60℃로 가열된다. 보일러 출구 온도(T) 센서로 버너 연소량(비례·On/Off)을 조절하고, 출구에 <b>안전밸브</b>를 두어 과압을 방지한다.</td></tr>
+<tr><td>2</td><td>공급관·공기분리</td><td>보일러 공급관이 합쳐져 <b>공기분리기·자동에어벤트</b>를 지나 공급헤더로 간다. 수온이 높고 압력이 낮은 이 지점에서 용존 공기를 빼내 순환 불량·부식을 막는다.</td></tr>
+<tr><td>3</td><td>공급헤더 → 2차 펌프</td><td><b>공급헤더</b>에서 계통별(공조기 가열코일·FCU/방열기·급탕 열교환기)로 나뉘고, 계통별 <b>2차 펌프(인버터)</b>가 각 부하로 온수를 보낸다.</td></tr>
+<tr><td>4</td><td>부하 방열</td><td>각 부하의 <b>2방 제어밸브</b>가 실온·급기온도에 맞춰 유량을 조절하며 방열한다. 온수는 45~50℃로 식어 환수관으로 돌아온다.</td></tr>
+<tr><td>5</td><td>환수헤더·바이패스</td><td>환수가 <b>환수헤더</b>에 모인다. 부하가 줄어 2차 유량이 감소하면 헤더 간 <b>차압 바이패스밸브</b>가 열려 공급수 일부를 환수측으로 돌려, 보일러 최소 유량과 펌프 차압을 유지한다.</td></tr>
+<tr><td>6</td><td>1차 펌프 → 보일러</td><td><b>1차 펌프</b>가 환수를 보일러별로 정유량 순환시켜 다시 ①로 보낸다(보일러 1대당 펌프 1대 연동).</td></tr>
+<tr><td>7</td><td>팽창탱크·보급수</td><td><b>밀폐식 팽창탱크</b>를 1차 펌프 흡입측(압력 기준점·무압점)에 연결해 수온 상승에 따른 팽창수를 흡수하고 계통 압력을 일정하게 유지한다. 누수 등으로 압력이 내려가면 <b>보급수(감압·역지밸브)</b>가 충전압까지 보충한다.</td></tr></table>
+
+<h2>③ 주요 기기 역할과 설계 대표값</h2>
+<table><tr><th style="width:18%">기기</th><th>역할</th><th style="width:38%">설계 대표값(대표치, 프로젝트별 상이)</th></tr>
+<tr><td>보일러</td><td>온수 생산(열원)</td><td>용량 = 난방부하 + 급탕부하 + 배관손실·예열부하 여유. 대수 분할(2대 이상)로 부분부하 효율·고장 대비. 콘덴싱은 환수 약 55℃ 이하에서 잠열 회수</td></tr>
+<tr><td>1차 펌프</td><td>보일러 정유량 순환</td><td>유량 m = Q/(c·ΔT): 1,000 kW, ΔT 10℃ → 약 86 m³/h. 양정 25 m·효율 0.7 가정 시 축동력 약 8.4 kW</td></tr>
+<tr><td>2차 펌프</td><td>계통별 반송(변유량)</td><td>인버터, 최원단 부하 차압 일정 또는 리셋 제어</td></tr>
+<tr><td>공급·환수 헤더</td><td>계통 분배·집합, 유량 분리</td><td>헤더 관경 ≈ 최대 분기관 단면적 합 기준(관용 약 2배 관경), 분기마다 밸브·온도계·압력계</td></tr>
+<tr><td>밀폐식 팽창탱크</td><td>팽창 흡수·압력 유지·보급</td><td>V<sub>t</sub> = ΔV/(1 − P<sub>0</sub>/P<sub>max</sub>) (절대압). 예압 P<sub>0</sub> ≈ 정수두 + 약 0.03 MPa(최고점 부압 방지), P<sub>max</sub> &lt; 안전밸브 설정압</td></tr>
+<tr><td>안전밸브</td><td>과압 보호</td><td>설정압 ≤ 기기 최고사용압력, 보일러마다 설치(검사대상기기 해당 여부는 에너지이용합리화법 시행규칙 — 최신 고시 확인)</td></tr>
+<tr><td>공기분리기·약품투입기</td><td>공기 제거·수질 관리</td><td>고온·저압 지점(보일러 출구)에 공기분리기, 부식억제제 투입(서브노트 10·36)</td></tr></table>
+<div class="fig"><img src="S03/fig3.png"><div class="cap">그림 2 — 계산 예. (a) 순환수량 = 1,000 kW/(4.19×ΔT): ΔT 10℃ → 86 m³/h, ΔT 20℃ → 43 m³/h(펌프 동력은 약 1/2 이하로). (b) 4℃ 충수 기준 팽창률: 60℃ 1.71%, 70℃ 2.27%, 80℃ 2.90%(밀도표 값). (c) 계통 수량 10 m³, 최고 수온 70℃ → ΔV ≈ 227 L. 정수두 30 m → P<sub>0</sub> = 0.294+0.03 ≈ 0.32 MPa(g), P<sub>max</sub> = 0.45 MPa(g)(안전밸브 0.5 MPa − 여유 0.05) → V<sub>t</sub> = 227/(1 − 0.425/0.551) ≈ 994 L → 1,000 L급 선정.</div></div>
+
+<h2>④ 제어 포인트 (센서 → 제어 대상)</h2>
+<table><tr><th style="width:26%">센서·신호</th><th style="width:28%">제어 대상</th><th>목적·방법</th></tr>
+<tr><td>외기온도(T, OA)</td><td>공급수온 설정값</td><td><b>외기보상 제어</b>: 외기 낮으면 공급수온↑, 높으면↓(예: 외기 −10℃ → 60℃, +15℃ → 40℃ 수준 직선 리셋, 대표값)</td></tr>
+<tr><td>공급헤더 온도(T)</td><td>보일러 버너 연소량</td><td>공급수온 설정 유지(비례 연소·턴다운), 보일러 출구 고온 리밋 차단</td></tr>
+<tr><td>환수온도·부하(열량)</td><td>보일러 <b>대수제어</b></td><td>부하 증가 → 후속 보일러 순차 기동, 감소 → 정지. 리드/래그 교대 운전으로 운전시간 평준화</td></tr>
+<tr><td>헤더 간 차압(ΔP)</td><td>차압 바이패스밸브 / 2차 펌프 인버터</td><td>부하 감소 시 2차 펌프 감속, 최소 유량 이하이면 바이패스 개방 → 보일러 최소 유량 확보</td></tr>
+<tr><td>계통 압력(P, 팽창탱크측)</td><td>보급수 밸브·경보</td><td>충전압 이하 → 보급, 저압·고압 경보(누수·예압 손실 판단)</td></tr>
+<tr><td>부하측 실온·급기온도</td><td>부하별 2방밸브</td><td>PID 유량 제어(공조기 급기온도, FCU 실온, 급탕 저탕온도)</td></tr>
+<tr><td>연동 순서</td><td colspan="2">기동: 2차 펌프 → 1차 펌프 → 유량스위치(흐름 확인) → 보일러 프리퍼지·점화 → 공급수온 제어 개시 / 정지: 버너 정지 → 1차 펌프 후순환(잔열 방출, 수 분) → 펌프 정지. 저수위·과열·저유량은 버너 즉시 차단 인터록.</td></tr></table>
+
+<h2>⑤ 설계·시공 고려사항</h2>
+<table><tr><th style="width:20%">구분</th><th>고려사항</th></tr>
+<tr><td>보일러</td><td>대수 분할·예비율, 콘덴싱은 저온 환수 설계(ΔT 크게), 응축수 중화·배수, 급기·연도 계통(서브노트 55), 유지관리 공간(서브노트 40)</td></tr>
+<tr><td>팽창탱크</td><td>펌프 흡입측(무압점) 연결 → 계통 전체가 양압, 펌프 토출측 연결 금지(흡입측 부압·공동현상). 연결관에 밸브 설치 시 잠금 관리, 동결 방지</td></tr>
+<tr><td>공기 처리</td><td>배관 구배·최고점 에어벤트, 보일러 출구 공기분리기, 최고점에서 정압 확보(예압 + 0.03 MPa 여유)</td></tr>
+<tr><td>헤더·펌프</td><td>1차/2차 분리 시 헤더 간 바이패스 저항 작게(디커플링), 펌프 흡입측 스트레이너·플렉시블·압력계</td></tr>
+<tr><td>열팽창·수질</td><td>신축이음·고정점, 보온, 부식억제제·pH 관리, 이종금속 절연(서브노트 10)</td></tr>
+<tr><td>에너지</td><td>외기보상·대수제어, 2차 펌프 변유량(서브노트 22 마찰손실 저감), 고효율 보일러 채택(에너지절약설계기준 — 최신 고시 확인)</td></tr></table>
+
+<h2>⑥ 자주 생기는 문제와 대책</h2>
+<table><tr><th style="width:28%">문제</th><th style="width:34%">원인</th><th>대책</th></tr>
+<tr><td>최상층 방열 불량·소음</td><td>공기 정체(에어 바인딩), 최고점 압력 부족</td><td>자동에어벤트 점검, 예압 재설정, 공기분리기</td></tr>
+<tr><td>압력이 출렁이고 안전밸브 분출</td><td>팽창탱크 예압 손실·격막 파손, 탱크 용량 부족</td><td>예압 재충전(N₂), 격막 교체, 용량 재검토</td></tr>
+<tr><td>보급수량 과다</td><td>계통 누수, 안전밸브 누설</td><td>보급수 적산계 기록·누수 추적, 산소 유입에 의한 부식 대응</td></tr>
+<tr><td>콘덴싱 보일러 효율 저하</td><td>환수온도 높음(바이패스 과다, 3방밸브 사용)</td><td>2방밸브·변유량, 바이패스 최소화, ΔT 확대</td></tr>
+<tr><td>보일러 잦은 On/Off(단속운전)</td><td>대용량 단일 보일러, 저부하</td><td>대수 분할·고 턴다운 버너, 대수제어 데드밴드</td></tr>
+<tr><td>펌프 캐비테이션</td><td>팽창탱크가 토출측에 연결, 흡입압 저하</td><td>흡입측 연결로 변경, NPSH 검토(서브노트 14)</td></tr></table>
+
+<h2>⑦ 손그림용 간략도 — 시험장에서 이렇게 그린다</h2>
+<div class="fig"><img src="S03/fig2.png"><div class="cap">그림 3 — 답안지용 간략도. "보일러 → 공급헤더 → 부하 → 환수헤더 → 펌프 → 보일러" 사각 루프 하나에 팽창탱크·바이패스만 얹으면 된다.</div></div>
+<ol><li>왼쪽에 <b>보일러</b> 박스를 그리고 상부에서 공급관(적색, 60℃)을 오른쪽으로 뺀다.</li>
+<li>가운데 위에 <b>공급헤더</b>, 아래에 <b>환수헤더</b>를 나란히 그리고 두 헤더를 점선 <b>바이패스</b>로 잇는다.</li>
+<li>오른쪽에 부하 3개(AHU·FCU·급탕HX)를 세로로 놓고 공급헤더에서 분기한다.</li>
+<li>부하에서 환수관(청색)을 아래로 모아 환수헤더로 넣는다.</li>
+<li>환수헤더에서 보일러로 가는 관에 <b>펌프(P)</b>와 50℃를 적는다.</li>
+<li>펌프 <b>흡입측</b>에 팽창탱크를 붙이고 "무압점"이라고 쓴다 — 채점자가 가장 먼저 보는 포인트.</li></ol>
+
+<h2>⑧ 성능점검 현장 연결</h2>
+<table><tr><th style="width:22%">점검 부위</th><th style="width:32%">측정·확인값</th><th>판단 포인트</th></tr>
+<tr><td>보일러</td><td>배기가스 온도·O₂·CO, 공급·환수 온도, 연소 상태</td><td>배기온도 상승 → 전열면 오염·스케일, O₂ 과다 → 공기비 과대. 콘덴싱은 환수온도가 높으면 응축수 감소</td></tr>
+<tr><td>펌프</td><td>흡입·토출 압력, 전류, 유량(초음파)</td><td>양정·유량을 성능곡선과 비교, 흡입 압력이 낮으면 팽창탱크 위치·예압 의심</td></tr>
+<tr><td>팽창탱크</td><td>예압(물측 격리·배수 후 공기측 측정), 계통 정압</td><td>예압이 설계보다 낮으면 재충전, 공기측 밸브에서 물이 나오면 격막 파손</td></tr>
+<tr><td>헤더·바이패스</td><td>헤더 간 온도차·차압, 바이패스 개도</td><td>공급·환수 헤더 온도차가 매우 작으면 바이패스 과다(단락) → 보일러 효율·펌프 동력 손실</td></tr>
+<tr><td>보급수·수질</td><td>보급수 적산량, pH·탁도</td><td>보급수 증가 = 누수 신호, 녹물·탁도 증가 → 부식 진행</td></tr></table>
+<div class="box"><b>현장 팁</b> — 성능점검 때 보급수 적산계 숫자를 매달 기록해 두면 계통 누수를 수치로 잡을 수 있다(밀폐 계통은 원칙적으로 보급이 거의 없어야 한다). 또 공급·환수 헤더 온도차가 설계 ΔT의 절반 이하이면 바이패스 과다나 부하측 밸브 고장을 의심한다. 이 두 가지는 답안 "운전·유지관리" 항목의 실무 사례로 그대로 쓸 수 있다.</div>
+
+<h2>⑨ 25점 답안 뼈대</h2>
+<ol><li><b>Ⅰ. 개요</b>: 온수 난방 열원 계통 = 보일러에서 생산한 온수를 헤더로 분배·회수하고, 팽창탱크로 계통 압력을 유지하는 밀폐 순환 계통. 안전(과압·공기)과 효율(환수온도·반송동력)이 핵심.</li>
+<li><b>Ⅱ-1. 계통도</b>(그림 3 수준) + 흐름 설명 4~5줄(보일러→공급헤더→2차 펌프→부하→환수헤더→1차 펌프→보일러, 팽창탱크는 펌프 흡입측)</li>
+<li><b>Ⅱ-2. 구성기기 역할</b> 표(보일러·1차/2차 펌프·헤더·바이패스·팽창탱크·안전밸브·공기분리기) + 팽창탱크 용량식</li>
+<li><b>Ⅱ-3. 자동제어</b>: 외기보상 공급수온, 대수제어, 헤더 차압·바이패스, 압력·보급수, 기동·정지 연동과 안전 인터록</li>
+<li><b>Ⅱ-4. 설계·운전 고려사항</b> 및 <b>문제점·대책</b> 표(공기 정체, 예압 손실, 보급수 과다, 콘덴싱 효율, 캐비테이션)</li>
+<li><b>Ⅲ. 결론</b>: 저온 환수·변유량·외기보상으로 콘덴싱 효율과 반송동력을 함께 개선하고, 팽창탱크 예압·보급수량·헤더 온도차를 성능점검 지표로 주기 관리.</li></ol>
+
+<p class="small">※ 그림 1은 대표적 1차/2차 펌프 + 헤더 방식을 그린 개념 계통도이며, 실제는 1차 변유량 단일 펌프, 개방식 팽창탱크, 3방밸브 방식 등에 따라 달라짐. 그림 2는 가정값(열량 1,000 kW, 계통 수량 10 m³, 충수 4℃→최고 70℃, 정수두 30 m, 안전밸브 0.5 MPa)으로 계산한 예시이며 실제 탱크 선정은 제조사 선정표·설계 조건을 따름. 검사대상기기·고효율 보일러 기준은 에너지이용합리화법 시행규칙·건축물의 에너지절약설계기준(최신 고시 확인). 그 외 수치는 설계 관용 대표값.<br>다음 계통도 노트: [S04] 흡수식 냉온수기 계통</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

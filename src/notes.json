@@ -1,0 +1,820 @@
+{
+ "total": 98,
+ "notes": [
+  {
+   "n": 1,
+   "topic": "결로 (표면결로 · 내부결로)",
+   "group": "건축환경·열성능",
+   "count": 28,
+   "recent": 10,
+   "date": "2026-10-13",
+   "page": "notes/001.html",
+   "pdf": "pdf/001.pdf"
+  },
+  {
+   "n": 2,
+   "topic": "히트펌프 원리·4방밸브·제상",
+   "group": "열원·냉동",
+   "count": 19,
+   "recent": 10,
+   "date": "2026-10-13",
+   "page": "notes/002.html",
+   "pdf": "pdf/002.pdf"
+  },
+  {
+   "n": 3,
+   "topic": "건설사업관리(CM)",
+   "group": "시공·사업관리·법규",
+   "count": 17,
+   "recent": 9,
+   "date": "2026-10-14",
+   "page": "notes/003.html",
+   "pdf": "pdf/003.pdf"
+  },
+  {
+   "n": 4,
+   "topic": "기계설비 성능점검",
+   "group": "자동제어·TAB·유지관리",
+   "count": 10,
+   "recent": 9,
+   "date": "2026-10-15",
+   "page": "notes/004.html",
+   "pdf": "pdf/004.pdf"
+  },
+  {
+   "n": 5,
+   "topic": "배관 접합·용접(브레이징 등)",
+   "group": "반송·배관",
+   "count": 19,
+   "recent": 8,
+   "date": "2026-10-16",
+   "page": "notes/005.html",
+   "pdf": "pdf/005.pdf"
+  },
+  {
+   "n": 6,
+   "topic": "신재생에너지 정의·종류",
+   "group": "에너지·친환경",
+   "count": 18,
+   "recent": 8,
+   "date": "2026-10-16",
+   "page": "notes/006.html",
+   "pdf": "pdf/006.pdf"
+  },
+  {
+   "n": 7,
+   "topic": "에너지절약설계기준(의무·권장)",
+   "group": "에너지·친환경",
+   "count": 18,
+   "recent": 8,
+   "date": "2026-10-17",
+   "page": "notes/007.html",
+   "pdf": "pdf/007.pdf"
+  },
+  {
+   "n": 8,
+   "topic": "기계설비법 일반·착공 전 확인·사용 전 검사",
+   "group": "자동제어·TAB·유지관리",
+   "count": 17,
+   "recent": 8,
+   "date": "2026-10-18",
+   "page": "notes/008.html",
+   "pdf": "pdf/008.pdf"
+  },
+  {
+   "n": 9,
+   "topic": "송풍기 상사법칙·풍량제어",
+   "group": "공조·환기",
+   "count": 16,
+   "recent": 8,
+   "date": "2026-10-19",
+   "page": "notes/009.html",
+   "pdf": "pdf/009.pdf"
+  },
+  {
+   "n": 10,
+   "topic": "부식(스테인리스·부동태·이온화)",
+   "group": "반송·배관",
+   "count": 14,
+   "recent": 8,
+   "date": "2026-10-20",
+   "page": "notes/010.html",
+   "pdf": "pdf/010.pdf"
+  },
+  {
+   "n": 11,
+   "topic": "기계설비 유지관리기준·유지관리자",
+   "group": "자동제어·TAB·유지관리",
+   "count": 10,
+   "recent": 7,
+   "date": "2026-10-21",
+   "page": "notes/011.html",
+   "pdf": "pdf/011.pdf"
+  },
+  {
+   "n": 12,
+   "topic": "습공기선도 상태변화",
+   "group": "공조·환기",
+   "count": 23,
+   "recent": 6,
+   "date": "2026-10-22",
+   "page": "notes/012.html",
+   "pdf": "pdf/012.pdf"
+  },
+  {
+   "n": 13,
+   "topic": "제로에너지건축물(ZEB)",
+   "group": "에너지·친환경",
+   "count": 17,
+   "recent": 6,
+   "date": "2026-10-23",
+   "page": "notes/013.html",
+   "pdf": "pdf/013.pdf"
+  },
+  {
+   "n": 14,
+   "topic": "펌프 공동현상·NPSH",
+   "group": "반송·배관",
+   "count": 14,
+   "recent": 6,
+   "date": "2026-10-24",
+   "page": "notes/014.html",
+   "pdf": "pdf/014.pdf"
+  },
+  {
+   "n": 15,
+   "topic": "건설공사 환경관리·환경관리비",
+   "group": "시공·사업관리·법규",
+   "count": 14,
+   "recent": 6,
+   "date": "2026-10-25",
+   "page": "notes/015.html",
+   "pdf": "pdf/015.pdf"
+  },
+  {
+   "n": 16,
+   "topic": "실내공기질 관리법·유지기준",
+   "group": "공조·환기",
+   "count": 12,
+   "recent": 6,
+   "date": "2026-10-26",
+   "page": "notes/016.html",
+   "pdf": "pdf/016.pdf"
+  },
+  {
+   "n": 17,
+   "topic": "PMV·PPD·온열지표",
+   "group": "건축환경·열성능",
+   "count": 12,
+   "recent": 6,
+   "date": "2026-10-27",
+   "page": "notes/017.html",
+   "pdf": "pdf/017.pdf"
+  },
+  {
+   "n": 18,
+   "topic": "안전관리·중대재해",
+   "group": "시공·사업관리·법규",
+   "count": 10,
+   "recent": 6,
+   "date": "2026-10-28",
+   "page": "notes/018.html",
+   "pdf": "pdf/018.pdf"
+  },
+  {
+   "n": 19,
+   "topic": "데이터센터·PUE",
+   "group": "소음·내진·특수시설·기초이론",
+   "count": 9,
+   "recent": 6,
+   "date": "2026-10-29",
+   "page": "notes/019.html",
+   "pdf": "pdf/019.pdf"
+  },
+  {
+   "n": 20,
+   "topic": "기계설비 기술기준",
+   "group": "자동제어·TAB·유지관리",
+   "count": 8,
+   "recent": 6,
+   "date": "2026-10-30",
+   "page": "notes/020.html",
+   "pdf": "pdf/020.pdf"
+  },
+  {
+   "n": 21,
+   "topic": "흡수식 냉동기 원리·냉매/흡수제",
+   "group": "열원·냉동",
+   "count": 16,
+   "recent": 5,
+   "date": "2026-10-31",
+   "page": "notes/021.html",
+   "pdf": "pdf/021.pdf"
+  },
+  {
+   "n": 22,
+   "topic": "마찰손실(달시·하젠)",
+   "group": "반송·배관",
+   "count": 16,
+   "recent": 5,
+   "date": "2026-11-01",
+   "page": "notes/022.html",
+   "pdf": "pdf/022.pdf"
+  },
+  {
+   "n": 23,
+   "topic": "냉매·CFC·오존층",
+   "group": "열원·냉동",
+   "count": 15,
+   "recent": 5,
+   "date": "2026-11-02",
+   "page": "notes/023.html",
+   "pdf": "pdf/023.pdf"
+  },
+  {
+   "n": 24,
+   "topic": "감리업무",
+   "group": "시공·사업관리·법규",
+   "count": 14,
+   "recent": 5,
+   "date": "2026-11-03",
+   "page": "notes/024.html",
+   "pdf": "pdf/024.pdf"
+  },
+  {
+   "n": 25,
+   "topic": "주방 환기·조리흄",
+   "group": "공조·환기",
+   "count": 11,
+   "recent": 5,
+   "date": "2026-11-04",
+   "page": "notes/025.html",
+   "pdf": "pdf/025.pdf"
+  },
+  {
+   "n": 26,
+   "topic": "녹색건축 인증(G-SEED)",
+   "group": "에너지·친환경",
+   "count": 10,
+   "recent": 5,
+   "date": "2026-11-05",
+   "page": "notes/026.html",
+   "pdf": "pdf/026.pdf"
+  },
+  {
+   "n": 27,
+   "topic": "공동주택 하자",
+   "group": "시공·사업관리·법규",
+   "count": 9,
+   "recent": 5,
+   "date": "2026-11-06",
+   "page": "notes/027.html",
+   "pdf": "pdf/027.pdf"
+  },
+  {
+   "n": 28,
+   "topic": "BF·ADP·CF",
+   "group": "공조·환기",
+   "count": 8,
+   "recent": 5,
+   "date": "2026-11-07",
+   "page": "notes/028.html",
+   "pdf": "pdf/028.pdf"
+  },
+  {
+   "n": 29,
+   "topic": "통기방식(결합·도피·루프·신정)",
+   "group": "위생·급배수·가스",
+   "count": 24,
+   "recent": 4,
+   "date": "2026-11-08",
+   "page": "notes/029.html",
+   "pdf": "pdf/029.pdf"
+  },
+  {
+   "n": 30,
+   "topic": "자동제어 계통도·DDC·관제점",
+   "group": "자동제어·TAB·유지관리",
+   "count": 18,
+   "recent": 4,
+   "date": "2026-11-09",
+   "page": "notes/030.html",
+   "pdf": "pdf/030.pdf"
+  },
+  {
+   "n": 31,
+   "topic": "소음 일반·층간소음",
+   "group": "소음·내진·특수시설·기초이론",
+   "count": 17,
+   "recent": 4,
+   "date": "2026-11-10",
+   "page": "notes/031.html",
+   "pdf": "pdf/031.pdf"
+  },
+  {
+   "n": 32,
+   "topic": "VAV·CAV 방식",
+   "group": "공조·환기",
+   "count": 16,
+   "recent": 4,
+   "date": "2026-11-11",
+   "page": "notes/032.html",
+   "pdf": "pdf/032.pdf"
+  },
+  {
+   "n": 33,
+   "topic": "가스설비·도시가스",
+   "group": "위생·급배수·가스",
+   "count": 16,
+   "recent": 4,
+   "date": "2026-11-12",
+   "page": "notes/033.html",
+   "pdf": "pdf/033.pdf"
+  },
+  {
+   "n": 34,
+   "topic": "덕트 정압·동압·전압 측정",
+   "group": "공조·환기",
+   "count": 15,
+   "recent": 4,
+   "date": "2026-11-13",
+   "page": "notes/034.html",
+   "pdf": "pdf/034.pdf"
+  },
+  {
+   "n": 35,
+   "topic": "공동주택 환기설비 기준",
+   "group": "공조·환기",
+   "count": 13,
+   "recent": 4,
+   "date": "2026-11-14",
+   "page": "notes/035.html",
+   "pdf": "pdf/035.pdf"
+  },
+  {
+   "n": 36,
+   "topic": "스케일·경도·수처리",
+   "group": "반송·배관",
+   "count": 13,
+   "recent": 4,
+   "date": "2026-11-15",
+   "page": "notes/036.html",
+   "pdf": "pdf/036.pdf"
+  },
+  {
+   "n": 37,
+   "topic": "위생기구·편의시설",
+   "group": "위생·급배수·가스",
+   "count": 13,
+   "recent": 4,
+   "date": "2026-11-16",
+   "page": "notes/037.html",
+   "pdf": "pdf/037.pdf"
+  },
+  {
+   "n": 38,
+   "topic": "트랩·봉수파괴",
+   "group": "위생·급배수·가스",
+   "count": 12,
+   "recent": 4,
+   "date": "2026-11-17",
+   "page": "notes/038.html",
+   "pdf": "pdf/038.pdf"
+  },
+  {
+   "n": 39,
+   "topic": "급탕 관경·순환",
+   "group": "위생·급배수·가스",
+   "count": 11,
+   "recent": 4,
+   "date": "2026-11-18",
+   "page": "notes/039.html",
+   "pdf": "pdf/039.pdf"
+  },
+  {
+   "n": 40,
+   "topic": "유지관리를 고려한 설계(기계실·PIT·샤프트)",
+   "group": "자동제어·TAB·유지관리",
+   "count": 11,
+   "recent": 4,
+   "date": "2026-11-19",
+   "page": "notes/040.html",
+   "pdf": "pdf/040.pdf"
+  },
+  {
+   "n": 41,
+   "topic": "전열교환기·열회수환기장치",
+   "group": "공조·환기",
+   "count": 10,
+   "recent": 4,
+   "date": "2026-11-20",
+   "page": "notes/041.html",
+   "pdf": "pdf/041.pdf"
+  },
+  {
+   "n": 42,
+   "topic": "커미셔닝",
+   "group": "자동제어·TAB·유지관리",
+   "count": 10,
+   "recent": 4,
+   "date": "2026-11-21",
+   "page": "notes/042.html",
+   "pdf": "pdf/042.pdf"
+  },
+  {
+   "n": 43,
+   "topic": "건설제도(PM·PQ·BTO·낙찰·신기술)",
+   "group": "시공·사업관리·법규",
+   "count": 10,
+   "recent": 4,
+   "date": "2026-11-22",
+   "page": "notes/043.html",
+   "pdf": "pdf/043.pdf"
+  },
+  {
+   "n": 44,
+   "topic": "준공·인수인계",
+   "group": "시공·사업관리·법규",
+   "count": 10,
+   "recent": 4,
+   "date": "2026-11-23",
+   "page": "notes/044.html",
+   "pdf": "pdf/044.pdf"
+  },
+  {
+   "n": 45,
+   "topic": "탄소중립·온실가스",
+   "group": "에너지·친환경",
+   "count": 9,
+   "recent": 4,
+   "date": "2026-11-24",
+   "page": "notes/045.html",
+   "pdf": "pdf/045.pdf"
+  },
+  {
+   "n": 46,
+   "topic": "BIM",
+   "group": "시공·사업관리·법규",
+   "count": 9,
+   "recent": 4,
+   "date": "2026-11-25",
+   "page": "notes/046.html",
+   "pdf": "pdf/046.pdf"
+  },
+  {
+   "n": 47,
+   "topic": "가습장치·가습방법",
+   "group": "공조·환기",
+   "count": 8,
+   "recent": 4,
+   "date": "2026-11-26",
+   "page": "notes/047.html",
+   "pdf": "pdf/047.pdf"
+  },
+  {
+   "n": 48,
+   "topic": "COP·EER·IPLV",
+   "group": "열원·냉동",
+   "count": 8,
+   "recent": 4,
+   "date": "2026-11-27",
+   "page": "notes/048.html",
+   "pdf": "pdf/048.pdf"
+  },
+  {
+   "n": 49,
+   "topic": "우수배수·사이포닉",
+   "group": "위생·급배수·가스",
+   "count": 8,
+   "recent": 4,
+   "date": "2026-11-27",
+   "page": "notes/049.html",
+   "pdf": "pdf/049.pdf"
+  },
+  {
+   "n": 50,
+   "topic": "TDR(온도차이비율)·결로방지 설계기준",
+   "group": "건축환경·열성능",
+   "count": 8,
+   "recent": 4,
+   "date": "2026-11-29",
+   "page": "notes/050.html",
+   "pdf": "pdf/050.pdf"
+  },
+  {
+   "n": 51,
+   "topic": "에너지소요량·요구량",
+   "group": "에너지·친환경",
+   "count": 8,
+   "recent": 4,
+   "date": "2026-11-30",
+   "page": "notes/051.html",
+   "pdf": "pdf/051.pdf"
+  },
+  {
+   "n": 52,
+   "topic": "열관류율·열저항 계산",
+   "group": "건축환경·열성능",
+   "count": 15,
+   "recent": 3,
+   "date": "2026-12-01",
+   "page": "notes/052.html",
+   "pdf": "pdf/052.pdf"
+  },
+  {
+   "n": 53,
+   "topic": "클린룸 방식·청정도",
+   "group": "소음·내진·특수시설·기초이론",
+   "count": 15,
+   "recent": 3,
+   "date": "2026-12-02",
+   "page": "notes/053.html",
+   "pdf": "pdf/053.pdf"
+  },
+  {
+   "n": 54,
+   "topic": "필요환기량 산정(CO2 등)",
+   "group": "공조·환기",
+   "count": 13,
+   "recent": 3,
+   "date": "2026-12-03",
+   "page": "notes/054.html",
+   "pdf": "pdf/054.pdf"
+  },
+  {
+   "n": 55,
+   "topic": "연도·연소·인화점",
+   "group": "위생·급배수·가스",
+   "count": 13,
+   "recent": 3,
+   "date": "2026-12-04",
+   "page": "notes/055.html",
+   "pdf": "pdf/055.pdf"
+  },
+  {
+   "n": 56,
+   "topic": "설계 일반·공간계획",
+   "group": "시공·사업관리·법규",
+   "count": 13,
+   "recent": 3,
+   "date": "2026-12-05",
+   "page": "notes/056.html",
+   "pdf": "pdf/056.pdf"
+  },
+  {
+   "n": 57,
+   "topic": "TAB",
+   "group": "자동제어·TAB·유지관리",
+   "count": 12,
+   "recent": 3,
+   "date": "2026-12-06",
+   "page": "notes/057.html",
+   "pdf": "pdf/057.pdf"
+  },
+  {
+   "n": 58,
+   "topic": "엔탈피·엔탈피 제어",
+   "group": "공조·환기",
+   "count": 11,
+   "recent": 3,
+   "date": "2026-12-07",
+   "page": "notes/058.html",
+   "pdf": "pdf/058.pdf"
+  },
+  {
+   "n": 59,
+   "topic": "저수조 설치기준",
+   "group": "위생·급배수·가스",
+   "count": 11,
+   "recent": 3,
+   "date": "2026-12-08",
+   "page": "notes/059.html",
+   "pdf": "pdf/059.pdf"
+  },
+  {
+   "n": 60,
+   "topic": "에어필터·HEPA",
+   "group": "공조·환기",
+   "count": 10,
+   "recent": 3,
+   "date": "2026-12-09",
+   "page": "notes/060.html",
+   "pdf": "pdf/060.pdf"
+  },
+  {
+   "n": 61,
+   "topic": "급수방식(고가수조·부스터 등)",
+   "group": "위생·급배수·가스",
+   "count": 10,
+   "recent": 3,
+   "date": "2026-12-10",
+   "page": "notes/061.html",
+   "pdf": "pdf/061.pdf"
+  },
+  {
+   "n": 62,
+   "topic": "리모델링·그린리모델링",
+   "group": "에너지·친환경",
+   "count": 10,
+   "recent": 3,
+   "date": "2026-12-11",
+   "page": "notes/062.html",
+   "pdf": "pdf/062.pdf"
+  },
+  {
+   "n": 63,
+   "topic": "급수량·급수관경 산정",
+   "group": "위생·급배수·가스",
+   "count": 9,
+   "recent": 3,
+   "date": "2026-12-12",
+   "page": "notes/063.html",
+   "pdf": "pdf/063.pdf"
+  },
+  {
+   "n": 64,
+   "topic": "역류방지·크로스커넥션·토수구",
+   "group": "위생·급배수·가스",
+   "count": 9,
+   "recent": 3,
+   "date": "2026-12-13",
+   "page": "notes/064.html",
+   "pdf": "pdf/064.pdf"
+  },
+  {
+   "n": 65,
+   "topic": "국소환기·배기설비 기준",
+   "group": "공조·환기",
+   "count": 8,
+   "recent": 3,
+   "date": "2026-12-14",
+   "page": "notes/065.html",
+   "pdf": "pdf/065.pdf"
+  },
+  {
+   "n": 66,
+   "topic": "절수설비·절수기준",
+   "group": "위생·급배수·가스",
+   "count": 8,
+   "recent": 3,
+   "date": "2026-12-15",
+   "page": "notes/066.html",
+   "pdf": "pdf/066.pdf"
+  },
+  {
+   "n": 67,
+   "topic": "에너지절약 방안(설비 종합)",
+   "group": "에너지·친환경",
+   "count": 15,
+   "recent": 2,
+   "date": "2026-12-16",
+   "page": "notes/067.html",
+   "pdf": "pdf/067.pdf"
+  },
+  {
+   "n": 68,
+   "topic": "용도별 공조계획(호텔·학교·초고층·대공간)",
+   "group": "공조·환기",
+   "count": 14,
+   "recent": 2,
+   "date": "2026-12-17",
+   "page": "notes/068.html",
+   "pdf": "pdf/068.pdf"
+  },
+  {
+   "n": 69,
+   "topic": "지열 히트펌프·지중열교환기",
+   "group": "에너지·친환경",
+   "count": 13,
+   "recent": 2,
+   "date": "2026-12-18",
+   "page": "notes/069.html",
+   "pdf": "pdf/069.pdf"
+  },
+  {
+   "n": 70,
+   "topic": "BEMS·EMS·FMS",
+   "group": "자동제어·TAB·유지관리",
+   "count": 12,
+   "recent": 2,
+   "date": "2026-12-19",
+   "page": "notes/070.html",
+   "pdf": "pdf/070.pdf"
+  },
+  {
+   "n": 71,
+   "topic": "병원 공조·감염제어",
+   "group": "공조·환기",
+   "count": 12,
+   "recent": 2,
+   "date": "2026-12-20",
+   "page": "notes/071.html",
+   "pdf": "pdf/071.pdf"
+  },
+  {
+   "n": 72,
+   "topic": "음압격리병실",
+   "group": "소음·내진·특수시설·기초이론",
+   "count": 12,
+   "recent": 2,
+   "date": "2026-12-21",
+   "page": "notes/072.html",
+   "pdf": "pdf/072.pdf"
+  },
+  {
+   "n": 73,
+   "topic": "자연환기·기계환기 방식",
+   "group": "공조·환기",
+   "count": 11,
+   "recent": 2,
+   "date": "2026-12-22",
+   "page": "notes/073.html",
+   "pdf": "pdf/073.pdf"
+  },
+  {
+   "n": 74,
+   "topic": "지역냉난방·배관망",
+   "group": "열원·냉동",
+   "count": 11,
+   "recent": 2,
+   "date": "2026-12-23",
+   "page": "notes/074.html",
+   "pdf": "pdf/074.pdf"
+  },
+  {
+   "n": 75,
+   "topic": "패시브 기술·패시브하우스",
+   "group": "에너지·친환경",
+   "count": 11,
+   "recent": 2,
+   "date": "2026-12-24",
+   "page": "notes/075.html",
+   "pdf": "pdf/075.pdf"
+  },
+  {
+   "n": 76,
+   "topic": "내진설계",
+   "group": "소음·내진·특수시설·기초이론",
+   "count": 11,
+   "recent": 2,
+   "date": "2026-12-25",
+   "page": "notes/076.html",
+   "pdf": "pdf/076.pdf"
+  },
+  {
+   "n": 77,
+   "topic": "열역학 기초(임계점·톰슨효과·물성)",
+   "group": "소음·내진·특수시설·기초이론",
+   "count": 11,
+   "recent": 2,
+   "date": "2026-12-26",
+   "page": "notes/077.html",
+   "pdf": "pdf/077.pdf"
+  },
+  {
+   "n": 78,
+   "topic": "EHP·GHP·시스템에어컨",
+   "group": "열원·냉동",
+   "count": 10,
+   "recent": 2,
+   "date": "2026-12-27",
+   "page": "notes/078.html",
+   "pdf": "pdf/078.pdf"
+  },
+  {
+   "n": 79,
+   "topic": "유체역학(베르누이·토리첼리)",
+   "group": "소음·내진·특수시설·기초이론",
+   "count": 10,
+   "recent": 2,
+   "date": "2026-12-28",
+   "page": "notes/079.html",
+   "pdf": "pdf/079.pdf"
+  },
+  {
+   "n": 80,
+   "topic": "신축이음·열팽창",
+   "group": "반송·배관",
+   "count": 9,
+   "recent": 2,
+   "date": "2026-12-29",
+   "page": "notes/080.html",
+   "pdf": "pdf/080.pdf"
+  },
+  {
+   "n": 81,
+   "topic": "펌프 상사법칙·회전수 제어·운전점",
+   "group": "반송·배관",
+   "count": 9,
+   "recent": 2,
+   "date": "2026-12-30",
+   "page": "notes/081.html",
+   "pdf": "pdf/081.pdf"
+  }
+ ],
+ "upcoming": [
+  "오수정화",
+  "미세먼지",
+  "부하계산법(최대·기간·RTS)"
+ ]
+}

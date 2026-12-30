@@ -1,0 +1,122 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[30/98] 자동제어 계통도·DDC·관제점</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/030.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 30 / 98 · A등급 · 계통도 필수</span>
+<h1>자동제어 계통도 · DDC · 관제점</h1>
+<div class="meta">출제 18회(101~140회) · 최근 4년(2023~) 4회 · 관련: BEMS·EMS·FMS, VAV·CAV, 엔탈피 제어, TAB, 기계설비 성능점검</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 공조설비 중앙감시제어에서 관제점(Point)의 종류(DI, DO, AI, AO)를 공기조화기를 예로 들어 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 공기조화기(AHU)의 DDC(Direct Digital Control) 자동제어 계통도를 작성하고, 관제점 구성, 제어동작(On-Off·P·PI·PID)의 특성 및 에너지 절약을 위한 제어방법과 현장 운영상 문제점·대책에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>자동제어는 <b>검출(센서) → 비교·연산(조절부) → 조작(구동기)</b>의 폐회로(피드백)로 실내 온습도·압력·유량을 설정값에 유지하는 기술이며, 목적은 <b>① 쾌적성 ② 에너지 절약 ③ 설비 보호·안전 ④ 운전 인력 절감</b>이다. DDC는 마이크로프로세서가 디지털 연산으로 PID 제어를 수행하고 통신으로 중앙감시(BAS·BEMS)와 연계되는 분산제어 방식으로, 현재 건물 자동제어의 표준이다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 자동제어 시스템 구성</b></p>
+<table><tr><th style="width:17%">계층</th><th>구성</th><th>기능</th></tr>
+<tr><td>관리층</td><td>중앙감시 PC·서버(BAS/BEMS), 그래픽·DB</td><td>스케줄, 이력·추이, 경보, 에너지 분석, 원격 설정</td></tr>
+<tr><td>자동화(제어)층</td><td><b>DDC 컨트롤러</b>(CPU·I/O 모듈·통신)</td><td>PID 연산, 순차·연동 로직, 독립운전(통신 단절 시에도 제어 지속)</td></tr>
+<tr><td>필드층</td><td>센서(TE·ME·PT·FS·DPS), 구동기(밸브·댐퍼 모터), 인버터, MCC 접점</td><td>계측·조작, 신호 4–20 mA·0–10 V·무전압 접점</td></tr></table>
+<p class="small">통신: BACnet(ISO 16484-5) 등 <b>개방형 프로토콜</b>을 채택해 제조사 종속(Lock-in)을 피하고 BEMS·FMS와 통합한다.</p>
+
+<p><b>2. 제어동작과 응답특성(그림 1)</b></p>
+<table><tr><th style="width:14%">동작</th><th>원리</th><th>장점</th><th>단점·적용</th></tr>
+<tr><td>On-Off(2위치)</td><td>설정값 ± 차동(Differential)에서 ON/OFF</td><td>단순·저가</td><td>사이클링(헌팅) 큼 → 소형 팬코일·전열기</td></tr>
+<tr><td>P(비례)</td><td>출력 ∝ 편차 e, 비례대(P-band)</td><td>안정·빠름</td><td><b>잔류편차(Offset)</b> 발생</td></tr>
+<tr><td>PI(비례적분)</td><td>P + ∫e dt (적분시간 T<sub>i</sub>)</td><td><b>Offset 제거</b></td><td>적분 와인드업 → Anti-windup 필요, 공조 표준</td></tr>
+<tr><td>PID</td><td>PI + de/dt (미분시간 T<sub>d</sub>)</td><td>응답 빠름·오버슈트 억제</td><td>노이즈에 민감 → 지연 큰 대상(열원·온수)</td></tr></table>
+<div class="fig"><img src="030/fig1.png" style="width:68%"><div class="cap">그림 1 — 같은 공조기에 설정값을 22→16℃로 바꿨을 때 계산 결과. P동작은 약 3K의 잔류편차, On-Off는 낭비시간 때문에 차동(±0.5K)보다 훨씬 큰 진동, PI·PID는 설정값에 수렴.</div></div>
+<ul><li><b>피드백 제어</b>: 결과(급기온도)를 검출해 수정 — 외란 종류에 무관하나 지연 발생.</li>
+<li><b>피드포워드 제어</b>: 외란(외기온도·부하)을 미리 검출해 선행 보정(예: 외기온도 보상 온수온도 리셋) → 피드백과 <b>병용</b>.</li></ul>
+
+<p><b>3. 공조기 DDC 계통도와 관제점(그림 2)</b></p>
+<div class="fig"><img src="030/fig2.png" style="width:86%"><div class="cap">그림 2 — 공조기(혼합·외기냉방형) DDC 계통도. 실선 적색: 온수 공급(HWS)/점선: 환수, 청색: 냉수(CHS/CHR), 보라 점선: 제어 신호. 원형 기호는 계기(TE 온도, ME 습도, PT 정압, DPS 차압스위치, M 구동기).</div></div>
+<table><tr><th style="width:13%">관제점</th><th style="width:30%">정의·신호</th><th>공조기 적용 예</th></tr>
+<tr><td><b>DI</b> 디지털입력</td><td>ON/OFF 상태 입력(무전압 접점)</td><td>팬 운전상태, 트립·과부하, 필터 차압경보, 동결방지(Freeze-stat), 화재 연동</td></tr>
+<tr><td><b>DO</b> 디지털출력</td><td>ON/OFF 명령 출력(릴레이)</td><td>급·환기팬 기동/정지, 가습기 ON/OFF, 경보 램프</td></tr>
+<tr><td><b>AI</b> 아날로그입력</td><td>연속값 입력(4–20 mA, 0–10 V, 저항)</td><td>외기·혼합·급기·환기 온도, 환기 습도, CO<sub>2</sub>, 덕트 정압, 인버터 주파수 피드백</td></tr>
+<tr><td><b>AO</b> 아날로그출력</td><td>연속 조작신호 출력</td><td>냉·온수 2방밸브 개도, OA/RA/EA 댐퍼, 인버터 주파수 지령, 가습량</td></tr></table>
+<p class="small">관제점표(Point Schedule)는 설비별 DI·DO·AI·AO 수량과 경보·트렌드 여부를 정리해 DDC I/O 용량을 산정하는 근거이며, 증설 대비 여유 점수를 확보한다(통상 10~20% 수준, 발주처 기준 확인).</p>
+
+<p><b>4. 에너지 절약 제어</b></p>
+<table><tr><th style="width:22%">제어</th><th>내용</th></tr>
+<tr><td>외기냉방·엔탈피 제어</td><td>외기 엔탈피(또는 건구온도) &lt; 환기 → 외기 도입 확대, 냉동기 부하 감소(그림 3)</td></tr>
+<tr><td>급기온도·정압 리셋</td><td>부하에 따라 급기온도 설정 변경, VAV는 최대 개도 VAV 기준 덕트 정압 리셋 → 팬 동력 ∝ 회전수³ 절감</td></tr>
+<tr><td>최적 기동·정지</td><td>실내·외 온도와 학습값으로 예열·예냉 시작시각을 늦추고, 종업 전 조기 정지</td></tr>
+<tr><td>CO<sub>2</sub> 기반 외기량(DCV)</td><td>재실 CO<sub>2</sub>에 따라 최소 외기량 가변 → 외기부하 감소(실내공기질 유지기준 범위 내)</td></tr>
+<tr><td>대수·순차 제어</td><td>열원·펌프·냉각탑 부하별 대수 운전, 냉수온도 리셋</td></tr>
+<tr><td>야간 외기냉각·피크 제어</td><td>야간 외기로 축열체 냉각(Night purge), 전력 피크 시 비필수 부하 차단</td></tr></table>
+<div class="fig"><img src="030/fig3.png" style="width:90%"><div class="cap">그림 3 — (a) 하나의 PI 출력으로 온수밸브→외기댐퍼→냉수밸브를 순차 조작해 냉·난방 동시운전(에너지 상쇄)을 방지. (b) 외기 −2.7℃~16℃ 구간은 코일 없이 혼합만으로 급기 16℃ 달성, 16~24℃는 100% 외기로 냉수코일 부하를 줄인다(음영 = 절감분).</div></div>
+
+<p><b>5. 설계·시공 고려사항</b></p>
+<ul><li><b>센서</b>: 급기온도는 코일·팬 하류 혼합이 충분한 위치(성층 방지, 평균형 센서), 외기 센서는 직사광·배기구 영향 배제, 정압센서는 덕트 약 2/3 지점(관례).</li>
+<li><b>제어밸브</b>: 등비율(Equal %) 특성, <b>밸브 권한 N = ΔP<sub>v</sub>/(ΔP<sub>v</sub>+ΔP<sub>계통</sub>) ≥ 0.5</b> 목표, 과대 선정 시 저개도 헌팅. 차압 변동이 큰 계통은 PICV 검토.</li>
+<li><b>배선·전원</b>: 신호선 차폐·전력선 분리, 접지, DDC 판넬 UPS, 화재 시 공조기 정지·제연 연동 우선순위.</li>
+<li><b>시운전</b>: Point-to-Point 체크(신호 극성·스케일), 루프 튜닝, 시퀀스 기능시험 → TAB·커미셔닝과 연계해 문서화.</li></ul>
+
+<p><b>6. 현장 문제점과 대책</b></p>
+<table><tr><th style="width:26%">문제점</th><th>대책</th></tr>
+<tr><td>센서 미교정·오차(외기 센서 일사 영향 등)</td><td>정기 교정(표준 온도계 비교), 이중화·편차 경보, 교정 이력 관리</td></tr>
+<tr><td>제어로직 미구현·수동(HAND) 방치</td><td>시퀀스 기능시험, 수동 상태 DI 감시·경보, 운영자 교육</td></tr>
+<tr><td>밸브·댐퍼 헌팅, 냉난방 동시운전</td><td>PID 재튜닝, 데드밴드·순차제어, 구동기 고착 점검</td></tr>
+<tr><td>폐쇄형 프로토콜·통신 장애·보안</td><td>개방형 프로토콜, 네트워크 분리·계정관리, 데이터 백업</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>자동제어는 <b>설비가 설계 의도대로 성능을 내게 하는 "두뇌"</b>이므로 설계 시 계통도·관제점표·제어 시퀀스를 문서로 확정하고, 시공 시 Point-to-Point 시험과 루프 튜닝, 운영 시 센서 교정과 트렌드 분석을 이어가야 한다. 나아가 BEMS·FDD(고장 자동진단)와 결합해 데이터 기반 운영으로 발전시키는 것이 탄소중립 시대의 방향이다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 시 중앙감시 화면의 급기온도는 정상인데 실측값과 2~3K 차이가 나는 경우(센서 교정 미흡), 외기냉방 로직은 있으나 OA 댐퍼가 최소개도로 고착된 경우, 냉·온수 밸브가 동시에 열린 경우가 흔하다. ① 기준 온도계 비교 측정 ② 댐퍼·밸브 강제 구동시험 ③ 트렌드(급기온도·밸브개도) 분석으로 원인을 확인하고 "교정–튜닝–시퀀스 수정"을 개선안으로 제시한다(점검 항목·양식은 최신 고시 확인).</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>공조기 DDC 계통도</b>(그림 2): OA·RA·EA 댐퍼, 필터, 온수·냉수코일+2방밸브, 가습기, 급·환기팬+인버터, 센서 기호와 DI/DO/AI/AO 표기.</li>
+<li><b>제어동작 응답곡선</b>(그림 1): 설정값 계단변화 → On-Off 진동, P 잔류편차, PI·PID 수렴.</li>
+<li><b>순차제어 선도</b>(그림 3a): 제어기 출력–온수밸브·외기댐퍼·냉수밸브 개도.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>검출부–조절부–조작부(피드백)</span><span>DDC 분산제어·독립운전</span><span>DI·DO·AI·AO 관제점표</span><span>On-Off·P·PI·PID</span><span>잔류편차(Offset)·적분 와인드업</span><span>피드포워드(외기 보상)</span><span>순차(Split-range) 제어</span><span>외기냉방·엔탈피 제어</span><span>급기온도·정압 리셋</span><span>최적 기동·정지</span><span>밸브 권한 ≥ 0.5</span><span>BACnet 개방형·BEMS 연계</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>정의: 관제점은 DDC·중앙감시가 감시·제어하는 입출력 단위로, 디지털/아날로그 × 입력/출력의 4종이다.</li>
+<li>DI(디지털입력): 무전압 접점 ON/OFF 상태 — 팬 운전·트립, 필터 차압경보, 동결방지, 화재신호.</li>
+<li>DO(디지털출력): ON/OFF 명령 — 급·환기팬 기동/정지, 가습기 ON/OFF.</li>
+<li>AI(아날로그입력): 4–20 mA·0–10 V 연속값 — 외기·급기·환기 온습도, CO<sub>2</sub>, 덕트 정압.</li>
+<li>AO(아날로그출력): 연속 조작 — 냉·온수 밸브 개도, OA·RA·EA 댐퍼, 인버터 주파수.</li>
+<li>의견: 관제점표로 I/O 용량·여유를 산정하고, 시운전 시 Point-to-Point 시험과 센서 교정을 해야 BEMS 데이터가 신뢰성을 갖는다.</li></ol>
+
+<p class="small">※ 그림 1: 1차지연+낭비시간 모델(이득 −0.12 K/%, 시정수 90 s, 낭비시간 30 s, 혼합공기 26℃) 수치해석, 밸브 0~100% 제한·적분 Anti-windup 적용. 그림 3(b): 풍량 10,000 m³/h, 환기 24℃, 급기 설정 16℃, 최소 외기 30%, 건구온도 고한계 24℃, 현열만 고려(잠열·팬 발열 제외) 계산값. 법령·고시 기준값은 시험 전 최신 고시로 확인하세요.<br>내일 주제: [31/98] 소음 일반·층간소음</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>

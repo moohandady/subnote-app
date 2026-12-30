@@ -1,0 +1,107 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>[39/98] 급탕 관경·순환</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{background:#fff;color-scheme:light}body{max-width:820px;margin:0 auto;padding-inline:16px;padding-block:16px}
+.back{font-size:9pt}
+@page{size:A4;margin:14mm 14mm 16mm}
+body{font-family:'Noto Sans CJK KR','Noto Sans CJK','Malgun Gothic',sans-serif;font-size:10pt;line-height:1.55;color:#1d1d1d}
+.hd{border-bottom:3px solid #1F3864;padding-bottom:6px;margin-bottom:10px}
+.hd .tag{font-size:9pt;color:#fff;background:#1F3864;padding:2px 8px;border-radius:3px}
+.hd h1{font-size:17pt;margin:6px 0 2px;color:#1F3864}
+.hd .meta{font-size:8.5pt;color:#666}
+h2{font-size:12pt;color:#fff;background:#2E5597;padding:3px 8px;margin:14px 0 6px}
+h3{font-size:10.5pt;color:#1F3864;margin:10px 0 4px;border-left:4px solid #2E5597;padding-left:6px}
+.q{background:#F3F6FB;border:1px solid #C9D6EA;padding:6px 10px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:6px 0}
+th{background:#D9E1F2;border:1px solid #9AA9C4;padding:4px}
+td{border:1px solid #BFC8D8;padding:4px;vertical-align:top}
+.fig{text-align:center;margin:8px 0;page-break-inside:avoid}
+.fig img{width:100%}.fig .cap{font-size:8.5pt;color:#555}
+.kw span{display:inline-block;background:#FFF2CC;border:1px solid #E0C36A;border-radius:3px;padding:1px 6px;margin:2px 3px;font-size:9pt}
+.box{border:1.5px solid #C55A11;background:#FFF8F2;padding:6px 10px;margin:6px 0}
+.small{font-size:8.5pt;color:#666}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+</style></head><body>
+<p class="back"><a href="../index.html">← 서브노트 목록</a> · <a href="../pdf/039.pdf">PDF 원본</a></p>
+<div class="hd"><span class="tag">서브노트 39 / 98 · A등급 · 위생 기본</span>
+<h1>급탕 관경 · 순환</h1>
+<div class="meta">출제 11회(101~140회) · 최근 4년(2023~) 4회 · 관련: 마찰손실(달시·하젠), 역환수·밸런싱, 팽창탱크·압력계획, 신축이음·열팽창, 보온재, 레지오넬라</div></div>
+
+<h2>예상 문제</h2>
+<div class="q"><b>[1교시·10점]</b> 중앙식 급탕설비에서 급탕 순환펌프의 순환수량 및 양정 산정방법에 대하여 설명하시오.</div>
+<div class="q"><b>[2~4교시·25점]</b> 중앙식 급탕설비의 배관방식(단관식·복관식, 상향·하향 공급)을 비교하고, 급탕관 및 환탕관의 관경 결정 절차, 순환수량·순환펌프 산정, 순환 불균형(단락)·온도저하 문제와 대책(레지오넬라 방지 포함)에 대하여 설명하시오.</div>
+
+<h2>25점 답안 서브노트</h2>
+<h3>Ⅰ. 개요</h3>
+<p>중앙식 급탕은 저탕조에서 가열한 온수를 배관으로 각 기구에 공급하므로, 사용하지 않는 동안 <b>배관 열손실로 관내 온수가 식어</b> 수전을 열면 찬물이 먼저 나온다(물·열 낭비, 사용자 불만). 이를 막기 위해 급탕관과 <b>환탕관(반탕관)</b>을 두어 순환펌프로 항상 순환시키는 <b>복관식(2관식) 강제순환</b>이 표준이며, 관경은 ① 급탕관 = <b>동시사용유량</b>, ② 환탕관 = <b>열손실 기반 순환수량</b>으로 각각 결정한다. 순환 불량은 온도 저하뿐 아니라 <b>레지오넬라균 증식</b>의 직접 원인이므로 위생·안전 관점의 설계가 요구된다.</p>
+
+<h3>Ⅱ. 본론</h3>
+<p><b>1. 급탕 배관방식 비교(그림 1)</b></p>
+<table><tr><th style="width:14%">구분</th><th>방식</th><th>특징</th></tr>
+<tr><td>관 수</td><td>단관식(1관식) / <b>복관식(2관식)</b></td><td>단관식: 설비비↓, 수전 개방 시 냉수 배출·온도 불안정 → 소규모 주택·국소식. 복관식: 항상 순환, 즉시 온수, 대규모 건물 표준</td></tr>
+<tr><td>공급 방향</td><td>상향식 / 하향식 / 상·하향 혼용</td><td>상향: 주관을 최하층에 두고 수직관으로 상승(공기 최상부 집결 → 공기빼기). 하향: 최상층까지 올린 뒤 내려 공급(공기 배출 쉬움, 배관 길이↑)</td></tr>
+<tr><td>순환 동력</td><td>중력식 / <b>강제식(펌프)</b></td><td>중력식: 온도차에 의한 밀도차로 순환, 소규모·저층 한정, 순환력 약함. 강제식: 대규모 표준, 순환량 제어 가능</td></tr>
+<tr><td>환수 배열</td><td>직접환수 / 역환수(리버스 리턴)</td><td>역환수: 각 회로 배관 길이를 같게 해 저항 균등화. 최근은 수직관별 <b>정유량·열동식 밸런싱밸브</b>로 대체 추세</td></tr></table>
+<div class="fig"><img src="039/fig1.png" style="width:84%"><div class="cap">그림 1 — 적색: 급탕(공급) 60℃, 청색: 환탕(복귀) 55℃. 순환펌프는 <b>환탕관</b>(저탕조 입구 측)에 설치해 고온부 캐비테이션·부식을 줄이고, 수직관 하부 환탕측에 열동식 밸런싱밸브(TBV)를 둔다.</div></div>
+
+<p><b>2. 급탕관 관경 결정 절차(그림 3)</b></p>
+<ol><li><b>기구급탕부하단위(또는 기구수 × 동시사용률) 합산</b> → 구간별 누계</li>
+<li><b>동시사용유량</b> 산정(급탕 부하단위–유량 곡선, 급수 곡선 준용)</li>
+<li><b>허용 마찰손실 R</b> 결정: 저탕조 출구 압력 − 최원 기구 필요압력 − 정수두 ÷ 등가 배관길이(직관 × 1.2~1.5 내외)</li>
+<li><b>마찰저항선도</b>에서 유량·R로 관경 선정 → <b>유속 확인</b>(동관 급탕 1.5 m/s 이하 권장, 고온·고유속에서 궤식(erosion corrosion) 위험)</li>
+<li>최원 기구 수압 검토, 최소 관경(기구 접속관 15A 이상) 확보</li></ol>
+<p class="small">예(그림 3): 동시사용유량 80 L/min → 32A는 v = 1.65 m/s로 과대, 40A는 v = 1.16 m/s, R ≈ 320 Pa/m → 40A 채택. 급탕관은 열팽창·스케일을 고려해 급수관보다 한 치수 여유를 두는 경우가 많다.</p>
+<div class="fig"><img src="039/fig3.png" style="width:70%"><div class="cap">그림 3 — 60℃ 물(ρ 983 kg/m³, ν 0.474 mm²/s), 동관 L형 내경, 조도 0.0015 mm, Colebrook 식 계산값.</div></div>
+
+<p><b>3. 순환수량·환탕관 관경·순환펌프(그림 2)</b></p>
+<ul><li><b>순환수량</b> Q = H / (ρ · c · Δt) — H: 급탕·환탕관 <b>총 열손실</b>[W], Δt: 급탕–환탕 온도차(통상 <b>5℃</b>, 최대 10℃ 이하).</li>
+<li>예: 급탕 32A 150 m + 환탕 20A 150 m, 보온 25 mm → H ≈ 2.63 kW → Q = 2,630/(983×4,185×5) ≈ 0.13 L/s = <b>7.7 L/min</b>.</li>
+<li><b>환탕관 관경</b>: 순환수량으로 산정(유속 0.3~1.0 m/s 내외), 실무상 급탕관의 1/2~2/3 수준, 최소 20A 정도. 위 예는 20A에서 v ≈ 0.41 m/s.</li>
+<li><b>순환펌프 양정</b>: 최원 순환회로(급탕관+환탕관)의 마찰손실 + 밸브·밸런싱밸브 손실. 경험식 H<sub>p</sub> = 0.01(L/2 + l) [m] (L: 급탕관, l: 환탕관 길이[m]) — 교재 간이식. 위 예 직관 계산 ≈ 2.9 m(국부손실 ×1.5) → 3~5 m 선정. 밀폐회로이므로 정수두는 양정에 넣지 않는다.</li>
+<li>설치: 환탕관 저탕조 입구 측, 펌프 토출측 체크밸브, 바이패스·스트레이너, 온도 연동 운전(환탕 온도 저하 시 기동) 또는 상시 운전.</li></ul>
+<div class="fig"><img src="039/fig2.png" style="width:92%"><div class="cap">그림 2 — (a) 60℃ 관·주위 20℃, 보온재 λ 0.040 W/m·K, 외표면 열전달 10 W/m²·K. (b) 설계 순환량에서 말단 55.2℃, 순환량이 1/4로 줄면(단락·펌프 정지·밸런싱 불량) 환탕 말단 43.9℃로 저하 → 레지오넬라 증식 온도대.</div></div>
+
+<p><b>4. 순환 관련 문제점과 대책</b></p>
+<table><tr><th style="width:18%">문제</th><th>원인</th><th style="width:36%">대책</th></tr>
+<tr><td>순환 불균형(단락)</td><td>저항이 작은 근거리 회로로만 순환, 원거리 수직관 정체</td><td>역환수, 수직관별 <b>열동식 밸런싱밸브(TBV)</b>·정유량밸브, TAB 시 환탕 온도 확인</td></tr>
+<tr><td>에어 바인딩</td><td>온수 중 용존공기 분리, 구배 불량으로 관 상부 정체</td><td>상향식 급탕관 <b>앞올림 구배</b>·환탕관 앞내림 구배(1/200 이상 권장, 최신 기준 확인), 최상부 공기빼기밸브</td></tr>
+<tr><td>열팽창</td><td>동관 α ≈ 17×10<sup>-6</sup>/K → 30 m·ΔT 50K에서 약 25 mm 신장</td><td>신축이음(벨로즈·슬리브·스위블), 고정점·가이드, 밀폐형 팽창탱크·안전밸브</td></tr>
+<tr><td>부식·누수</td><td>고온·고유속 궤식, 용존산소 공식, 이종금속 접촉</td><td>유속 1.5 m/s 이하, 순환량 과다 금지, 절연이음, 스테인리스·내열관 적용</td></tr>
+<tr><td>온도저하·레지오넬라</td><td>순환량 부족, 펌프 정지, 보온 손상, 저탕 온도 하향 운전</td><td>저탕 60℃ 이상·환탕/말단 50~55℃ 이상 유지, 정기 열소독(70℃ 이상 플러싱), 데드레그 최소화 (질병관리청 레지오넬라증 관리지침 최신 확인)</td></tr>
+<tr><td>화상</td><td>고온 공급</td><td>기구 측 <b>온도조절 혼합밸브(TMV)</b>로 사용 온도 40~45℃ 감압</td></tr></table>
+
+<h3>Ⅲ. 결론</h3>
+<p>급탕 배관은 <b>급탕관 = 동시사용유량·유속</b>, <b>환탕관 = 열손실·Δt 5℃ 순환수량</b>이라는 두 기준으로 관경을 나누어 결정하고, 순환의 균등성(역환수·열동식 밸런싱밸브)과 보온 성능이 확보되어야 온도·위생·에너지를 동시에 만족한다. 펌프 상시 정지로 인한 에너지 절감은 레지오넬라 위험과 맞바꾸는 것이므로, <b>환탕 온도 기반 제어 + BEMS 모니터링</b>으로 최소 순환을 유지하는 방식이 바람직하다.</p>
+<div class="box"><b>현장 실무 사례(성능점검 관점)</b> — 성능점검 시 ① 저탕조 출구·환탕 입구 온도차(정상 5℃ 내외, 15℃ 이상이면 순환 부족), ② 최원 수직관 환탕 온도(표면온도계), ③ 순환펌프 운전 스케줄(야간 정지 여부)·체크밸브 역류, ④ 보온 탈락·밸브류 노출 구간을 확인한다. 원거리 세대·객실의 "온수 늦게 나옴" 민원은 대부분 단락 순환이 원인이므로, 수직관별 밸런싱밸브 개도 조정 또는 열동식 밸런싱밸브 교체를 개선안으로 제시하면 "측정–원인–대책" 결론이 된다.</div>
+
+<h2>답안에 그릴 그림</h2>
+<ul><li><b>복관식 강제순환 계통도</b>(그림 1): 저탕조·급탕 주관/수직관(적색)·환탕관(청색)·순환펌프(환탕측)·체크밸브·밸런싱밸브·공기빼기·팽창탱크·신축이음.</li>
+<li><b>순환량–관내 온도 분포</b>(그림 2): 순환량 부족 시 말단 온도 급락, 55℃·50℃ 관리선.</li>
+<li><b>마찰저항선도 관경 선정</b>(그림 3): 유량–R–유속선으로 관경 결정 예.</li></ul>
+
+<h2>채점 핵심 키워드</h2>
+<div class="kw"><span>복관식(2관식) 강제순환</span><span>상향·하향 공급</span><span>동시사용유량·기구급탕부하단위</span><span>허용 마찰손실 R</span><span>유속 1.5 m/s 이하(궤식)</span><span>Q = H/(ρcΔt), Δt 5℃</span><span>환탕관 = 순환수량 기준</span><span>H<sub>p</sub> = 0.01(L/2 + l)</span><span>역환수·열동식 밸런싱밸브</span><span>구배·공기빼기·신축이음</span><span>레지오넬라(저탕 60℃·환탕 55℃)</span><span>온도조절 혼합밸브(TMV)</span></div>
+
+<h2>1교시 10점 압축 답안</h2>
+<ol><li>목적: 급탕관 열손실로 인한 온도저하·냉수 배출을 막고 즉시 온수 공급·레지오넬라 방지를 위해 환탕관으로 상시 순환.</li>
+<li>순환수량: Q = H/(ρ·c·Δt), H = 급탕·환탕관 총 열손실(관경·길이·보온두께로 산정), Δt = 급탕–환탕 온도차 5℃ 내외.</li>
+<li>예: H 2.63 kW, Δt 5℃ → Q ≈ 7.7 L/min, 환탕관 20A(v ≈ 0.4 m/s).</li>
+<li>양정: 최원 순환회로(급탕관+환탕관) 마찰손실 + 국부·밸런싱밸브 손실, 간이식 H<sub>p</sub> = 0.01(L/2 + l)[m]; 밀폐회로로 정수두 제외.</li>
+<li>설치: 환탕관 저탕조 입구 측, 체크밸브·스트레이너, 환탕 온도 연동 제어.</li>
+<li>의견: 순환량 과다는 궤식·동력 낭비, 부족은 온도저하·세균 증식 → 수직관별 열동식 밸런싱밸브로 균등 순환 확보.</li></ol>
+
+<p class="small">※ 그림 1: 상향 공급 2관식 개념 계통도(5층, 수직관 2개). 그림 2: 동관 L형(KS D 5301) 외경·두께, 보온재 λ 0.040 W/m·K, 외표면 10 W/m²·K, 급탕 32A·150 m + 환탕 20A·150 m, 보온 25 mm 가정의 정상상태 계산값. 그림 3: 60℃ 물성, Colebrook 식, 허용 R 400 Pa/m는 예시값. 레지오넬라 관리온도·구배 등 기준값은 시험 전 최신 지침·KDS로 확인하세요.<br>내일 주제: [40/98] 유지관리를 고려한 설계(기계실·PIT·샤프트)</p>
+<script>
+/* PDF: 새 탭(target=_blank)은 claude.ai 프레임 밖이라 차단됨 → downloads 기능으로 저장, 불가 시 같은 프레임에서 열기 */
+document.addEventListener('click',async function(e){
+  var a=e.target.closest&&e.target.closest('a[href$=".pdf"]'); if(!a) return;
+  e.preventDefault(); var href=a.getAttribute('href'), name=href.split('/').pop();
+  try{
+    var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+    if(dl){ var r=await fetch(href); var b=await r.blob(); await dl.save({filename:'서브노트_'+name,data:b}); return; }
+  }catch(err){ if(err&&(err.code==='declined'||err.code==='rate_limited')) return; }
+  location.href=href;
+});
+</script>
+</body></html>
