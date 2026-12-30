@@ -39,6 +39,15 @@ def main():
         d['figs_ok'] = all(os.path.exists(P('notes', fg)) for fg in d['figs'])
         d.pop('pdf', None)
         out.append(d)
+    # 팟캐스트: src/audio.json = {"회차id": {"title", "note", "minutes", "file"}}
+    ameta = json.load(open(P('src', 'audio.json'), encoding='utf-8')) if os.path.exists(P('src', 'audio.json')) else {}
+    pods = []
+    for k, m in ameta.items():
+        f = m.get('file', '')
+        if f and os.path.exists(P(f)):
+            pods.append({'id': k, 'title': m.get('title', k), 'note': m.get('note'), 'minutes': m.get('minutes'),
+                         'file': f, 'mb': round(os.path.getsize(P(f)) / 1048576, 1)})
+    pods.sort(key=lambda e: (e['note'] or 999, e['title']))
     systems = []
     if os.path.exists(P('src', 'systems.json')):
         sj = json.load(open(P('src', 'systems.json'), encoding='utf-8'))
@@ -53,11 +62,11 @@ def main():
         sys_total = 0
     data = {'built': datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M'),
             'total': notes.get('total', 98), 'upcoming': notes.get('upcoming', []),
-            'notes': out, 'systems': systems, 'systems_total': sys_total}
+            'notes': out, 'podcasts': pods, 'systems': systems, 'systems_total': sys_total}
     os.makedirs(P('data'), exist_ok=True)
     json.dump(data, open(P('data', 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     miss = [n['n'] for n in out if not n['figs_ok']]
-    print(f"notes {len(out)} · systems {len(systems)} · 그림 누락 노트 {len(miss)}개 {miss[:10]}")
+    print(f"notes {len(out)} · systems {len(systems)} · 팟캐스트 {len(pods)}개 · 그림 누락 노트 {len(miss)}개 {miss[:10]}")
 
 if __name__ == '__main__':
     main()

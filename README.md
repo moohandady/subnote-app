@@ -11,6 +11,14 @@
 - **듣기**: 예상문제 → 키워드 → 10점 답안을 한국어 음성으로 연속 재생 (출퇴근용)
 - **설정**: 전체 오프라인 저장, 글자 크기, 진도 내보내기·가져오기
 
+## 팟캐스트 (NotebookLM 음성) 넣기 — 파일 이름에 노트 번호가 없어도 됨
+1. ffmpeg 설치(최초 1회): PowerShell에서 `winget install Gyan.FFmpeg` → 창을 새로 열기
+2. 1단계: `python tools/compress_audio.py "팟캐스트 폴더"` → `src/audio_map.csv`(매칭표)에 제목으로 추천한 노트번호가 채워짐
+3. 엑셀로 매칭표를 열어 노트번호 확인·수정 후 저장 (빈칸 = 연결 없이 넣기, 0 = 넣지 않기, 한 노트에 여러 개 가능)
+4. 2단계: 같은 명령 다시 실행 → 압축(모노 40kbps, 20분≈6MB)해 `audio/`에 넣고 `data/index.json` 갱신
+5. `git add -A` → `git commit -m "팟캐스트 추가"` → `git push`
+파일이 늘면 같은 명령을 다시 실행: 새 파일만 표에 추가되고, 확인 후 한 번 더 실행하면 들어감.
+
 ## 폴더 구조
 ```
 index.html  app.js  app.css  sw.js  manifest.webmanifest  icons/
@@ -18,7 +26,8 @@ data/index.json        ← tools/build_data.py 가 생성 (앱이 읽는 목록�
 src/notes.json, src/systems.json   ← 허브 목록 원본
 notes/NNN.html, notes/NNN/figK.png ← 허브 서브노트 원본
 sys/SNN.html,  sys/SNN/figK.png    ← 허브 계통도 노트 원본
-tools/build_data.py   tools/plan_sync.py   tools/place_files.py
+audio/pXXXXXXXX.m4a, src/audio.json, src/audio_map.csv ← 팟캐스트 압축본·목록·매칭표
+tools/build_data.py   tools/plan_sync.py   tools/place_files.py   tools/compress_audio.py
 ```
 
 ## 처음 설치 (PC에서 1회)

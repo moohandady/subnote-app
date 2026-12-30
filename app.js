@@ -68,7 +68,7 @@ function itemHTML(x) {
   const s = st(x.n), due = isDue(x.n);
   return `<div class="item" data-n="${x.n}">
     <div class="no">${x.n}</div>
-    <div class="tt"><b>${esc(x.topic)}</b><small>${esc(x.group)} · 출제 ${x.count}회${x.recent ? ` (최근 ${x.recent})` : ''} · ${esc(x.date)}</small></div>
+    <div class="tt"><b>${epsOf(x.n).length ? '🎙 ' : ''}${esc(x.topic)}</b><small>${esc(x.group)} · 출제 ${x.count}회${x.recent ? ` (최근 ${x.recent})` : ''} · ${esc(x.date)}</small></div>
     ${due ? '<span class="due">복습</span>' : ''}<span class="dot s${s}" title="${ST_LABEL[s]}"></span></div>`;
 }
 function bindItems(root = view) { $$('.item[data-n]', root).forEach(el => el.onclick = () => go('note/' + el.dataset.n)); }
@@ -116,7 +116,7 @@ function vToday() {
   $$('.item[data-sys]').forEach(el => el.onclick = () => go('sys/' + el.dataset.sys));
   $('#openLast').onclick = () => go('note/' + last.n);
   $('#cardLast').onclick = () => { cardState.scope = 'one:' + last.n; go('cards'); };
-  $('#listenLast').onclick = () => { listenState.src = 'one:' + last.n; go('listen'); };
+  $('#listenLast').onclick = () => { if (epsOf(last.n).length) { podPlay(epsOf(last.n)[0].id); listenState.mode = 'pod'; } else { listenState.mode = 'tts'; listenState.src = 'one:' + last.n; } go('listen'); };
   $('#startDue') && ($('#startDue').onclick = () => { cardState.scope = 'due'; go('cards'); });
   $('#startNew') && ($('#startNew').onclick = () => { cardState.scope = 'new'; go('cards'); });
 }
@@ -178,6 +178,7 @@ async function vNote(n) {
   view.innerHTML = `<div class="notebar">
       <button class="btn ghost" id="prev" ${noteBy(x.n - 1) ? '' : 'disabled'}>◀ 이전</button>
       <button class="btn ghost" id="next" ${noteBy(x.n + 1) ? '' : 'disabled'}>다음 ▶</button>
+      ${epsOf(x.n).map((e, i) => `<button class="btn podb" data-e="${e.id}">🎙 팟캐스트${epsOf(x.n).length > 1 ? ' ' + (i + 1) : ''}</button>`).join('')}
       <button class="btn ghost" id="lis">🎧 듣기</button>
       <button class="btn ghost" id="crd">🃏 암기</button>
     </div><div class="note" id="note"><div class="empty">불러오는 중…</div></div>
@@ -189,7 +190,8 @@ async function vNote(n) {
       </div></div>`;
   $('#prev').onclick = () => go('note/' + (x.n - 1), true);
   $('#next').onclick = () => go('note/' + (x.n + 1), true);
-  $('#lis').onclick = () => { listenState.src = 'one:' + x.n; go('listen'); };
+  $('#lis').onclick = () => { listenState.mode = 'tts'; listenState.src = 'one:' + x.n; go('listen'); };
+  $$('.podb').forEach(b => b.onclick = () => { podPlay(b.dataset.e); listenState.mode = 'pod'; go('listen'); });
   $('#crd').onclick = () => { cardState.scope = 'one:' + x.n; go('cards'); };
   $$('.rate .btn').forEach(b => b.onclick = () => { const g = rate(x.n, b.dataset.r); toast(`${g}일 뒤에 다시 보여 드릴게요`); vNote(x.n); });
   prog[x.n] = Object.assign(prog[x.n] || {}, { views: (prog[x.n]?.views || 0) + 1 }); saveProg(); markStudy();
@@ -320,8 +322,8 @@ function speakNext() {
   updPlayer(); speechSynthesis.speak(u);
 }
 function play() { if (!('speechSynthesis' in window)) return toast('이 브라우저는 음성 읽기를 지원하지 않아요');
-  speechSynthesis.cancel(); listenState.playing = true; speakNext(); }
-function stop() { listenState.playing = false; speechSynthesis.cancel(); updPlayer(); }
+  pod.pause(); speechSynthesis.cancel(); listenState.playing = true; speakNext(); }
+function stop() { listenState.playing = false; if ('speechSynthesis' in window) speechSynthesis.cancel(); updPlayer(); }
 function updPlayer() {
   const S = listenState, now = $('#now'); if (!now) return;
   const p = S.parts[S.i];
@@ -331,10 +333,12 @@ function updPlayer() {
 function vListen(reset = true) {
   setTitle('듣기'); setTab('listen');
   const S = listenState;
+  if (!S.mode) S.mode = podNotes().length ? 'pod' : 'tts';
+  if (S.mode === 'pod') return vPod();
   if (reset || !S.parts.length || S.built !== S.src) { stop(); S.parts = buildParts(S.src); S.i = 0; S.built = S.src; }
-  view.innerHTML = `
+  view.innerHTML = `${modeSeg()}
     <div class="card player">
-      <h2>🎧 출퇴근 듣기</h2>
+      <h2>🎧 기계 음성으로 듣기</h2>
       <select id="src" style="width:100%">${listenSources().map(([k, l]) => `<option value="${k}" ${k === S.src ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
       <div class="now" id="now"></div>
       <div class="ctl">
@@ -344,6 +348,7 @@ function vListen(reset = true) {
       <label class="opt">목소리 <select id="vc">${voices.length ? voices.map(v => `<option ${v.name === setg.voice ? 'selected' : ''}>${esc(v.name)}</option>`).join('') : '<option>기본 한국어 음성</option>'}</select></label>
       <p class="muted">예상문제 → 핵심 키워드 → 10점 압축 답안 순서로 읽어 줍니다. 휴대폰 화면이 꺼지면 멈출 수 있어요(브라우저 제약). 한국어 음성이 없으면 휴대폰 설정 &gt; 텍스트 음성 변환에서 Google 한국어 음성을 내려받으세요.</p>
     </div>`;
+  bindModeSeg();
   $('#src').onchange = e => { S.src = e.target.value; vListen(true); };
   $('#pp').onclick = () => S.playing ? stop() : play();
   $('#pv').onclick = () => { S.i = Math.max(0, S.i - 1); S.playing ? play() : updPlayer(); };
@@ -352,6 +357,137 @@ function vListen(reset = true) {
   $('#rt').onchange = () => { if (S.playing) play(); };
   $('#vc').onchange = e => { setg.voice = e.target.value; store.set('sn.set', setg); if (S.playing) play(); };
   updPlayer();
+}
+
+/* ---------- 팟캐스트 (NotebookLM 음성) — 회차(에피소드) 단위, 노트에 연결 ---------- */
+const pod = $('#pod');
+const podState = { id: null, lastSave: 0 };
+let podPos = store.get('sn.podpos2', {});   // { 회차id: 초 }
+let podDone = store.get('sn.poddone2', {}); // { 회차id: 날짜 }
+const podNotes = () => DATA.podcasts || [];
+const epBy = id => podNotes().find(e => e.id === id);
+const epsOf = n => podNotes().filter(e => e.note === +n);
+const epSub = e => { const x = e.note && noteBy(e.note); return x ? `${x.n}. ${x.topic}` : '노트 연결 없음'; };
+const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(ss).padStart(2, '0'); };
+function podPlay(id, autoplay = true) {
+  const e = epBy(id); if (!e) return;
+  stop();
+  if (podState.id !== e.id) {
+    podState.id = e.id; pod.src = e.file; pod.playbackRate = setg.podRate || 1;
+    pod.addEventListener('loadedmetadata', () => {
+      pod.playbackRate = setg.podRate || 1;
+      const p = podPos[e.id]; if (p && p < pod.duration - 15) pod.currentTime = p;
+    }, { once: true });
+  }
+  if (autoplay) pod.play().catch(() => toast('재생을 시작하지 못했어요. 다시 눌러 주세요'));
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: e.title, artist: '기술사 서브노트', album: epSub(e),
+      artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+  }
+  updMini();
+}
+function podNext(dir) {
+  const L = podNotes(), i = L.findIndex(e => e.id === podState.id), y = L[i + dir];
+  if (y) { podPlay(y.id); if (location.hash.startsWith('#listen')) vPod(); } else toast(dir > 0 ? '마지막 회차예요' : '첫 회차예요');
+}
+if ('mediaSession' in navigator) {
+  const ms = navigator.mediaSession, H = (a, f) => { try { ms.setActionHandler(a, f); } catch { } };
+  H('play', () => pod.play()); H('pause', () => pod.pause());
+  H('seekbackward', () => pod.currentTime = Math.max(0, pod.currentTime - 15));
+  H('seekforward', () => pod.currentTime = Math.min(pod.duration || 0, pod.currentTime + 15));
+  H('previoustrack', () => podNext(-1)); H('nexttrack', () => podNext(1));
+}
+pod.addEventListener('timeupdate', () => {
+  if (podState.id == null) return;
+  const now = Date.now();
+  if (now - podState.lastSave > 4000) { podPos[podState.id] = pod.currentTime; store.set('sn.podpos2', podPos); podState.lastSave = now; }
+  const sk = $('#seek'); if (sk && !sk.dragging) { sk.max = pod.duration || 0; sk.value = pod.currentTime; $('#tcur').textContent = fmt(pod.currentTime); $('#tdur').textContent = fmt(pod.duration); }
+});
+pod.addEventListener('play', updMini); pod.addEventListener('pause', updMini);
+pod.addEventListener('ended', () => {
+  podPos[podState.id] = 0; store.set('sn.podpos2', podPos);
+  podDone[podState.id] = today(); store.set('sn.poddone2', podDone); markStudy();
+  if (setg.podAuto) podNext(1); else { updMini(); toast('다 들었어요'); }
+});
+pod.addEventListener('error', () => { if (podState.id != null) toast(navigator.onLine ? '음성 파일을 불러오지 못했어요' : '오프라인이에요. 이 회차를 미리 저장해 두면 들을 수 있어요'); });
+function updMini() {
+  const m = $('#mini'), on = podState.id != null && pod.src;
+  m.hidden = !on; document.body.classList.toggle('has-mini', !!on);
+  if (!on) return;
+  $('#miniT').textContent = '🎙 ' + (epBy(podState.id)?.title || '');
+  $('#miniP').textContent = pod.paused ? '▶' : '⏸';
+  const pp = $('#podPP'); if (pp) pp.textContent = pod.paused ? '▶' : '⏸';
+}
+$('#miniT').onclick = () => { listenState.mode = 'pod'; go('listen'); };
+$('#miniP').onclick = () => pod.paused ? pod.play() : pod.pause();
+$('#miniX').onclick = () => { pod.pause(); podState.id = null; pod.removeAttribute('src'); pod.load(); updMini(); };
+const absUrl = e => new URL(e.file, location.href).href;
+async function savedSet() { try { const k = await (await caches.open('audio-v1')).keys(); return new Set(k.map(r => r.url)); } catch { return new Set(); } }
+async function podSave(e, btn) {
+  try {
+    btn.disabled = true; btn.textContent = '저장 중…';
+    await navigator.storage?.persist?.().catch(() => { });
+    const r = await fetch(e.file, { cache: 'no-store' }); if (!r.ok) throw 0;
+    await (await caches.open('audio-v1')).put(absUrl(e), r);
+    toast('이 회차를 폰에 저장했어요. 오프라인에서도 들을 수 있어요');
+  } catch { toast('저장하지 못했어요'); }
+  vPod();
+}
+async function podUnsave(e) { await (await caches.open('audio-v1')).delete(absUrl(e)); toast('저장을 지웠어요'); vPod(); }
+const modeSeg = () => `<div class="seg" id="lmode"><button data-m="pod" class="${listenState.mode === 'pod' ? 'on' : ''}">🎙 팟캐스트 (${podNotes().length})</button><button data-m="tts" class="${listenState.mode === 'tts' ? 'on' : ''}">🤖 기계 음성</button></div>`;
+function bindModeSeg() { $$('#lmode button').forEach(b => b.onclick = () => { listenState.mode = b.dataset.m; vListen(true); }); }
+async function vPod() {
+  setTitle('듣기 · 팟캐스트'); setTab('listen');
+  const L = podNotes();
+  if (!L.length) {
+    view.innerHTML = modeSeg() + `<div class="card"><div class="empty">아직 올라온 팟캐스트가 없어요.<br>PC에서 <b>tools/compress_audio.py</b>로 음성 파일을 넣으면 여기에 나타나요.</div></div>`;
+    return bindModeSeg();
+  }
+  const cur = epBy(podState.id) || L[0];
+  const S = await savedSet(), isSaved = e => S.has(absUrl(e));
+  const rates = [0.8, 1, 1.2, 1.4, 1.6, 1.8, 2];
+  view.innerHTML = modeSeg() + `
+    <div class="card pod-now">
+      <div class="ttl">${esc(cur.title)}</div>
+      <div class="sub">${esc(epSub(cur))}${cur.minutes ? ` · 약 ${cur.minutes}분` : ''}</div>
+      <input type="range" class="seek" id="seek" min="0" step="1" value="0">
+      <div class="times"><span id="tcur">0:00</span><span id="tdur">${cur.minutes ? fmt(cur.minutes * 60) : '--:--'}</span></div>
+      <div class="ctl" style="display:flex;gap:8px;justify-content:center;margin:10px 0">
+        <button class="btn ghost" id="b15">↺15</button><button class="btn" id="podPP" style="min-width:72px;font-size:20px">▶</button><button class="btn ghost" id="f15">15↻</button>
+      </div>
+      <div class="row" style="justify-content:space-between">
+        <label class="muted">속도 <select id="prate">${rates.map(r => `<option value="${r}" ${r === (setg.podRate || 1) ? 'selected' : ''}>${r}×</option>`).join('')}</select></label>
+        <label class="muted"><input type="checkbox" id="pauto" ${setg.podAuto ? 'checked' : ''}> 다음 회차 이어 듣기</label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        ${cur.note ? '<button class="btn ghost" id="pnote">📄 노트 보기</button>' : ''}
+        ${isSaved(cur) ? `<button class="btn ghost" id="punsave">저장됨 ✓ (지우기)</button>` : `<button class="btn ghost" id="psave">⬇ 폰에 저장</button>`}
+      </div>
+      <p class="muted">화면을 꺼도 계속 재생되고, 잠금화면·이어폰 버튼으로 조작할 수 있어요.</p>
+    </div>
+    <div class="card"><h2>팟캐스트 목록 · ${L.length}개 <span class="muted">(노트 순서)</span></h2>
+      ${L.map(e => {
+        const pct = podDone[e.id] && !podPos[e.id] ? 100 : (e.minutes && podPos[e.id] ? Math.min(100, podPos[e.id] / (e.minutes * 60) * 100) : 0);
+        return `<div class="item pitem ${e.id === cur.id ? 'on' : ''}" data-p="${e.id}"><div class="no">${e.note || '·'}</div>
+          <div class="tt"><b>${esc(e.title)}</b><small>${esc(epSub(e))}${e.minutes ? ` · ${e.minutes}분` : ''}${isSaved(e) ? '<span class="saved">● 저장됨</span>' : ''}${podDone[e.id] ? ' · 다 들음' : ''}</small>
+          <div class="pg"><i style="width:${pct.toFixed(0)}%"></i></div></div></div>`; }).join('')}
+    </div>`;
+  bindModeSeg();
+  if (podState.id !== cur.id) podPlay(cur.id, false);
+  const sk = $('#seek');
+  sk.oninput = () => { sk.dragging = true; $('#tcur').textContent = fmt(+sk.value); };
+  sk.onchange = () => { pod.currentTime = +sk.value; sk.dragging = false; };
+  if (pod.duration) { sk.max = pod.duration; sk.value = pod.currentTime; $('#tcur').textContent = fmt(pod.currentTime); $('#tdur').textContent = fmt(pod.duration); }
+  $('#podPP').onclick = () => { stop(); pod.paused ? pod.play().catch(() => toast('재생을 시작하지 못했어요')) : pod.pause(); };
+  $('#b15').onclick = () => pod.currentTime = Math.max(0, pod.currentTime - 15);
+  $('#f15').onclick = () => pod.currentTime = Math.min(pod.duration || 0, pod.currentTime + 15);
+  $('#prate').onchange = e => { setg.podRate = +e.target.value; pod.playbackRate = setg.podRate; store.set('sn.set', setg); };
+  $('#pauto').onchange = e => { setg.podAuto = e.target.checked; store.set('sn.set', setg); };
+  $('#pnote') && ($('#pnote').onclick = () => go('note/' + cur.note));
+  $('#psave') && ($('#psave').onclick = ev => podSave(cur, ev.target));
+  $('#punsave') && ($('#punsave').onclick = () => podUnsave(cur));
+  $$('.pitem').forEach(el => el.onclick = () => { podPlay(el.dataset.p); vPod(); });
+  updMini();
 }
 
 /* ---------- 설정 ---------- */

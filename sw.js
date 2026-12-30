@@ -2,7 +2,7 @@
    - 앱 화면(셸): 설치 시 미리 저장
    - data/index.json: 네트워크 우선(새 노트 반영), 실패 시 저장본
    - 노트·그림: 저장본 우선, 뒤에서 갱신 */
-const VERSION = 'v1-2026-12-30';
+const VERSION = 'v3-2026-12-30';
 const SHELL = 'shell-' + VERSION;
 const CONTENT = 'content-v1';
 const SHELL_FILES = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest',
@@ -24,6 +24,22 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   const path = url.pathname;
+
+  // 팟캐스트: '폰에 저장'한 회차는 저장본에서 구간(Range) 단위로 내어 줌 → 오프라인 재생·탐색 가능
+  if (path.includes('/audio/')) {
+    e.respondWith((async () => {
+      const hit = await (await caches.open('audio-v1')).match(url.origin + url.pathname);
+      if (!hit) return fetch(req);
+      const buf = await hit.arrayBuffer(), size = buf.byteLength, type = hit.headers.get('Content-Type') || 'audio/mp4';
+      const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || '');
+      if (!m) return new Response(buf, { status: 200, headers: { 'Content-Type': type, 'Content-Length': String(size), 'Accept-Ranges': 'bytes' } });
+      let start = m[1] ? +m[1] : size - +m[2], end = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+      if (!m[1]) start = Math.max(0, start);
+      return new Response(buf.slice(start, end + 1), { status: 206, headers: { 'Content-Type': type, 'Content-Length': String(end - start + 1),
+        'Content-Range': `bytes ${start}-${end}/${size}`, 'Accept-Ranges': 'bytes' } });
+    })());
+    return;
+  }
 
   if (path.endsWith('/data/index.json')) {
     e.respondWith(fetch(req).then(res => {
