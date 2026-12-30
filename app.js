@@ -115,10 +115,10 @@ function vToday() {
   bindItems();
   $$('.item[data-sys]').forEach(el => el.onclick = () => go('sys/' + el.dataset.sys));
   $('#openLast').onclick = () => go('note/' + last.n);
-  $('#cardLast').onclick = () => { cardState.scope = 'one:' + last.n; go('cards'); };
+  $('#cardLast').onclick = () => { startCards('one:' + last.n); };
   $('#listenLast').onclick = () => { if (epsOf(last.n).length) { podPlay(epsOf(last.n)[0].id); listenState.mode = 'pod'; } else { listenState.mode = 'tts'; listenState.src = 'one:' + last.n; } go('listen'); };
-  $('#startDue') && ($('#startDue').onclick = () => { cardState.scope = 'due'; go('cards'); });
-  $('#startNew') && ($('#startNew').onclick = () => { cardState.scope = 'new'; go('cards'); });
+  $('#startDue') && ($('#startDue').onclick = () => { startCards('due'); });
+  $('#startNew') && ($('#startNew').onclick = () => { startCards('new'); });
 }
 
 /* ---------- 목록 ---------- */
@@ -192,7 +192,7 @@ async function vNote(n) {
   $('#next').onclick = () => go('note/' + (x.n + 1), true);
   $('#lis').onclick = () => { listenState.mode = 'tts'; listenState.src = 'one:' + x.n; go('listen'); };
   $$('.podb').forEach(b => b.onclick = () => { podPlay(b.dataset.e); listenState.mode = 'pod'; go('listen'); });
-  $('#crd').onclick = () => { cardState.scope = 'one:' + x.n; go('cards'); };
+  $('#crd').onclick = () => { startCards('one:' + x.n); };
   $$('.rate .btn').forEach(b => b.onclick = () => { const g = rate(x.n, b.dataset.r); toast(`${g}일 뒤에 다시 보여 드릴게요`); vNote(x.n); });
   prog[x.n] = Object.assign(prog[x.n] || {}, { views: (prog[x.n]?.views || 0) + 1 }); saveProg(); markStudy();
   try {
@@ -214,6 +214,7 @@ async function vSys(id) {
 
 /* ---------- 암기 카드 ---------- */
 const cardState = { mode: 'kw', scope: 'due', queue: [], picks: [], i: 0, shown: false };
+function startCards(scope) { cardState.scope = scope; cardState.queue = []; go('cards'); }
 function buildQueue(scope) {
   const N = DATA.notes;
   if (scope.startsWith('one:')) return [+scope.slice(4)];
@@ -546,10 +547,10 @@ async function vSettings() {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `서브노트_진도_${today()}.json`; a.click();
   };
   $('#imp').onchange = async e => {
-    try { const j = JSON.parse(await e.target.files[0].text()); prog = j.prog || {}; days = j.days || []; saveProg(); store.set('sn.days', days); toast('진도를 가져왔어요'); vSettings(); }
+    try { const j = JSON.parse(await e.target.files[0].text()); prog = j.prog || {}; days = j.days || []; saveProg(); store.set('sn.days', days); cardState.queue = []; toast('진도를 가져왔어요'); vSettings(); }
     catch { toast('파일을 읽지 못했어요'); }
   };
-  $('#rst').onclick = () => { if (confirm('모든 학습 기록을 지울까요?')) { prog = {}; days = []; saveProg(); store.set('sn.days', days); toast('초기화했어요'); } };
+  $('#rst').onclick = () => { if (confirm('모든 학습 기록을 지울까요?')) { prog = {}; days = []; saveProg(); store.set('sn.days', days); cardState.queue = []; toast('초기화했어요'); } };
   $('#upd').onclick = async () => { await loadData(true); toast(`최신 상태예요 · 노트 ${DATA.notes.length}개`); vSettings(); };
 }
 
@@ -561,7 +562,7 @@ function go(h, replace) {
 function route() {
   if (!DATA) return;
   const [p, a] = location.hash.replace(/^#/, '').split('/');
-  ({ list: vList, note: () => vNote(a), sys: () => vSys(a), cards: () => vCards(true), listen: () => vListen(false), settings: vSettings }[p] || vToday)();
+  ({ list: vList, note: () => vNote(a), sys: () => vSys(a), cards: () => vCards(cardState.i >= cardState.queue.length), listen: () => vListen(false), settings: vSettings }[p] || vToday)();
 }
 window.addEventListener('hashchange', route);
 $('#backBtn').onclick = () => history.length > 1 ? history.back() : go('list');
