@@ -310,7 +310,7 @@ function buildParts(src) {
 }
 let voices = [];
 function loadVoices() { voices = (speechSynthesis.getVoices() || []).filter(v => /^ko/i.test(v.lang)); }
-if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (location.hash.startsWith('#listen')) vListen(false); }; }
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (DATA && location.hash.startsWith('#listen')) vListen(false); }; }
 function speakNext() {
   const S = listenState;
   if (!S.playing) return;
@@ -426,7 +426,8 @@ function updMini() {
 }
 $('#miniT').onclick = () => { listenState.mode = 'pod'; go('listen'); };
 $('#miniP').onclick = () => pod.paused ? pod.play() : pod.pause();
-$('#miniX').onclick = () => { savePos(); pod.pause(); podState.id = null; pod.removeAttribute('src'); pod.load(); updMini(); };
+function closePod() { pod.pause(); podState.id = null; pod.removeAttribute('src'); pod.load(); updMini(); }
+$('#miniX').onclick = () => { savePos(); closePod(); };
 const absUrl = e => new URL(e.file, location.href).href;
 async function savedSet() { try { const k = await (await caches.open('audio-v1')).keys(); return new Set(k.map(r => r.url)); } catch { return new Set(); } }
 async function podSave(e, btn) {
@@ -498,7 +499,7 @@ async function vPod() {
 
 /* ---------- 설정 ---------- */
 let installEvt = null;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (location.hash.startsWith('#settings')) vSettings(); });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (DATA && location.hash.startsWith('#settings')) vSettings(); });
 function allContentUrls() {
   const U = [];
   DATA.notes.forEach(x => { U.push(x.page); x.figs.forEach(f => U.push('notes/' + f)); });
@@ -562,7 +563,7 @@ async function vSettings() {
       toast('진도를 가져왔어요'); vSettings(); }
     catch { toast('파일을 읽지 못했어요'); }
   };
-  $('#rst').onclick = () => { if (confirm('모든 학습 기록을 지울까요?')) { prog = {}; days = []; saveProg(); store.set('sn.days', days); cardState.queue = []; toast('초기화했어요'); } };
+  $('#rst').onclick = () => { if (confirm('팟캐스트 재생 기록까지 모든 학습 기록을 지울까요?')) { closePod(); podPos = {}; podDone = {}; store.set('sn.podpos2', podPos); store.set('sn.poddone2', podDone); prog = {}; days = []; saveProg(); store.set('sn.days', days); cardState.queue = []; toast('초기화했어요'); } };
   $('#upd').onclick = async () => { await loadData(true); toast(`최신 상태예요 · 노트 ${DATA.notes.length}개`); vSettings(); };
 }
 
