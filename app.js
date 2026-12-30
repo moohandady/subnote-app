@@ -543,11 +543,18 @@ async function vSettings() {
   $('#save').onclick = e => saveAll(e.target);
   $('#fs').oninput = e => { setg.fs = +e.target.value; document.documentElement.style.setProperty('--fs', setg.fs + 'px'); store.set('sn.set', setg); };
   $('#exp').onclick = () => {
-    const blob = new Blob([JSON.stringify({ prog, days, setg, at: new Date().toISOString() }, null, 1)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ prog, days, setg, podPos, podDone, at: new Date().toISOString() }, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `서브노트_진도_${today()}.json`; a.click();
   };
   $('#imp').onchange = async e => {
-    try { const j = JSON.parse(await e.target.files[0].text()); prog = j.prog || {}; days = j.days || []; saveProg(); store.set('sn.days', days); cardState.queue = []; toast('진도를 가져왔어요'); vSettings(); }
+    try { const j = JSON.parse(await e.target.files[0].text());
+      if (!j?.prog) throw 0;   // 진도 파일이 아니면 기존 기록을 건드리지 않는다
+      prog = j.prog; days = j.days || []; saveProg(); store.set('sn.days', days); cardState.queue = [];
+      if (j.setg) { Object.assign(setg, j.setg); store.set('sn.set', setg); document.documentElement.style.setProperty('--fs', setg.fs + 'px'); pod.playbackRate = setg.podRate || 1; }
+      // 예전 백업에는 팟캐스트 기록이 없으므로, 있을 때만 바꾼다
+      if (j.podPos) { podPos = j.podPos; store.set('sn.podpos2', podPos); }
+      if (j.podDone) { podDone = j.podDone; store.set('sn.poddone2', podDone); }
+      toast('진도를 가져왔어요'); vSettings(); }
     catch { toast('파일을 읽지 못했어요'); }
   };
   $('#rst').onclick = () => { if (confirm('모든 학습 기록을 지울까요?')) { prog = {}; days = []; saveProg(); store.set('sn.days', days); cardState.queue = []; toast('초기화했어요'); } };

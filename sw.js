@@ -2,7 +2,7 @@
    - 앱 화면(셸): 설치 시 미리 저장
    - data/index.json: 네트워크 우선(새 노트 반영), 실패 시 저장본
    - 노트·그림: 저장본 우선, 뒤에서 갱신 */
-const VERSION = 'v5-2026-12-31';
+const VERSION = 'v6-2026-12-31';
 const SHELL = 'shell-' + VERSION;
 const CONTENT = 'content-v1';
 const SHELL_FILES = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest',
