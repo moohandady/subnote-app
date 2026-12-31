@@ -43,6 +43,14 @@ function recommend() {
   return DATA.notes.slice().sort((a, b) => tried.has(a.n) - tried.has(b.n) || b.count - a.count || a.n - b.n)[0].n;
 }
 // 노트에서 모범답안을 [구성 번호, 한 줄] 목록으로 뽑는다
+async function loadFigs(x) {
+  const res = await fetch(x.page); if (!res.ok) throw 0;
+  const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+  return [...doc.querySelectorAll('.fig')].map(e => {
+    const img = e.querySelector('img');
+    return { src: img && 'notes/' + img.getAttribute('src'), cap: e.textContent.replace(/\s+/g, ' ').trim() };
+  });
+}
 async function buildModel(x, pts) {
   if (pts === 10) return { lines: x.short.map((s, i) => [i === 0 ? 0 : i === x.short.length - 1 ? 2 : 1, s]), figs: [] };
   const res = await fetch(x.page); if (!res.ok) throw 0;
@@ -62,10 +70,11 @@ async function buildModel(x, pts) {
   return { lines, figs };
 }
 async function startWrite(n, pts, level) {
-  if (level === 4) return startSession([newItem(n, pts)], LIMIT[pts], false);
+  const figs = await loadFigs(noteBy(n)).catch(() => []);
+  if (level === 4) return startSession([Object.assign(newItem(n, pts), { level, figs, figStrokes: figs.map(() => []) })], LIMIT[pts], false);
   try {
     const m = await buildModel(noteBy(n), pts);
-    startSession([Object.assign(newItem(n, pts), { level, model: m.lines, figs: m.figs, lines: m.lines.map(() => '') })], 0, false);
+    startSession([Object.assign(newItem(n, pts), { level, model: m.lines, figs, figStrokes: figs.map(() => []), lines: m.lines.map(() => '') })], 0, false);
   } catch { toast('모범답안을 불러오지 못했어요'); }
 }
 // 가릴 단어는 늘 같게 정해서, 다시 열어도 빈칸 위치가 바뀌지 않는다
@@ -107,6 +116,7 @@ function mockList(pts, count) {
 
 function vWrite(a) {
   setTab('write');
+  document.body.classList.remove('drawing');
   if (a === 'run') return draft ? vRun() : go('write', true);
   if (a) return vReview(+a);
   setTitle('답안훈련');
@@ -153,10 +163,10 @@ function vWrite(a) {
   $$('.item[data-a]').forEach(el => el.onclick = () => go('write/' + el.dataset.a));
 }
 
-/* ---------- 그림판 (좌표는 1000×700 기준) ---------- */
+/* ---------- 그림판 (가로 1000 기준, 세로는 캔버스 높이) ---------- */
 function paint(cv, strokes) {
   const c = cv.getContext('2d');
-  c.clearRect(0, 0, 1000, 700);
+  c.clearRect(0, 0, cv.width, cv.height);
   c.lineWidth = 4; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#1d1d1d';
   strokes.forEach(s => {
     c.beginPath(); c.moveTo(s[0], s[1]);
@@ -166,11 +176,57 @@ function paint(cv, strokes) {
 }
 function bindPad(cv, strokes, onChange) {
   let cur = null;
-  const pt = e => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 1000), Math.round((e.clientY - r.top) / r.height * 700)]; };
+  const pt = e => { const r = cv.getBoundingClientRect(); // 90도 돌려 그리는 중이면 화면의 세로가 그림의 가로가 된다
+    const [u, v] = cv.closest('.figp.big.turn') ? [(e.clientY - r.top) / r.height, (r.right - e.clientX) / r.width]
+      : [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+    return [Math.round(u * cv.width), Math.round(v * cv.height)]; };
   cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); cur = pt(e); strokes.push(cur); paint(cv, strokes); };
   cv.onpointermove = e => { if (!cur) return; cur.push(...pt(e)); paint(cv, strokes); };
   cv.onpointerup = cv.onpointercancel = () => { if (cur) { cur = null; onChange(); } };
   paint(cv, strokes);
+}
+
+/* ---------- 모범 그림 따라 그리기 ---------- */
+const FIG_HINT = { 1: '그림 위에 그대로 따라 그리세요', 2: '아주 옅은 밑그림을 보고 그리세요', 3: '안 보고 그리다가 막히면 3초만 보세요', 4: '안 보고 그리세요. 제출하면 비교할 수 있어요' };
+const drawn = q => q.strokes.length || q.figStrokes?.some(f => f.length);
+function figHTML(it, review) {
+  return it.figs.map((f, k) => `<div class="figp" data-f="${k}">
+    <div class="muted">${esc(f.cap)}</div>
+    <div class="figbox ${review ? 'rev' : 'lv' + (it.level || 4)}">
+      <img src="${esc(f.src || '')}" alt="모범답안 그림"><canvas class="pad ${review ? 'view' : ''}" width="1000" height="700"></canvas>
+    </div>
+    ${review ? (f.src ? '<div class="muted">모범 그림</div><img class="model-fig" src="' + esc(f.src) + '" alt="모범 그림">' : '') : `<div class="row" style="margin-top:6px">
+      <button class="btn f-big">크게 그리기</button><button class="btn ghost f-undo">한 획 지우기</button><button class="btn ghost f-wipe">모두 지우기</button>
+      ${it.level === 3 ? '<button class="btn ghost f-peek">3초 보기</button>' : ''}</div>`}
+  </div>`).join('');
+}
+function bindFigs(root, it, review) {
+  $$('.figp', root).forEach(el => {
+    const k = +el.dataset.f, box = $('.figbox', el), img = $('img', box), cv = $('canvas', box);
+    const strokes = it.figStrokes[k];
+    const missing = () => { box.classList.add('nofig'); $('.muted', el).insertAdjacentHTML('beforeend', '<br>그림 파일이 아직 없어요. 설명을 보고 그려 보세요.'); paint(cv, strokes); };
+    // 그림 비율에 맞춰 캔버스 높이를 정해야 선이 같은 자리에 남는다
+    const sized = () => { cv.height = Math.round(1000 * img.naturalHeight / img.naturalWidth); box.style.aspectRatio = `1000 / ${cv.height}`; paint(cv, strokes); };
+    if (!img.getAttribute('src')) missing();
+    else if (img.complete) img.naturalWidth ? sized() : missing();
+    else { img.onload = sized; img.onerror = missing; }
+    if (review) return paint(cv, strokes);
+    bindPad(cv, strokes, saveDraft);
+    $('.f-big', el).onclick = e => {
+      const on = el.classList.toggle('big');
+      e.target.textContent = on ? '닫기' : '크게 그리기';
+      el.classList.toggle('turn', on && innerHeight > innerWidth && cv.width > cv.height);
+      document.body.classList.toggle('drawing', on);
+      box.style.width = '';
+      if (!on) return;
+      // 버튼 줄(72px)과 여백을 뺀 화면에 그림 전체가 들어가는 가장 큰 크기
+      const W = innerWidth - 16, H = innerHeight - 88, k = cv.width / cv.height;
+      box.style.width = (el.classList.contains('turn') ? Math.min(H, W * k) : Math.min(W, H * k)) + 'px';
+    };
+    $('.f-undo', el).onclick = () => { strokes.pop(); paint(cv, strokes); saveDraft(); };
+    $('.f-wipe', el).onclick = () => { if (strokes.length && confirm('이 그림을 모두 지울까요?')) { strokes.length = 0; paint(cv, strokes); saveDraft(); } };
+    $('.f-peek', el) && ($('.f-peek', el).onclick = () => { box.classList.add('peek'); setTimeout(() => box.classList.remove('peek'), 3000); });
+  });
 }
 
 /* ---------- 쓰기 화면 ---------- */
@@ -181,17 +237,18 @@ function vRun() {
   const traceBody = () => PARTS[it.pts].map((p, s) => {
     const rows = it.model.map(([sec, t], i) => sec !== s ? '' : `<div class="trace"><div class="ghost">${traceHTML(t, it.level, x.keywords, it.lines[i])}</div><textarea class="ln" data-i="${i}" spellcheck="false" autocapitalize="off" aria-label="${esc(p.h)} 덧쓰기">${esc(it.lines[i])}</textarea></div>`).join('');
     return rows ? `<div class="card"><h2>${p.h}</h2>${rows}</div>` : '';
-  }).join('') + (it.figs.length ? `<div class="card"><details ${it.level === 1 ? 'open' : ''}><summary>답안에 그릴 그림</summary>${it.figs.map(f => `<div class="fig">${f.src ? `<img src="${esc(f.src)}" alt="모범답안 그림" style="width:100%">` : ''}<div class="muted">${esc(f.cap)}</div></div>`).join('')}</details></div>` : '');
+  }).join('');
   view.innerHTML = `
     <div class="notebar wbar">
       <b id="wtimer"></b><span class="muted" id="wcount"></span>
       <button class="btn" id="wsubmit" style="margin-left:auto">제출</button>
     </div>
-    ${draft.items.length > 1 ? `<div class="chips" id="wnav">${draft.items.map((q, i) => `<button class="chip ${i === draft.cur ? 'on' : ''}" data-i="${i}">${i + 1}번${q.text.some(t => t.trim()) || q.strokes.length ? ' ✓' : ''}</button>`).join('')}</div>` : ''}
+    ${draft.items.length > 1 ? `<div class="chips" id="wnav">${draft.items.map((q, i) => `<button class="chip ${i === draft.cur ? 'on' : ''}" data-i="${i}">${i + 1}번${q.text.some(t => t.trim()) || drawn(q) ? ' ✓' : ''}</button>`).join('')}</div>` : ''}
     <div class="card"><div class="muted">${it.pts}점</div><div class="qtext">${esc(qOf(x, it.pts))}</div></div>
     ${it.model ? traceBody() : PARTS[it.pts].map((p, i) => `<div class="card"><h2>${p.h}</h2>
       <textarea class="ans" data-i="${i}" rows="${p.rows}" placeholder="">${esc(it.text[i])}</textarea></div>`).join('')}
-    <div class="card"><h2>그림</h2><canvas class="pad" id="pad" width="1000" height="700"></canvas>
+    ${it.figs?.length ? `<div class="card"><h2>그림 연습</h2><p class="muted">${FIG_HINT[it.level || 4]}</p>${figHTML(it)}</div>` : ''}
+    <div class="card"><h2>${it.figs?.length ? '자유 그림' : '그림'}</h2><canvas class="pad" id="pad" width="1000" height="700"></canvas>
       <div class="row" style="margin-top:8px"><button class="btn ghost" id="undo">한 획 지우기</button><button class="btn ghost" id="wipe">모두 지우기</button></div></div>
     <button class="btn ghost block" id="quit" style="color:var(--bad)">쓰기 그만두기</button>`;
   const count = () => $('#wcount').textContent = `${it.text.join('').replace(/\s/g, '').length}자`;
@@ -209,7 +266,7 @@ function vRun() {
     t.onfocus = t.onblur = t.onkeyup = t.onclick = draw;
     t.onselect = draw;
   });
-  fixMissingImages(view);
+  if (it.figs?.length) { it.figStrokes ||= it.figs.map(() => []); bindFigs(view, it); }
   const cv = $('#pad'); bindPad(cv, it.strokes, saveDraft);
   $('#undo').onclick = () => { it.strokes.pop(); paint(cv, it.strokes); saveDraft(); };
   $('#wipe').onclick = () => { if (it.strokes.length && confirm('그림을 모두 지울까요?')) { it.strokes.length = 0; paint(cv, it.strokes); saveDraft(); } };
@@ -227,7 +284,7 @@ function tick() {
 }
 setInterval(tick, 1000);
 function submitDraft() {
-  const empty = draft.items.filter(q => !q.text.some(t => t.trim()) && !q.strokes.length).length;
+  const empty = draft.items.filter(q => !q.text.some(t => t.trim()) && !drawn(q)).length;
   if (!confirm(empty ? `비어 있는 문제가 ${empty}개 있어요. 제출할까요?` : '답안을 제출할까요? 제출하면 고칠 수 없어요.')) return;
   const rec = { id: Date.now(), at: today(), used: elapsed(), limit: draft.limit, items: draft.items };
   answers.push(rec); answers = answers.slice(-60); saveAnswers();
@@ -267,6 +324,7 @@ function vReview(id) {
         <h3>내 답안</h3>
         ${PARTS[it.pts].map((p, i) => `<b>${p.h}</b><div class="mine">${esc(it.text[i]) || '<span class="muted">(비어 있음)</span>'}</div>`).join('')}
         ${it.strokes.length ? '<canvas class="pad view" width="1000" height="700"></canvas>' : ''}
+        ${it.figs?.length ? `<h3>그림 비교</h3><p class="muted">축·구성요소·화살표·라벨이 빠지지 않았는지 확인하세요.</p>${figHTML(Object.assign(it, { figStrokes: it.figStrokes || it.figs.map(() => []) }), true)}` : ''}
         <h3>채점 핵심 키워드</h3>
         <div class="checks">${x.keywords.map((w, i) => `<label><input type="checkbox" class="kw" value="${i}" ${hit.includes(i) ? 'checked' : ''}> ${esc(w)}</label>`).join('')}</div>
         <h3>구성 점검</h3>
@@ -280,8 +338,9 @@ function vReview(id) {
     <button class="btn ghost block" id="gdel" style="margin-top:8px;color:var(--bad)">이 답안 지우기</button>`;
   $('#gnext') && ($('#gnext').onclick = () => startWrite(tr.n, tr.pts, next));
   $$('.rv').forEach(card => {
-    const it = rec.items[+card.dataset.k], x = noteBy(it.n), cv = $('canvas', card);
+    const it = rec.items[+card.dataset.k], x = noteBy(it.n), cv = $(':scope > canvas', card);
     if (cv) paint(cv, it.strokes);
+    if (it.figs?.length) bindFigs(card, it, true);
     const m = $('.model', card);
     if (m) $('details', card).ontoggle = async () => {
       if (m.dataset.done || !$('details', card).open) return;

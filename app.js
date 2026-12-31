@@ -578,6 +578,7 @@ function go(h, replace) {
 }
 function route() {
   if (!DATA) return;
+  document.body.classList.remove('drawing');
   const [p, a] = location.hash.replace(/^#/, '').split('/');
   ({ list: vList, note: () => vNote(a), sys: () => vSys(a), cards: () => vCards(cardState.i >= cardState.queue.length), listen: () => vListen(false), write: () => vWrite(a), settings: vSettings }[p] || vToday)();
 }
