@@ -135,4 +135,10 @@ body.has-mini main{padding-bottom:80px}
 details{margin:6px 0}
 summary{cursor:pointer;padding:8px 0;color:var(--navy);font-weight:700}
 details ol{margin:4px 0;padding-left:20px;line-height:1.6}
+.trace{display:grid;margin:0 0 8px}
+.trace>*{grid-area:1/1;width:100%;margin:0;font:inherit;line-height:28px;padding:2px 8px;border:1px solid #D0D7E4;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;letter-spacing:normal}
+.ghost{color:#A3ABBB;user-select:none}
+.ghost i{font-style:normal;color:transparent;background:#E9EDF5;border-radius:4px}
+.trace textarea{background:transparent;color:#14337A;resize:none;overflow:hidden;z-index:1}
+#wlv button{font-size:12px;line-height:1.3}
 .score{width:72px;font:inherit;padding:8px;border-radius:8px;border:1px solid #D0D7E4}

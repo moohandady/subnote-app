@@ -551,7 +551,7 @@ async function vSettings() {
   $('#save').onclick = e => saveAll(e.target);
   $('#fs').oninput = e => { setg.fs = +e.target.value; document.documentElement.style.setProperty('--fs', setg.fs + 'px'); store.set('sn.set', setg); };
   $('#exp').onclick = () => {
-    const blob = new Blob([JSON.stringify({ prog, days, setg, podPos, podDone, answers, at: new Date().toISOString() }, null, 1)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ prog, days, setg, podPos, podDone, answers, levels, at: new Date().toISOString() }, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `서브노트_진도_${today()}.json`; a.click();
   };
   $('#imp').onchange = async e => {
@@ -563,10 +563,11 @@ async function vSettings() {
       if (j.podPos) { podPos = j.podPos; store.set('sn.podpos2', podPos); }
       if (j.podDone) { podDone = j.podDone; store.set('sn.poddone2', podDone); }
       if (Array.isArray(j.answers)) { answers = j.answers; saveAnswers(); }
+      if (j.levels) { levels = j.levels; store.set('sn.lv', levels); }
       toast('진도를 가져왔어요'); vSettings(); }
     catch { toast('파일을 읽지 못했어요'); }
   };
-  $('#rst').onclick = () => { if (confirm('팟캐스트 재생 기록과 작성한 답안까지 모든 학습 기록을 지울까요?')) { closePod(); podPos = {}; podDone = {}; store.set('sn.podpos2', podPos); store.set('sn.poddone2', podDone); prog = {}; days = []; saveProg(); store.set('sn.days', days); cardState.queue = []; answers = []; saveAnswers(); draft = null; saveDraft(); toast('초기화했어요'); } };
+  $('#rst').onclick = () => { if (confirm('팟캐스트 재생 기록과 작성한 답안까지 모든 학습 기록을 지울까요?')) { closePod(); podPos = {}; podDone = {}; store.set('sn.podpos2', podPos); store.set('sn.poddone2', podDone); prog = {}; days = []; saveProg(); store.set('sn.days', days); cardState.queue = []; answers = []; saveAnswers(); levels = {}; store.set('sn.lv', levels); draft = null; saveDraft(); toast('초기화했어요'); } };
   $('#upd').onclick = async () => { await loadData(true); toast(`최신 상태예요 · 노트 ${DATA.notes.length}개`); vSettings(); };
 }
 

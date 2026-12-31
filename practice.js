@@ -19,7 +19,12 @@ const CHECKS = ['개요에서 용어를 정의했다', '번호와 소제목으�
 
 let draft = store.get('sn.draft', null);   // 쓰는 중인 답안
 let answers = store.get('sn.ans', []);     // 제출한 답안
-const writeState = { pts: 10, n: 0, hint: true };
+let levels = store.get('sn.lv', {});       // { '노트-배점': 도달한 단계 }
+const LEVELS = { 1: '1단계 덧쓰기', 2: '2단계 빈칸', 3: '3단계 뼈대', 4: '4단계 백지' };
+const LEVEL_DESC = { 1: '모범답안 전체(100%) 위에 그대로 덧씁니다', 2: '핵심어를 포함해 약 40%를 가립니다', 3: '각 줄의 첫머리만(약 25%) 보입니다', 4: '아무것도 없이 시간을 재며 씁니다' };
+const PASS = 80;                           // 모범답안 단어를 이만큼 쓰면 다음 단계 권장
+const levelOf = (n, pts) => levels[n + '-' + pts] || 1;
+const writeState = { pts: 10, n: 0, level: 0 };   // level 0 = 이 주제에서 도달한 단계
 const saveDraft = () => store.set('sn.draft', draft);
 const saveAnswers = () => store.set('sn.ans', answers);
 const qOf = (x, pts) => (x.questions.find(q => q.label.includes(pts + '점')) || x.questions[0]).text;
@@ -37,6 +42,51 @@ function recommend() {
   const tried = new Set(answers.flatMap(a => a.items.map(i => i.n)));
   return DATA.notes.slice().sort((a, b) => tried.has(a.n) - tried.has(b.n) || b.count - a.count || a.n - b.n)[0].n;
 }
+// 노트에서 모범답안을 [구성 번호, 한 줄] 목록으로 뽑는다
+async function buildModel(x, pts) {
+  if (pts === 10) return { lines: x.short.map((s, i) => [i === 0 ? 0 : i === x.short.length - 1 ? 2 : 1, s]), figs: [] };
+  const res = await fetch(x.page); if (!res.ok) throw 0;
+  const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+  const lines = [], figs = [], clean = e => e.textContent.replace(/\s+/g, ' ').trim();
+  const head = [...doc.querySelectorAll('h2')].find(h => h.textContent.includes('25점'));
+  let sec = 0;
+  for (let e = head?.nextElementSibling; e && e.tagName !== 'H2'; e = e.nextElementSibling) {
+    if (e.tagName === 'H3') sec = e.textContent.trim().startsWith('Ⅲ') ? 2 : e.textContent.trim().startsWith('Ⅱ') ? 1 : 0;
+    else if (e.matches('.fig')) { const img = e.querySelector('img'); figs.push({ src: img && 'notes/' + img.getAttribute('src'), cap: clean(e) }); }
+    else if (e.matches('.box')) lines.push([3, clean(e)]);
+    else if (e.tagName === 'TABLE') e.querySelectorAll('tr').forEach(tr => lines.push([sec, [...tr.children].map(clean).join(' | ')]));
+    else if (e.tagName === 'OL' || e.tagName === 'UL') [...e.children].forEach((li, i) => lines.push([sec, `${i + 1}) ${clean(li)}`]));
+    else if (clean(e)) lines.push([sec, clean(e)]);
+  }
+  if (!lines.length) throw 0;
+  return { lines, figs };
+}
+async function startWrite(n, pts, level) {
+  if (level === 4) return startSession([newItem(n, pts)], LIMIT[pts], false);
+  try {
+    const m = await buildModel(noteBy(n), pts);
+    startSession([Object.assign(newItem(n, pts), { level, model: m.lines, figs: m.figs, lines: m.lines.map(() => '') })], 0, false);
+  } catch { toast('모범답안을 불러오지 못했어요'); }
+}
+// 가릴 단어는 늘 같게 정해서, 다시 열어도 빈칸 위치가 바뀌지 않는다
+function ghostHTML(line, level, keywords) {
+  const kw = keywords.join(' ');
+  let w = -1;
+  return line.split(/(\s+)/).map(tok => {
+    if (!tok.trim()) return tok;
+    w++;
+    const isKw = tok.length > 1 && kw.includes(tok.replace(/[.,:()]/g, ''));
+    const hide = level === 2 ? isKw || w % 4 === 2 : level === 3 ? w > 0 && w % 8 !== 0 : false;
+    return hide ? `<i>${esc(tok)}</i>` : esc(tok);
+  }).join('');
+}
+// 모범답안의 단어 중 내가 쓴 비율
+function coverage(it) {
+  const norm = s => s.toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+  const mine = norm(it.lines.join(''));
+  const words = it.model.flatMap(([, t]) => t.split(/\s+/)).map(norm).filter(w => w.length > 1);
+  return words.length ? Math.round(words.filter(w => mine.includes(w)).length / words.length * 100) : 0;
+}
 function mockList(pts, count) {
   const L = DATA.notes.map(x => x.n);
   for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; }
@@ -49,6 +99,7 @@ function vWrite(a) {
   if (a) return vReview(+a);
   setTitle('답안훈련');
   if (!noteBy(writeState.n)) writeState.n = recommend();
+  const lv = writeState.level || levelOf(writeState.n, writeState.pts);
   const total = it => it.items.reduce((s, i) => s + (i.score ?? 0), 0);
   view.innerHTML = `
     ${draft ? '<div class="card"><h2>쓰던 답안이 있어요</h2><button class="btn block" id="resume">이어 쓰기</button></div>' : ''}
@@ -65,7 +116,8 @@ function vWrite(a) {
     <div class="card"><h2>한 문제 쓰기</h2>
       <div class="seg" id="wpts">${[10, 25].map(p => `<button data-p="${p}" class="${writeState.pts === p ? 'on' : ''}">${p}점 · ${LIMIT[p] / 60}분</button>`).join('')}</div>
       <select id="wn" style="width:100%">${DATA.notes.slice().sort((x, y) => y.count - x.count || x.n - y.n).map(x => `<option value="${x.n}" ${x.n === writeState.n ? 'selected' : ''}>${x.n}. ${esc(x.topic)} (출제 ${x.count}회)</option>`).join('')}</select>
-      <label class="opt"><input type="checkbox" id="whint" ${writeState.hint ? 'checked' : ''}> 구성 도움말 보기 (끄면 실전처럼)</label>
+      <div class="seg" id="wlv" style="margin-top:12px">${[1, 2, 3, 4].map(l => `<button data-l="${l}" class="${lv === l ? 'on' : ''}">${LEVELS[l].replace(' ', '<br>')}</button>`).join('')}</div>
+      <p class="muted">${LEVEL_DESC[lv]}. 이 주제의 권장 단계는 ${levelOf(writeState.n, writeState.pts)}단계입니다.</p>
       <button class="btn block" id="wgo">쓰기 시작</button>
     </div>
     <div class="card"><h2>실전 모의 · 100분</h2>
@@ -77,13 +129,13 @@ function vWrite(a) {
         const x = noteBy(r.items[0].n), graded = r.items.every(i => i.score != null);
         return `<div class="item" data-a="${r.id}"><div class="no">${r.items.length > 1 ? '모의' : r.items[0].pts}</div>
           <div class="tt"><b>${esc(x ? x.topic : r.items[0].n + '번')}${r.items.length > 1 ? ` 외 ${r.items.length - 1}` : ''}</b>
-          <small>${esc(r.at)} · ${fmt(r.used)} 사용 · ${graded ? `${total(r)} / ${r.items.reduce((s, i) => s + i.pts, 0)}점` : '채점 전'}</small></div></div>`; }).join('') : '<div class="muted">아직 없어요.</div>'}
+          <small>${esc(r.at)} · ${fmt(r.used)} 사용 · ${r.items[0].model ? `${LEVELS[r.items[0].level]} ${coverage(r.items[0])}%` : graded ? `${total(r)} / ${r.items.reduce((s, i) => s + i.pts, 0)}점` : '채점 전'}</small></div></div>`; }).join('') : '<div class="muted">아직 없어요.</div>'}
     </div>`;
   $('#resume') && ($('#resume').onclick = () => go('write/run'));
-  $$('#wpts button').forEach(b => b.onclick = () => { writeState.pts = +b.dataset.p; $$('#wpts button').forEach(o => o.classList.toggle('on', o === b)); });
-  $('#wn').onchange = e => writeState.n = +e.target.value;
-  $('#whint').onchange = e => writeState.hint = e.target.checked;
-  $('#wgo').onclick = () => startSession([newItem(writeState.n, writeState.pts)], LIMIT[writeState.pts], writeState.hint);
+  $$('#wpts button').forEach(b => b.onclick = () => { writeState.pts = +b.dataset.p; writeState.level = 0; vWrite(); });
+  $('#wn').onchange = e => { writeState.n = +e.target.value; writeState.level = 0; vWrite(); };
+  $$('#wlv button').forEach(b => b.onclick = () => { writeState.level = +b.dataset.l; vWrite(); });
+  $('#wgo').onclick = () => startWrite(writeState.n, writeState.pts, lv);
   $('#m10').onclick = () => startSession(mockList(10, 10), 100 * 60, false);
   $('#m25').onclick = () => startSession(mockList(25, 4), 100 * 60, false);
   $$('.item[data-a]').forEach(el => el.onclick = () => go('write/' + el.dataset.a));
@@ -113,7 +165,11 @@ function bindPad(cv, strokes, onChange) {
 function vRun() {
   const it = draft.items[draft.cur], x = noteBy(it.n);
   if (!x) { draft = null; saveDraft(); return go('write', true); }
-  setTitle('답안 작성', true);
+  setTitle(it.model ? LEVELS[it.level] : '답안 작성', true);
+  const traceBody = () => PARTS[it.pts].map((p, s) => {
+    const rows = it.model.map(([sec, t], i) => sec !== s ? '' : `<div class="trace"><div class="ghost">${ghostHTML(t, it.level, x.keywords)}</div><textarea class="ln" data-i="${i}" spellcheck="false" autocapitalize="off" aria-label="${esc(p.h)} 덧쓰기">${esc(it.lines[i])}</textarea></div>`).join('');
+    return rows ? `<div class="card"><h2>${p.h}</h2>${rows}</div>` : '';
+  }).join('') + (it.figs.length ? `<div class="card"><details ${it.level === 1 ? 'open' : ''}><summary>답안에 그릴 그림</summary>${it.figs.map(f => `<div class="fig">${f.src ? `<img src="${esc(f.src)}" alt="모범답안 그림" style="width:100%">` : ''}<div class="muted">${esc(f.cap)}</div></div>`).join('')}</details></div>` : '');
   view.innerHTML = `
     <div class="notebar wbar">
       <b id="wtimer"></b><span class="muted" id="wcount"></span>
@@ -121,13 +177,23 @@ function vRun() {
     </div>
     ${draft.items.length > 1 ? `<div class="chips" id="wnav">${draft.items.map((q, i) => `<button class="chip ${i === draft.cur ? 'on' : ''}" data-i="${i}">${i + 1}번${q.text.some(t => t.trim()) || q.strokes.length ? ' ✓' : ''}</button>`).join('')}</div>` : ''}
     <div class="card"><div class="muted">${it.pts}점</div><div class="qtext">${esc(qOf(x, it.pts))}</div></div>
-    ${PARTS[it.pts].map((p, i) => `<div class="card"><h2>${p.h}</h2>
-      <textarea class="ans" data-i="${i}" rows="${p.rows}" placeholder="${draft.hint ? esc(p.tip) : ''}">${esc(it.text[i])}</textarea></div>`).join('')}
+    ${it.model ? traceBody() : PARTS[it.pts].map((p, i) => `<div class="card"><h2>${p.h}</h2>
+      <textarea class="ans" data-i="${i}" rows="${p.rows}" placeholder="">${esc(it.text[i])}</textarea></div>`).join('')}
     <div class="card"><h2>그림</h2><canvas class="pad" id="pad" width="1000" height="700"></canvas>
       <div class="row" style="margin-top:8px"><button class="btn ghost" id="undo">한 획 지우기</button><button class="btn ghost" id="wipe">모두 지우기</button></div></div>
     <button class="btn ghost block" id="quit" style="color:var(--bad)">쓰기 그만두기</button>`;
   const count = () => $('#wcount').textContent = `${it.text.join('').replace(/\s/g, '').length}자`;
   $$('.ans').forEach(t => t.oninput = () => { it.text[+t.dataset.i] = t.value; count(); saveDraft(); });
+  const fit = t => { t.style.height = 'auto'; t.style.height = Math.max(t.previousElementSibling.offsetHeight, t.scrollHeight) + 'px'; };
+  $$('.ln').forEach(t => {
+    fit(t);
+    t.oninput = () => {
+      it.lines[+t.dataset.i] = t.value.replace(/\n/g, ' ');
+      it.text = PARTS[it.pts].map((p, s) => it.model.map(([sec], i) => sec === s ? it.lines[i] : '').filter(Boolean).join('\n'));
+      fit(t); count(); saveDraft();
+    };
+  });
+  fixMissingImages(view);
   const cv = $('#pad'); bindPad(cv, it.strokes, saveDraft);
   $('#undo').onclick = () => { it.strokes.pop(); paint(cv, it.strokes); saveDraft(); };
   $('#wipe').onclick = () => { if (it.strokes.length && confirm('그림을 모두 지울까요?')) { it.strokes.length = 0; paint(cv, it.strokes); saveDraft(); } };
@@ -138,6 +204,7 @@ function vRun() {
 }
 function tick() {
   const el = $('#wtimer'); if (!el || !draft) return;
+  if (!draft.limit) { el.textContent = `⏱ ${fmt(elapsed())} 경과`; el.classList.remove('over'); return; }
   const left = draft.limit - elapsed();
   el.textContent = left >= 0 ? `⏱ ${fmt(left)} 남음` : `⏱ ${mmss(-left)} 초과`;
   el.classList.toggle('over', left < 0);
@@ -148,6 +215,10 @@ function submitDraft() {
   if (!confirm(empty ? `비어 있는 문제가 ${empty}개 있어요. 제출할까요?` : '답안을 제출할까요? 제출하면 고칠 수 없어요.')) return;
   const rec = { id: Date.now(), at: today(), used: elapsed(), limit: draft.limit, items: draft.items };
   answers.push(rec); answers = answers.slice(-60); saveAnswers();
+  rec.items.filter(i => i.model && coverage(i) >= PASS).forEach(i => {
+    levels[i.n + '-' + i.pts] = Math.max(levelOf(i.n, i.pts), Math.min(4, i.level + 1)); store.set('sn.lv', levels);
+  });
+  writeState.level = 0;
   draft = null; saveDraft(); markStudy(); go('write/' + rec.id, true);
 }
 
@@ -162,9 +233,13 @@ function kwFound(kw, text) {
 function vReview(id) {
   const rec = answers.find(r => r.id === id); if (!rec) return go('write', true);
   setTitle('채점', true);
+  const tr = rec.items[0].model ? rec.items[0] : null, cov = tr ? coverage(tr) : 0, next = tr ? (cov >= PASS ? Math.min(4, tr.level + 1) : tr.level) : 0;
   view.innerHTML = `
-    <div class="card"><h2>${esc(rec.at)} · ${fmt(rec.used)} 사용 / 제한 ${fmt(rec.limit)}</h2>
-      <div class="muted">${rec.used <= rec.limit ? '시간 안에 제출했어요.' : `${fmt(rec.used - rec.limit)} 초과했어요.`} 키워드 자동 표시는 글자만 비교한 참고용이니 직접 고쳐 주세요. 그림 속 글자는 찾지 못해요.</div></div>
+    ${tr ? `<div class="card hero"><h2>${LEVELS[tr.level]} 결과</h2><div class="big">모범답안 단어의 ${cov}%를 썼어요</div>
+      <div class="sub">${cov >= PASS ? (tr.level === 4 ? '' : `${PASS}% 이상이라 다음 단계를 권합니다.`) : `${PASS}%를 넘으면 다음 단계로 올라갑니다.`}</div>
+      <button class="btn lite" id="gnext" style="margin-top:10px">${LEVELS[next]} 시작</button></div>` : ''}
+    <div class="card"><h2>${esc(rec.at)} · ${fmt(rec.used)} 사용${rec.limit ? ` / 제한 ${fmt(rec.limit)}` : ''}</h2>
+      <div class="muted">${!rec.limit ? '' : rec.used <= rec.limit ? '시간 안에 제출했어요.' : `${fmt(rec.used - rec.limit)} 초과했어요.`} 키워드 자동 표시는 글자만 비교한 참고용이니 직접 고쳐 주세요. 그림 속 글자는 찾지 못해요.</div></div>
     ${rec.items.map((it, k) => {
       const x = noteBy(it.n);
       if (!x) return '';
@@ -187,6 +262,7 @@ function vReview(id) {
     }).join('')}
     <button class="btn block" id="gsave">채점 저장</button>
     <button class="btn ghost block" id="gdel" style="margin-top:8px;color:var(--bad)">이 답안 지우기</button>`;
+  $('#gnext') && ($('#gnext').onclick = () => startWrite(tr.n, tr.pts, next));
   $$('.rv').forEach(card => {
     const it = rec.items[+card.dataset.k], x = noteBy(it.n), cv = $('canvas', card);
     if (cv) paint(cv, it.strokes);
