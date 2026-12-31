@@ -69,16 +69,28 @@ async function startWrite(n, pts, level) {
   } catch { toast('모범답안을 불러오지 못했어요'); }
 }
 // 가릴 단어는 늘 같게 정해서, 다시 열어도 빈칸 위치가 바뀌지 않는다
-function ghostHTML(line, level, keywords) {
+// 내가 쓴 글자와 남은 모범답안을 한 겹에 이어서 그린다.
+// 두 겹을 포개면 기기마다 줄바꿈·글자 폭이 달라 어긋나므로, 입력창의 글씨와 커서는 감춘다.
+function traceHTML(line, level, keywords, typed = '', caret = -1) {
   const kw = keywords.join(' ');
+  const model = [];   // [글자, 가림 여부]
   let w = -1;
-  return line.split(/(\s+)/).map(tok => {
-    if (!tok.trim()) return tok;
+  line.split(/(\s+)/).forEach(tok => {
+    if (!tok.trim()) return Array.from(tok).forEach(c => model.push([c, false]));
     w++;
     const isKw = tok.length > 1 && kw.includes(tok.replace(/[.,:()]/g, ''));
     const hide = level === 2 ? isKw || w % 4 === 2 : level === 3 ? w > 0 && w % 8 !== 0 : false;
-    return hide ? `<i>${esc(tok)}</i>` : esc(tok);
-  }).join('');
+    Array.from(tok).forEach(c => model.push([c, hide]));
+  });
+  const mine = Array.from(typed);
+  const at = caret < 0 ? -1 : Array.from(typed.slice(0, caret)).length;
+  const mark = '<b class="cur"></b>';
+  let html = mine.map((c, i) => (i === at ? mark : '') + esc(c)).join('') + (at === mine.length ? mark : '');
+  let run = '', hidden = false;
+  const flush = () => { if (run) html += `<${hidden ? 'i' : 'span'}>${esc(run)}</${hidden ? 'i' : 'span'}>`; run = ''; };
+  model.slice(mine.length).forEach(([c, h]) => { if (h !== hidden) { flush(); hidden = h; } run += c; });
+  flush();
+  return html;
 }
 // 모범답안의 단어 중 내가 쓴 비율
 function coverage(it) {
@@ -167,7 +179,7 @@ function vRun() {
   if (!x) { draft = null; saveDraft(); return go('write', true); }
   setTitle(it.model ? LEVELS[it.level] : '답안 작성', true);
   const traceBody = () => PARTS[it.pts].map((p, s) => {
-    const rows = it.model.map(([sec, t], i) => sec !== s ? '' : `<div class="trace"><div class="ghost">${ghostHTML(t, it.level, x.keywords)}</div><textarea class="ln" data-i="${i}" spellcheck="false" autocapitalize="off" aria-label="${esc(p.h)} 덧쓰기">${esc(it.lines[i])}</textarea></div>`).join('');
+    const rows = it.model.map(([sec, t], i) => sec !== s ? '' : `<div class="trace"><div class="ghost">${traceHTML(t, it.level, x.keywords, it.lines[i])}</div><textarea class="ln" data-i="${i}" spellcheck="false" autocapitalize="off" aria-label="${esc(p.h)} 덧쓰기">${esc(it.lines[i])}</textarea></div>`).join('');
     return rows ? `<div class="card"><h2>${p.h}</h2>${rows}</div>` : '';
   }).join('') + (it.figs.length ? `<div class="card"><details ${it.level === 1 ? 'open' : ''}><summary>답안에 그릴 그림</summary>${it.figs.map(f => `<div class="fig">${f.src ? `<img src="${esc(f.src)}" alt="모범답안 그림" style="width:100%">` : ''}<div class="muted">${esc(f.cap)}</div></div>`).join('')}</details></div>` : '');
   view.innerHTML = `
@@ -184,14 +196,18 @@ function vRun() {
     <button class="btn ghost block" id="quit" style="color:var(--bad)">쓰기 그만두기</button>`;
   const count = () => $('#wcount').textContent = `${it.text.join('').replace(/\s/g, '').length}자`;
   $$('.ans').forEach(t => t.oninput = () => { it.text[+t.dataset.i] = t.value; count(); saveDraft(); });
-  const fit = t => { t.style.height = 'auto'; t.style.height = Math.max(t.previousElementSibling.offsetHeight, t.scrollHeight) + 'px'; };
   $$('.ln').forEach(t => {
-    fit(t);
+    const i = +t.dataset.i;
+    const draw = () => t.previousElementSibling.innerHTML = traceHTML(it.model[i][1], it.level, x.keywords, t.value, document.activeElement === t ? t.selectionStart : -1);
     t.oninput = () => {
-      it.lines[+t.dataset.i] = t.value.replace(/\n/g, ' ');
-      it.text = PARTS[it.pts].map((p, s) => it.model.map(([sec], i) => sec === s ? it.lines[i] : '').filter(Boolean).join('\n'));
-      fit(t); count(); saveDraft();
+      if (t.value.includes('\n')) t.value = t.value.replace(/\n/g, ' ');
+      it.lines[i] = t.value;
+      it.text = PARTS[it.pts].map((p, s) => it.model.map(([sec], k) => sec === s ? it.lines[k] : '').filter(Boolean).join('\n'));
+      draw(); count(); saveDraft();
     };
+    t.onkeydown = e => { if (e.key === 'Enter') e.preventDefault(); };
+    t.onfocus = t.onblur = t.onkeyup = t.onclick = draw;
+    t.onselect = draw;
   });
   fixMissingImages(view);
   const cv = $('#pad'); bindPad(cv, it.strokes, saveDraft);
