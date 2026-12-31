@@ -181,6 +181,7 @@ async function vNote(n) {
       ${epsOf(x.n).map((e, i) => `<button class="btn podb" data-e="${e.id}">🎙 팟캐스트${epsOf(x.n).length > 1 ? ' ' + (i + 1) : ''}</button>`).join('')}
       <button class="btn ghost" id="lis">🎧 듣기</button>
       <button class="btn ghost" id="crd">🃏 암기</button>
+      <button class="btn ghost" id="wrt">✍️ 답안</button>
     </div><div class="note" id="note"><div class="empty">불러오는 중…</div></div>
     <div class="card" style="margin-top:12px"><h2>이 노트, 얼마나 외웠나요? <span class="muted">현재: ${ST_LABEL[st(x.n)]}</span></h2>
       <div class="rate">
@@ -192,6 +193,7 @@ async function vNote(n) {
   $('#next').onclick = () => go('note/' + (x.n + 1), true);
   $('#lis').onclick = () => { listenState.mode = 'tts'; listenState.src = 'one:' + x.n; go('listen'); };
   $$('.podb').forEach(b => b.onclick = () => { podPlay(b.dataset.e); listenState.mode = 'pod'; go('listen'); });
+  $('#wrt').onclick = () => { writeState.n = x.n; go('write'); };
   $('#crd').onclick = () => { startCards('one:' + x.n); };
   $$('.rate .btn').forEach(b => b.onclick = () => { const g = rate(x.n, b.dataset.r); toast(`${g}일 뒤에 다시 보여 드릴게요`); vNote(x.n); });
   prog[x.n] = Object.assign(prog[x.n] || {}, { views: (prog[x.n]?.views || 0) + 1 }); saveProg(); markStudy();
@@ -549,7 +551,7 @@ async function vSettings() {
   $('#save').onclick = e => saveAll(e.target);
   $('#fs').oninput = e => { setg.fs = +e.target.value; document.documentElement.style.setProperty('--fs', setg.fs + 'px'); store.set('sn.set', setg); };
   $('#exp').onclick = () => {
-    const blob = new Blob([JSON.stringify({ prog, days, setg, podPos, podDone, at: new Date().toISOString() }, null, 1)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ prog, days, setg, podPos, podDone, answers, at: new Date().toISOString() }, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `서브노트_진도_${today()}.json`; a.click();
   };
   $('#imp').onchange = async e => {
@@ -560,10 +562,11 @@ async function vSettings() {
       // 예전 백업에는 팟캐스트 기록이 없으므로, 있을 때만 바꾼다
       if (j.podPos) { podPos = j.podPos; store.set('sn.podpos2', podPos); }
       if (j.podDone) { podDone = j.podDone; store.set('sn.poddone2', podDone); }
+      if (Array.isArray(j.answers)) { answers = j.answers; saveAnswers(); }
       toast('진도를 가져왔어요'); vSettings(); }
     catch { toast('파일을 읽지 못했어요'); }
   };
-  $('#rst').onclick = () => { if (confirm('팟캐스트 재생 기록까지 모든 학습 기록을 지울까요?')) { closePod(); podPos = {}; podDone = {}; store.set('sn.podpos2', podPos); store.set('sn.poddone2', podDone); prog = {}; days = []; saveProg(); store.set('sn.days', days); cardState.queue = []; toast('초기화했어요'); } };
+  $('#rst').onclick = () => { if (confirm('팟캐스트 재생 기록과 작성한 답안까지 모든 학습 기록을 지울까요?')) { closePod(); podPos = {}; podDone = {}; store.set('sn.podpos2', podPos); store.set('sn.poddone2', podDone); prog = {}; days = []; saveProg(); store.set('sn.days', days); cardState.queue = []; answers = []; saveAnswers(); draft = null; saveDraft(); toast('초기화했어요'); } };
   $('#upd').onclick = async () => { await loadData(true); toast(`최신 상태예요 · 노트 ${DATA.notes.length}개`); vSettings(); };
 }
 
@@ -575,7 +578,7 @@ function go(h, replace) {
 function route() {
   if (!DATA) return;
   const [p, a] = location.hash.replace(/^#/, '').split('/');
-  ({ list: vList, note: () => vNote(a), sys: () => vSys(a), cards: () => vCards(cardState.i >= cardState.queue.length), listen: () => vListen(false), settings: vSettings }[p] || vToday)();
+  ({ list: vList, note: () => vNote(a), sys: () => vSys(a), cards: () => vCards(cardState.i >= cardState.queue.length), listen: () => vListen(false), write: () => vWrite(a), settings: vSettings }[p] || vToday)();
 }
 window.addEventListener('hashchange', route);
 $('#backBtn').onclick = () => history.length > 1 ? history.back() : go('list');
@@ -598,5 +601,7 @@ async function loadData(force) {
 (async () => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
   await loadData();
+  // practice.js까지 읽힌 뒤에 화면을 그린다
+  if (document.readyState === 'loading') await new Promise(r => addEventListener('DOMContentLoaded', r, { once: true }));
   route();
 })();

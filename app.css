@@ -108,6 +108,7 @@ select{font:inherit;padding:8px;border-radius:8px;border:1px solid #D0D7E4;backg
 
 /* 팟캐스트 */
 .mini{position:fixed;left:8px;right:8px;bottom:calc(var(--tabh) + 8px + env(safe-area-inset-bottom));z-index:11;display:flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:12px;padding:6px 8px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.mini[hidden]{display:none}
 .mini-t{flex:1;min-width:0;background:none;border:0;color:#fff;text-align:left;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:6px}
 .mini-b{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:8px;width:40px;height:40px;font-size:18px;cursor:pointer}
 body.has-mini main{padding-bottom:80px}
@@ -119,3 +120,19 @@ body.has-mini main{padding-bottom:80px}
 .pitem .pg i{display:block;height:100%;background:var(--blue)}
 .pitem.on{outline:2px solid var(--blue)}
 .saved{font-size:11px;color:var(--ok);margin-left:4px}
+
+/* 답안훈련 */
+.wbar{align-items:center}
+.wbar b{font-size:17px;color:var(--navy)}
+.wbar b.over{color:var(--bad)}
+.qtext{font-weight:700;line-height:1.55}
+.ans{width:100%;font:inherit;line-height:28px;padding:0 8px;border:1px solid #D0D7E4;border-radius:8px;resize:vertical;background:repeating-linear-gradient(#fff 0 27px,#DCE3F0 27px 28px);background-attachment:local}
+.pad{display:block;width:100%;aspect-ratio:10/7;background:#fff;border:1px solid #9AA9C4;border-radius:8px;touch-action:none}
+.pad.view{touch-action:auto;margin-top:8px}
+.rv h3{font-size:14px;color:var(--navy);margin:14px 0 6px;border-left:4px solid var(--blue);padding-left:6px}
+.mine{white-space:pre-wrap;overflow-wrap:anywhere;background:#F7F9FC;border-radius:8px;padding:8px 10px;margin:4px 0 8px;line-height:1.6}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px}
+details{margin:6px 0}
+summary{cursor:pointer;padding:8px 0;color:var(--navy);font-weight:700}
+details ol{margin:4px 0;padding-left:20px;line-height:1.6}
+.score{width:72px;font:inherit;padding:8px;border-radius:8px;border:1px solid #D0D7E4}
