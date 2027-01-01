@@ -810,11 +810,31 @@
    "date": "2026-12-30",
    "page": "notes/081.html",
    "pdf": "pdf/081.pdf"
+  },
+  {
+   "n": 82,
+   "topic": "오수정화",
+   "group": "위생·급배수·가스",
+   "count": 9,
+   "recent": 2,
+   "date": "2026-12-31",
+   "page": "notes/082.html",
+   "pdf": "pdf/082.pdf"
+  },
+  {
+   "n": 83,
+   "topic": "미세먼지",
+   "group": "공조·환기",
+   "count": 8,
+   "recent": 2,
+   "date": "2027-01-01",
+   "page": "notes/083.html",
+   "pdf": "pdf/083.pdf"
   }
  ],
  "upcoming": [
-  "오수정화",
-  "미세먼지",
-  "부하계산법(최대·기간·RTS)"
+  "부하계산법(최대·기간·RTS)",
+  "조닝·내주부/외주부",
+  "주차장 환기"
  ]
 }
